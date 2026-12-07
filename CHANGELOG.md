@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.1.7 · 7 décembre 2026
+
+- Avantages des métiers proposés visibles dans la création et le récapitulatif.
+
 ## 0.1.6 · 7 décembre 2026
 
 - Effets des choix de rencontre visibles avant la décision.

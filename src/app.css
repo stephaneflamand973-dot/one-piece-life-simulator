@@ -676,6 +676,14 @@ a {
   margin: 0;
   overflow-wrap: anywhere;
 }
+.recap-career-description {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
 .recap-row {
   display: contents;
 }

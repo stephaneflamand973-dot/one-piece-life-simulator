@@ -114,3 +114,21 @@ test("retrouve le monde après Retour et peut effacer le brouillon", async ({
   await nextStage(page).click();
   await expect(characterName(page)).toHaveValue("Namiya Vale");
 });
+
+test("compare les carrières avant de choisir son départ", async ({ page }) => {
+  await page.goto("/");
+  await nextStage(page).click();
+  const career = page.getByLabel("Carrière", { exact: true });
+  await expect(career).toHaveAccessibleDescription(/moins d’énergie en mer/);
+  await career.fill("Marchand");
+  await expect(career).toHaveAccessibleDescription(/gagne un meilleur salaire/);
+
+  await nextStage(page).click();
+  await expect(page.getByText(/gagne un meilleur salaire/)).toBeVisible();
+  await page
+    .getByRole("button", { name: "Prendre le large", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Travailler", exact: true }),
+  ).toContainText("+27 à +38 pièces");
+});

@@ -39,14 +39,44 @@ const workPayVariance = 12;
 const energyModifier = { story: -4, balanced: 0, survival: 5 } as const;
 const eventModifier = { story: -0.07, balanced: 0, survival: 0.1 } as const;
 const paceMultiplier = { slow: 0.75, normal: 1, fast: 1.5 } as const;
-const careerBonus: Partial<Record<string, Partial<Stats>>> = {
-  Cartographe: { skill: 5 },
-  Marchand: { coins: 14, reputation: 4 },
-  Mécanicien: { skill: 6 },
-  Médecin: { health: 8 },
-  Duelliste: { skill: 8 },
-  Cuisinier: { morale: 10 },
+const careers: Partial<
+  Record<string, { bonus: Partial<Stats>; description: string }>
+> = {
+  Cartographe: {
+    bonus: { skill: 5 },
+    description:
+      "Dépense moins d’énergie en mer et apprend davantage en explorant.",
+  },
+  Marchand: {
+    bonus: { coins: 14, reputation: 4 },
+    description:
+      "Commence avec plus de pièces, gagne un meilleur salaire et accroît sa réputation au marché.",
+  },
+  Mécanicien: {
+    bonus: { skill: 6 },
+    description:
+      "Commence avec plus de compétence et progresse davantage en travaillant.",
+  },
+  Médecin: {
+    bonus: { health: 8 },
+    description:
+      "Commence en meilleure santé et récupère davantage en se reposant.",
+  },
+  Duelliste: {
+    bonus: { skill: 8 },
+    description:
+      "Commence avec plus de compétence et progresse davantage à l’entraînement.",
+  },
+  Cuisinier: {
+    bonus: { morale: 10 },
+    description:
+      "Commence avec un meilleur moral et le retrouve plus vite en se reposant.",
+  },
 };
+
+export function describeCareer(name: string) {
+  return careers[name.trim()]?.description;
+}
 
 function changeStats(stats: Stats, effects: Partial<Stats>): Stats {
   const next = { ...stats };
@@ -101,7 +131,7 @@ export function startGame(world: WorldConfig, character: Character): GameState {
       reputation: character.origin === startingIsland.name ? 11 : 6,
       coins: world.difficulty === "story" ? 70 : 44,
     },
-    careerBonus[character.career] ?? {},
+    careers[character.career]?.bonus ?? {},
   );
 
   return {

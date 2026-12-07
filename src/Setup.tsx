@@ -29,7 +29,7 @@ import {
   randomizeCharacter,
   validCharacter,
 } from "./creation";
-import type { Character, WorldConfig } from "./sim";
+import { describeCareer, type Character, type WorldConfig } from "./sim";
 
 import {
   clearSetupDraft,
@@ -193,6 +193,7 @@ export function Setup({
   }, [draftActive, stage, world, character, mode, preset, locks, draw]);
   const worldReady = world.seed.trim().length > 0;
   const characterReady = validCharacter(character);
+  const careerDescription = describeCareer(character.career);
   const climate = climates.find(
     (option) => option.value === world.climate,
   )!.label;
@@ -467,6 +468,11 @@ export function Setup({
                           <input
                             id={key}
                             value={character[key]}
+                            aria-describedby={
+                              key === "career" && careerDescription
+                                ? "career-description"
+                                : undefined
+                            }
                             maxLength={key === "appearance" ? 140 : 64}
                             list={key === "name" ? undefined : `options-${key}`}
                             onChange={(event) =>
@@ -509,6 +515,11 @@ export function Setup({
                           )}
                         </button>
                       </div>
+                      {key === "career" && careerDescription && (
+                        <small id="career-description">
+                          {careerDescription}
+                        </small>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -554,7 +565,14 @@ export function Setup({
                     {fields.map(({ key, label }) => (
                       <div className="recap-row" key={key}>
                         <dt>{label}</dt>
-                        <dd>{character[key]}</dd>
+                        <dd>
+                          {character[key]}
+                          {key === "career" && careerDescription && (
+                            <small className="recap-career-description">
+                              {careerDescription}
+                            </small>
+                          )}
+                        </dd>
                       </div>
                     ))}
                   </dl>
