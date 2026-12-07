@@ -348,6 +348,28 @@
   gap: 0.2rem;
 }
 
+.voyage-forecast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.voyage-gain {
+  color: #2f684d;
+  font-weight: 680;
+}
+
+.voyage-loss {
+  color: #934230;
+  font-weight: 650;
+}
+
+.voyage-event-chance {
+  color: #6a532d;
+}
+
 .voyage-encounter {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

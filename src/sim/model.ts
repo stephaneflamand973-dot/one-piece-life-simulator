@@ -70,6 +70,19 @@ export interface ActionCost {
   coins: number;
 }
 
+export interface ActivityForecastEffect {
+  stat: keyof Stats;
+  min: number;
+  max: number;
+}
+
+export interface ActivityForecast {
+  /** Net changes when the activity is available, before any event choice. */
+  effects: ActivityForecastEffect[];
+  /** Probability of an event on completion, between 0 and 1. */
+  eventChance: number;
+}
+
 export const statNames = {
   health: "santé",
   energy: "énergie",

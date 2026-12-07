@@ -7,6 +7,7 @@ import {
 } from "./content";
 import type {
   ActionCost,
+  ActivityForecast,
   ActivityId,
   Character,
   EventId,
@@ -22,6 +23,8 @@ import { hashSeed, randomStep } from "./random";
 export { isGameState } from "./validation";
 export type {
   ActionCost,
+  ActivityForecast,
+  ActivityForecastEffect,
   ActivityId,
   Character,
   GameState,
@@ -32,6 +35,7 @@ export type {
   WorldConfig,
 } from "./model";
 
+const workPayVariance = 12;
 const energyModifier = { story: -4, balanced: 0, survival: 5 } as const;
 const eventModifier = { story: -0.07, balanced: 0, survival: 0.1 } as const;
 const paceMultiplier = { slow: 0.75, normal: 1, fast: 1.5 } as const;
@@ -197,6 +201,18 @@ function statChanges(previous: Stats, current: Stats): string {
   return changes.length ? ` Bilan · ${changes.join(" · ")}.` : "";
 }
 
+function statsAfterCost(
+  stats: Stats,
+  cost: ActionCost,
+  effects: Partial<Stats>,
+): Stats {
+  return changeStats(stats, {
+    ...effects,
+    energy: (effects.energy ?? 0) - cost.energy,
+    coins: (effects.coins ?? 0) - cost.coins,
+  });
+}
+
 function advanceTurn(
   state: GameState,
   cost: ActionCost,
@@ -204,11 +220,7 @@ function advanceTurn(
   title: string,
   text: string,
 ): GameState {
-  const stats = changeStats(state.stats, {
-    ...effects,
-    energy: (effects.energy ?? 0) - cost.energy,
-    coins: (effects.coins ?? 0) - cost.coins,
-  });
+  const stats = statsAfterCost(state.stats, cost, effects);
   const hour = (state.hour + cost.hours) % 24;
   const day = Math.min(
     Number.MAX_SAFE_INTEGER,
@@ -247,7 +259,7 @@ function pending(id: EventId): PendingEvent {
 
 function encounter(state: GameState, chance: number): GameState {
   const check = randomStep(state.random);
-  if (check.value >= chance + eventModifier[state.world.difficulty]) {
+  if (check.value >= chance) {
     return { ...state, random: check.next };
   }
 
@@ -259,43 +271,79 @@ function encounter(state: GameState, chance: number): GameState {
   return { ...state, random: selection.next, pendingEvent: pending(id) };
 }
 
+function activityEffects(
+  state: GameState,
+  id: ActivityId,
+  workPayBonus = 0,
+): Partial<Stats> {
+  const effects = { ...activities[id].effects };
+  const { career } = state.character;
+
+  if (id === "work") {
+    effects.coins =
+      (effects.coins ?? 0) + workPayBonus + Math.floor(state.stats.skill / 15);
+    if (career === "Marchand") effects.coins += 8;
+    if (career === "Mécanicien") effects.skill = 3;
+  }
+  if (id === "train" && career === "Duelliste") effects.skill = 11;
+  if (id === "explore" && career === "Cartographe") effects.skill = 5;
+  if (id === "trade" && career === "Marchand") effects.reputation = 8;
+  if (id === "rest" && career === "Cuisinier") effects.morale = 14;
+  if (id === "rest" && career === "Médecin") effects.health = 24;
+  return effects;
+}
+
+function activityEventChance(state: GameState, id: ActivityId): number {
+  if (id === "rest" || id === "trade") return 0;
+  if (id === "explore") return 1;
+  return 0.12 + eventModifier[state.world.difficulty];
+}
+
+export function getActivityForecast(
+  state: GameState,
+  id: ActivityId,
+): ActivityForecast {
+  const cost = getActivityCost(state, id);
+  const minimum = statsAfterCost(state.stats, cost, activityEffects(state, id));
+  const maximum =
+    id === "work"
+      ? statsAfterCost(
+          state.stats,
+          cost,
+          activityEffects(state, id, workPayVariance - 1),
+        )
+      : minimum;
+
+  const effects: ActivityForecast["effects"] = [];
+  for (const stat of Object.keys(statNames) as (keyof Stats)[]) {
+    const min = minimum[stat] - state.stats[stat];
+    const max = maximum[stat] - state.stats[stat];
+    if (min !== 0 || max !== 0) effects.push({ stat, min, max });
+  }
+  return { effects, eventChance: activityEventChance(state, id) };
+}
+
 export function performActivity(state: GameState, id: ActivityId): GameState {
   if (!Object.hasOwn(activities, id) || activityBlockReason(state, id))
     return state;
 
   const activity = activities[id];
   const cost = getActivityCost(state, id);
-  const effects = { ...activity.effects };
-  let random = state.random;
-
-  if (id === "work") {
-    const roll = randomStep(state.random);
-    random = roll.next;
-    effects.coins =
-      18 + Math.floor(roll.value * 12) + Math.floor(state.stats.skill / 15);
-    if (state.character.career === "Marchand") effects.coins += 8;
-    if (state.character.career === "Mécanicien") effects.skill = 3;
-  }
-  if (id === "train" && state.character.career === "Duelliste")
-    effects.skill = 11;
-  if (id === "explore" && state.character.career === "Cartographe")
-    effects.skill = 5;
-  if (id === "trade" && state.character.career === "Marchand")
-    effects.reputation = 8;
-  if (id === "rest" && state.character.career === "Cuisinier")
-    effects.morale = 14;
-  if (id === "rest" && state.character.career === "Médecin")
-    effects.health = 24;
-
+  const roll = id === "work" ? randomStep(state.random) : null;
+  const effects = activityEffects(
+    state,
+    id,
+    roll ? Math.floor(roll.value * workPayVariance) : 0,
+  );
   const next = advanceTurn(
-    { ...state, random },
+    { ...state, random: roll?.next ?? state.random },
     cost,
     effects,
     activity.title,
     activity.text,
   );
-  if (id === "rest" || id === "trade") return next;
-  return encounter(next, id === "explore" ? 1.1 : 0.12);
+  const eventChance = activityEventChance(state, id);
+  return eventChance === 0 ? next : encounter(next, eventChance);
 }
 
 export function travel(state: GameState, islandId: string): GameState {
@@ -316,7 +364,8 @@ export function travel(state: GameState, islandId: string): GameState {
       `Traversée vers ${island.name}`,
       island.description,
     ),
-    state.world.climate === "harsh" ? 0.38 : 0.22,
+    (state.world.climate === "harsh" ? 0.38 : 0.22) +
+      eventModifier[state.world.difficulty],
   );
 }
 

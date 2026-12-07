@@ -65,3 +65,26 @@ test("en Survie, travaille et se repose pour reprendre la mer", async ({
     actual.getByRole("heading", { name: location, exact: true }),
   ).toBeVisible();
 });
+
+test("compare les effets annoncés puis le bilan d’un repos", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+
+  const work = page.getByRole("button", { name: "Travailler", exact: true });
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  const explore = page.getByRole("button", { name: "Explorer", exact: true });
+  await expect(work).toContainText(/\+\d+ à \+\d+ pièces/);
+  await expect(work).toContainText(/\d+.*% de chance d’événement/);
+  await expect(explore).toContainText("Événement garanti");
+  await expect(rest).toContainText("+17 énergie");
+
+  await rest.click();
+  const activities = page.getByRole("region", { name: "Activités" });
+  await expect(activities.getByText(/Bilan.*\+17 énergie/)).toBeVisible();
+  await expect(rest).not.toContainText("+17 énergie");
+});

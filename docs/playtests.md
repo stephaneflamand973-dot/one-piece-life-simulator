@@ -10,6 +10,7 @@ Inscrire une ligne après une partie effectivement jouée. Identifier précisém
 | ---------------- | ---------------- | --------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 01 · 7 déc. 2026 | 0.1.0 puis 0.1.1 | Chromium, iPhone SE émulé à 320 × 568, clavier et tactile | Première visite, réglages par défaut et graine Marée verte | Création, changement d’étape, verrouillage, départ, nouvelle création puis retour à la partie | Le bouton Suivant gardait le focus et Tab quittait les champs. Le nom saisi disparaissait au rechargement et au retour au carnet. Tests de rejeu sur Chromium ordinateur et Pixel 7.                                   |
 | 02 · 7 déc. 2026 | 0.1.0 puis 0.1.1 | Chromium ordinateur et Pixel 7 émulé à 390 × 844          | Explorateur prudent, atlas-52, rude, survie, rapide        | Cinq activités, trois choix d’événements, deux traversées, récupération et reprise            | Le repos a rendu 44 points d’énergie et débloqué l’exploration. Les bilans étaient hors champ. Après correction, chaque bilan était visible au point d’action et le clavier restait dans la carte après une traversée. |
+| 03 · 7 déc. 2026 | 0.1.2            | Chromium, iPhone SE émulé à 320 × 568                     | Première partie, AUBE-271                                  | Comparer les activités et se reposer pour vérifier la prévision                               | Le travail annonce 19 à 30 pièces. Le repos annonce puis rapporte 17 points d’énergie. Aucun débordement horizontal. Sur cet écran, 1 109 px séparent le premier bouton d’activité et la carte.                        |
 
 ## Parcours candidats
 
@@ -26,13 +27,14 @@ Ces parcours orientent les prochaines sessions. Le statut se lit dans le registr
 
 ## Incidents
 
-| ID    | Priorité | Session et preuve                            | Résumé                                                                                    | État    | Correction et nouvelle vérification                                                    |
-| ----- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| PT-01 | Élevée   | 01, nom modifié et verrouillé                | Le brouillon disparaît au rechargement ou après un aller-retour vers la partie existante. | Corrigé | Brouillon local distinct de la sauvegarde. Étape, graine, champs et verrous restitués. |
-| PT-02 | Élevée   | 01, Suivant au clavier puis Tab              | Le focus reste en bas et saute les contrôles de la nouvelle étape.                        | Corrigé | Focus sur le titre, puis Tab atteint les options.                                      |
-| PT-03 | Moyenne  | 01, mesure à 320 px                          | Commandes de tirage et de verrouillage de 40 × 40 px.                                     | Corrigé | Boutons agrandis à 44 × 44 px et contrôlés sur deux profils.                           |
-| PT-04 | Élevée   | 02, actions puis traversées sur Pixel 7      | Conséquences hors champ et focus perdu à l’arrivée sur une île.                           | Corrigé | Bilan près de l’action, journal conservé et focus à l’arrivée.                         |
-| PT-05 | Moyenne  | 02, travail, entraînement, repos et commerce | Les coûts précèdent la décision. Les bénéfices sont découverts après l’action.            | Ouvert  | Rendre visibles des estimations fidèles aux règles et aux plafonds.                    |
+| ID    | Priorité | Session et preuve                                   | Résumé                                                                                    | État    | Correction et nouvelle vérification                                                    |
+| ----- | -------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
+| PT-01 | Élevée   | 01, nom modifié et verrouillé                       | Le brouillon disparaît au rechargement ou après un aller-retour vers la partie existante. | Corrigé | Brouillon local distinct de la sauvegarde. Étape, graine, champs et verrous restitués. |
+| PT-02 | Élevée   | 01, Suivant au clavier puis Tab                     | Le focus reste en bas et saute les contrôles de la nouvelle étape.                        | Corrigé | Focus sur le titre, puis Tab atteint les options.                                      |
+| PT-03 | Moyenne  | 01, mesure à 320 px                                 | Commandes de tirage et de verrouillage de 40 × 40 px.                                     | Corrigé | Boutons agrandis à 44 × 44 px et contrôlés sur deux profils.                           |
+| PT-04 | Élevée   | 02, actions puis traversées sur Pixel 7             | Conséquences hors champ et focus perdu à l’arrivée sur une île.                           | Corrigé | Bilan près de l’action, journal conservé et focus à l’arrivée.                         |
+| PT-05 | Moyenne  | 02, travail, entraînement, repos et commerce        | Les coûts précèdent la décision. Les bénéfices sont découverts après l’action.            | Corrigé | Fourchettes de salaire, effets plafonnés et probabilité d’événement vérifiés.          |
+| PT-06 | Moyenne  | 03, iPhone SE émulé, 1 109 px du travail à la carte | Consulter la carte puis revenir aux activités demande un long défilement.                 | Ouvert  | Tester des accès rapides dans le carnet.                                               |
 
 ### Fiche à utiliser pour une observation
 
@@ -46,4 +48,4 @@ Ces parcours orientent les prochaines sessions. Le statut se lit dans le registr
 
 ## Point de reprise
 
-La 0.1.1 termine le premier cycle. Le parcours Survie et la reprise de création sont rejouables via `npm run playtest`. Le prochain cycle traite PT-05 en observant l’utilité et l’encombrement des cartes d’activités sur un écran étroit. Safari sur iPhone physique reste à couvrir.
+La 0.1.1 est déployée sur GitHub Pages et son jeu compilé a été rejoué au format iPhone SE émulé. La 0.1.2 vérifie les prévisions avant les activités. Les contrôles de cette révision comptent 15 tests Vitest et 16 tests Playwright réussis. Reprendre par PT-06, avec une navigation tactile à 320 px et un contrôle clavier. Safari sur iPhone physique reste à couvrir.

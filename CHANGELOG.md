@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.2 · 7 décembre 2026
+
+- Fourchettes de revenus, effets prévus sur les statistiques et probabilité d’événement visibles avant une activité.
+- Prévisions calculées avec les mêmes règles et plafonds que le moteur, sans modifier la graine ni la sauvegarde.
+
 ## 0.1.1 · 7 décembre 2026
 
 - Brouillon de création repris après rechargement ou retour à une partie existante.

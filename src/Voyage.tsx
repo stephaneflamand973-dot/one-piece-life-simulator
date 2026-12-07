@@ -22,6 +22,7 @@ import {
 import {
   activityBlockReason,
   getActivityCost,
+  getActivityForecast,
   getTravelCost,
   performActivity,
   resolveEvent,
@@ -79,6 +80,11 @@ const statistics = [
 ] as const;
 
 const formatNumber = new Intl.NumberFormat("fr");
+const formatDelta = new Intl.NumberFormat("fr", { signDisplay: "exceptZero" });
+const formatPercent = new Intl.NumberFormat("fr", { style: "percent" });
+const statLabels = new Map(
+  statistics.map(({ id, label }) => [id, label.toLocaleLowerCase("fr")]),
+);
 const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 
 type FeedbackPosition =
@@ -116,6 +122,43 @@ function Cost({
         <span>
           <Coins size={13} aria-hidden="true" />
           {coins} pièces
+        </span>
+      )}
+    </span>
+  );
+}
+
+function ActivityForecast({
+  effects,
+  eventChance,
+}: ReturnType<typeof getActivityForecast>) {
+  const relevant = effects.filter(
+    ({ stat, max }) =>
+      max > 0 || (stat !== "energy" && stat !== "coins" && max < 0),
+  );
+  if (relevant.length === 0 && eventChance === 0) return null;
+
+  return (
+    <span className="voyage-forecast">
+      {relevant.map(({ stat, min, max }) => {
+        let amount = formatDelta.format(max);
+        if (min !== max) {
+          amount =
+            min === 0
+              ? `jusqu’à ${amount}`
+              : `${formatDelta.format(min)} à ${amount}`;
+        }
+        return (
+          <span key={stat} className={max > 0 ? "voyage-gain" : "voyage-loss"}>
+            {amount} {statLabels.get(stat)}
+          </span>
+        );
+      })}
+      {eventChance > 0 && (
+        <span className="voyage-event-chance">
+          {eventChance === 1
+            ? "Événement garanti"
+            : `${formatPercent.format(eventChance)} de chance d’événement`}
         </span>
       )}
     </span>
@@ -303,6 +346,7 @@ export function Voyage({
                       >
                         <span>{description}</span>
                         <Cost {...getActivityCost(state, id)} />
+                        <ActivityForecast {...getActivityForecast(state, id)} />
                         {reason && !state.pendingEvent && (
                           <span className="voyage-blocked">{reason}</span>
                         )}
