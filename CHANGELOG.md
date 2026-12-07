@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.4 · 7 décembre 2026
+
+- Compteur d’îles découvertes et repère des escales déjà visitées sur la carte.
+- Message commun quand les ressources ou une rencontre bloquent les traversées.
+
 ## 0.1.3 · 7 décembre 2026
 
 - Raccourcis tactiles dans le carnet pour rejoindre les activités, le journal et la carte.

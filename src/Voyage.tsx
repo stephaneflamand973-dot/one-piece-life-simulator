@@ -179,6 +179,13 @@ export function Voyage({
   const [feedback, setFeedback] = useState<TurnFeedback | null>(null);
   const recentEntry = state.journal[0];
   const location = state.islands.find((island) => island.id === state.location);
+  const destination = state.islands.find(
+    (island) => island.id !== state.location,
+  );
+  const passageBlock = destination
+    ? travelBlockReason(state, destination.id)
+    : null;
+  const discoveries = state.visited.length;
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
 
@@ -430,14 +437,22 @@ export function Voyage({
               Carte des îles
             </h2>
             <Cost {...getTravelCost(state)} />
+            <p className="voyage-chart-progress">
+              {discoveries}{" "}
+              {discoveries === 1 ? "île découverte" : "îles découvertes"} sur{" "}
+              {state.islands.length}
+            </p>
+            {passageBlock && (
+              <p className="voyage-chart-reason" id="voyage-passage-block">
+                {passageBlock}
+              </p>
+            )}
           </div>
           {state.islands.length ? (
             <ul className="voyage-islands" role="list">
               {state.islands.map((island) => {
                 const current = island.id === state.location;
-                const reason = current
-                  ? null
-                  : travelBlockReason(state, island.id);
+                const visited = state.visited.includes(island.id);
                 return (
                   <li
                     key={island.id}
@@ -465,9 +480,15 @@ export function Voyage({
                         </>
                       ) : (
                         <>
+                          {visited && (
+                            <span className="voyage-port">Déjà visitée</span>
+                          )}
                           <button
                             type="button"
-                            disabled={reason !== null}
+                            disabled={passageBlock !== null}
+                            aria-describedby={
+                              passageBlock ? "voyage-passage-block" : undefined
+                            }
                             aria-label={`Naviguer vers ${island.name}`}
                             onClick={() =>
                               applyTurn(travel(state, island.id), {
@@ -478,9 +499,6 @@ export function Voyage({
                           >
                             Naviguer <ArrowRight size={15} aria-hidden="true" />
                           </button>
-                          {reason && !state.pendingEvent && (
-                            <p className="voyage-chart-reason">{reason}</p>
-                          )}
                         </>
                       )}
                     </div>

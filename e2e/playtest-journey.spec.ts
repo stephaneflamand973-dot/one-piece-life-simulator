@@ -131,3 +131,45 @@ test("rejoint la carte et revient aux activités sur petit écran", async ({
     page.getByRole("button", { name: "Travailler", exact: true }),
   ).toBeInViewport();
 });
+
+test("distingue les îles visitées après deux traversées et un rechargement", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+
+  const chart = page.getByRole("complementary", { name: "Carte des îles" });
+  const first = chart.getByRole("button", { name: /^Naviguer vers / }).first();
+  const destination = (await first.getAttribute("aria-label"))?.slice(
+    "Naviguer vers ".length,
+  );
+  expect(destination).toBeTruthy();
+  await expect(
+    chart.getByText("1 île découverte sur 5", { exact: true }),
+  ).toBeVisible();
+
+  await first.click();
+  const encounter = page.getByRole("region", {
+    name: /La chaloupe renversée|La carte déchirée|Les feux du solstice|Le grain de travers/,
+  });
+  if (await encounter.isVisible())
+    await encounter.getByRole("button").last().click();
+  await chart
+    .getByRole("button", { name: "Naviguer vers Port-Écume", exact: true })
+    .click();
+  await page.reload();
+
+  await expect(
+    chart.getByText("2 îles découvertes sur 5", { exact: true }),
+  ).toBeVisible();
+  const visited = chart.getByRole("listitem").filter({
+    has: page.getByRole("heading", { name: destination, exact: true }),
+  });
+  await expect(
+    visited.getByText("Déjà visitée", { exact: true }),
+  ).toBeVisible();
+  await expect(chart.getByText("Déjà visitée", { exact: true })).toHaveCount(1);
+});

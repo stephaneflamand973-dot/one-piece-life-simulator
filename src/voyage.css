@@ -542,7 +542,17 @@
   color: #d0dde0;
 }
 
-.voyage-islands .voyage-chart-reason {
+.voyage-chart-progress,
+.voyage-chart-reason {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+}
+
+.voyage-chart-progress {
+  color: #d3e2e8;
+}
+
+.voyage-chart-reason {
   color: #f3cfb1;
 }
 

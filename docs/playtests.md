@@ -12,6 +12,7 @@ Inscrire une ligne après une partie effectivement jouée. Identifier précisém
 | 02 · 7 déc. 2026 | 0.1.0 puis 0.1.1 | Chromium ordinateur et Pixel 7 émulé à 390 × 844          | Explorateur prudent, atlas-52, rude, survie, rapide        | Cinq activités, trois choix d’événements, deux traversées, récupération et reprise            | Le repos a rendu 44 points d’énergie et débloqué l’exploration. Les bilans étaient hors champ. Après correction, chaque bilan était visible au point d’action et le clavier restait dans la carte après une traversée. |
 | 03 · 7 déc. 2026 | 0.1.2            | Chromium, iPhone SE émulé à 320 × 568                     | Première partie, AUBE-271                                  | Comparer les activités et se reposer pour vérifier la prévision                               | Le travail annonce 19 à 30 pièces. Le repos annonce puis rapporte 17 points d’énergie. Aucun débordement horizontal. Sur cet écran, 1 109 px séparent le premier bouton d’activité et la carte.                        |
 | 04 · 7 déc. 2026 | 0.1.3            | Chromium, iPhone SE émulé à 320 × 568, tactile et clavier | Nouvelle partie, AUBE-271                                  | Carte, première traversée, journal et retour aux activités                                    | Les trois raccourcis restent accessibles pendant le défilement. Le titre ciblé reçoit le focus, reste visible et précède les commandes au clavier.                                                                     |
+| 05 · 7 déc. 2026 | 0.1.3 puis 0.1.4 | Chromium, iPhone SE émulé à 320 × 568                     | Cartographe, AUBE-271                                      | Port-Écume → Relais du Souffle → Port-Écume et rechargement                                   | Relais du Souffle se présentait comme une île jamais visitée. Le rejeu montre « Déjà visitée » et deux îles découvertes sur cinq après rechargement.                                                                   |
 
 ## Parcours candidats
 
@@ -36,6 +37,7 @@ Ces parcours orientent les prochaines sessions. Le statut se lit dans le registr
 | PT-04 | Élevée   | 02, actions puis traversées sur Pixel 7             | Conséquences hors champ et focus perdu à l’arrivée sur une île.                           | Corrigé | Bilan près de l’action, journal conservé et focus à l’arrivée.                                          |
 | PT-05 | Moyenne  | 02, travail, entraînement, repos et commerce        | Les coûts précèdent la décision. Les bénéfices sont découverts après l’action.            | Corrigé | Fourchettes de salaire, effets plafonnés et probabilité d’événement vérifiés.                           |
 | PT-06 | Moyenne  | 03, iPhone SE émulé, 1 109 px du travail à la carte | Consulter la carte puis revenir aux activités demande un long défilement.                 | Corrigé | Raccourcis conservés à l’écran et parcours Carte → Journal → Activités rejoué au toucher et au clavier. |
+| PT-07 | Moyenne  | 05, retour au port et rechargement                  | Les destinations déjà visitées se confondent avec les nouvelles.                          | Corrigé | La carte indique les visites et le total. La raison d’un blocage commun est affichée une seule fois.    |
 
 ### Fiche à utiliser pour une observation
 
@@ -49,4 +51,4 @@ Ces parcours orientent les prochaines sessions. Le statut se lit dans le registr
 
 ## Point de reprise
 
-La 0.1.2 a été déployée sur GitHub Pages. La 0.1.3 ajoute les accès rapides sur petit écran. Le jeu en local a passé 15 tests Vitest et 18 tests Playwright sur Chromium. Reprendre par une partie de découverte prolongée et vérifier la lisibilité des escales déjà visitées après rechargement. Safari sur iPhone physique reste à couvrir.
+La 0.1.3 est déployée sur GitHub Pages. La 0.1.4 conserve les repères de visite après rechargement. Elle passe 15 tests Vitest et 20 tests Playwright sur Chromium. Reprendre par une longue exploration et vérifier la variété des rencontres. Safari sur iPhone physique reste à couvrir.
