@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 0.1.1 · 7 décembre 2026
+
+- Brouillon de création repris après rechargement ou retour à une partie existante.
+- Focus clavier déplacé au titre de chaque étape et commandes de personnalisation de 44 px.
+- Bilans placés près des actions et focus restauré après les traversées.
+- Compétence de playtest autonome, registre de reprise et commande `npm run playtest`.
+
 ## 0.1.0 · 7 décembre 2026
 
 - Configuration de la graine, du climat, de la difficulté et du rythme du temps.

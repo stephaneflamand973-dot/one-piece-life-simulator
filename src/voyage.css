@@ -234,6 +234,35 @@
   gap: 0.6rem;
 }
 
+.voyage-action-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+
+.voyage-turn-result {
+  margin: 0.5rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #e1ccaa;
+  border-inline-start: 3px solid #946b2e;
+  border-radius: 0.55rem;
+  background: #fbf0da;
+  color: #513710;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 0.7rem;
+}
+
+.voyage-turn-result p {
+  margin: 0.2rem 0 0;
+  color: inherit;
+}
+
+.voyage-section-heading + .voyage-turn-result {
+  margin-bottom: 0.65rem;
+}
+
 .voyage-action {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -454,6 +483,16 @@
   color: #d0dde0;
   font-size: 0.8rem;
   line-height: 1.45;
+}
+
+.voyage-islands .voyage-turn-result {
+  border-color: #9c8052;
+  background: #243f4b;
+  color: #fff3de;
+}
+
+.voyage-islands .voyage-turn-result p {
+  color: inherit;
 }
 
 .voyage-port {

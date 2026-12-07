@@ -1,0 +1,49 @@
+# Registre des playtests
+
+Ce registre suit les parties jouées via l’interface. Les suites automatisées et les contrôles de compilation sont détaillés dans le [rapport de tests](tests.md). La [procédure de playtest](../.agents/skills/playtest-loop/SKILL.md) permet de reprendre la boucle depuis le dernier point de reprise.
+
+## Sessions observées
+
+Inscrire une ligne après une partie effectivement jouée. Identifier précisément le matériel, le navigateur et le mode de vérification. Une émulation Chromium ou WebKit représente un environnement de test distinct d’un iPhone physique.
+
+| Session          | Révision servie  | Cible et navigateur                                       | Profil, graine et réglages                                 | Parcours joué                                                                                 | Résultat et preuve                                                                                                                                                                                                     |
+| ---------------- | ---------------- | --------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 · 7 déc. 2026 | 0.1.0 puis 0.1.1 | Chromium, iPhone SE émulé à 320 × 568, clavier et tactile | Première visite, réglages par défaut et graine Marée verte | Création, changement d’étape, verrouillage, départ, nouvelle création puis retour à la partie | Le bouton Suivant gardait le focus et Tab quittait les champs. Le nom saisi disparaissait au rechargement et au retour au carnet. Tests de rejeu sur Chromium ordinateur et Pixel 7.                                   |
+| 02 · 7 déc. 2026 | 0.1.0 puis 0.1.1 | Chromium ordinateur et Pixel 7 émulé à 390 × 844          | Explorateur prudent, atlas-52, rude, survie, rapide        | Cinq activités, trois choix d’événements, deux traversées, récupération et reprise            | Le repos a rendu 44 points d’énergie et débloqué l’exploration. Les bilans étaient hors champ. Après correction, chaque bilan était visible au point d’action et le clavier restait dans la carte après une traversée. |
+
+## Parcours candidats
+
+Ces parcours orientent les prochaines sessions. Le statut se lit dans le registre des sessions.
+
+| Profil de joueur                        | Objectif de jeu                                                                                                      | Points à observer                                                                                                                                                                                          |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nouveau joueur sur smartphone           | Ouvrir le jeu, créer un personnage via un mode guidé, partir et jouer une activité.                                  | Lecture et navigation au pouce, visibilité des commandes, défilement, clavier virtuel, compréhension du premier retour d’action.                                                                           |
+| Joueur qui veut maîtriser la génération | Configurer le monde, éditer le personnage, verrouiller des champs et essayer les tirages global et partiel.          | Compréhension des différences entre modes, stabilité des champs verrouillés, reproductibilité sur une deuxième création.                                                                                   |
+| Explorateur                             | Examiner les destinations, traverser, explorer puis décider lors d’une rencontre.                                    | Coûts et blocages compréhensibles, temps qui avance, conséquences dans les statistiques et le journal.                                                                                                     |
+| Joueur prudent                          | Tester une configuration difficile, dépenser de l’énergie et tenter de récupérer assez pour reprendre les activités. | Alternatives visibles quand des ressources manquent, cohérence des coûts, récupération possible et rythme satisfaisant.                                                                                    |
+| Joueur qui revient                      | Continuer une partie après rechargement, exporter puis reprendre via l’import dans un profil de test distinct.       | Progression restaurée et suite jouable, retour exploitable pour un fichier invalide.                                                                                                                       |
+| Joueur sur iPhone                       | Faire une création et une activité via Safari sur iPhone physique si cet accès existe.                               | Portrait, paysage, gestes, zones accessibles autour de l’encoche et du clavier, persistance après retour dans l’onglet. À défaut, observer le parcours en WebKit ou en émulation et qualifier le résultat. |
+
+## Incidents
+
+| ID    | Priorité | Session et preuve                            | Résumé                                                                                    | État    | Correction et nouvelle vérification                                                    |
+| ----- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
+| PT-01 | Élevée   | 01, nom modifié et verrouillé                | Le brouillon disparaît au rechargement ou après un aller-retour vers la partie existante. | Corrigé | Brouillon local distinct de la sauvegarde. Étape, graine, champs et verrous restitués. |
+| PT-02 | Élevée   | 01, Suivant au clavier puis Tab              | Le focus reste en bas et saute les contrôles de la nouvelle étape.                        | Corrigé | Focus sur le titre, puis Tab atteint les options.                                      |
+| PT-03 | Moyenne  | 01, mesure à 320 px                          | Commandes de tirage et de verrouillage de 40 × 40 px.                                     | Corrigé | Boutons agrandis à 44 × 44 px et contrôlés sur deux profils.                           |
+| PT-04 | Élevée   | 02, actions puis traversées sur Pixel 7      | Conséquences hors champ et focus perdu à l’arrivée sur une île.                           | Corrigé | Bilan près de l’action, journal conservé et focus à l’arrivée.                         |
+| PT-05 | Moyenne  | 02, travail, entraînement, repos et commerce | Les coûts précèdent la décision. Les bénéfices sont découverts après l’action.            | Ouvert  | Rendre visibles des estimations fidèles aux règles et aux plafonds.                    |
+
+### Fiche à utiliser pour une observation
+
+- ID, date et révision servie.
+- Cible, navigateur, appareil ou émulation, dimensions utiles et méthode d’entrée.
+- Profil de joueur, graine, réglages, écran de départ et sauvegarde de test si nécessaire.
+- Étapes effectuées via l’interface, résultat obtenu, résultat attendu et fréquence de reproduction.
+- Conséquence pour le joueur et priorité retenue.
+- Capture, trace ou chemin vers le rapport, si disponible.
+- Correctif, contrôles exécutés, nouvelle révision servie et résultat du parcours rejoué.
+
+## Point de reprise
+
+La 0.1.1 termine le premier cycle. Le parcours Survie et la reprise de création sont rejouables via `npm run playtest`. Le prochain cycle traite PT-05 en observant l’utilité et l’encombrement des cartes d’activités sur un écran étroit. Safari sur iPhone physique reste à couvrir.

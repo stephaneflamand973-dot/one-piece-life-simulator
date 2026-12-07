@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { Setup } from "./Setup";
+import { clearSetupDraft, readSetupDraft } from "./setupDraft";
 import { Voyage } from "./Voyage";
 import {
   startGame,
@@ -37,6 +38,7 @@ export function App() {
   const [loaded] = useState(loadSave);
   const [game, setGame] = useState(loaded.game);
   const [showSetup, setShowSetup] = useState(!loaded.game);
+  const [hasDraft, setHasDraft] = useState(() => Boolean(readSetupDraft()));
   const [storageNotice, setStorageNotice] = useState(loaded.message);
   const [dialogNotice, setDialogNotice] = useState("");
   const [importing, setImporting] = useState(false);
@@ -47,14 +49,17 @@ export function App() {
     try {
       localStorage.setItem(storageKey, encodeSave(next));
       setStorageNotice("");
+      return true;
     } catch {
       setStorageNotice(
         "Le navigateur n’a pas pu enregistrer votre partie. Exportez-la pour la conserver.",
       );
+      return false;
     }
   }
 
   function showVoyage() {
+    setHasDraft(Boolean(readSetupDraft()));
     setShowSetup(false);
     window.scrollTo({ top: 0 });
   }
@@ -67,7 +72,7 @@ export function App() {
       )
     )
       return;
-    save(startGame(world, character));
+    if (save(startGame(world, character))) clearSetupDraft();
     showVoyage();
   }
 
@@ -149,7 +154,13 @@ export function App() {
                 }}
               >
                 {showSetup ? <Compass size={17} /> : <Plus size={17} />}
-                <span>{showSetup ? "Reprendre" : "Nouvelle partie"}</span>
+                <span>
+                  {showSetup
+                    ? "Reprendre"
+                    : hasDraft
+                      ? "Reprendre la création"
+                      : "Nouvelle partie"}
+                </span>
               </button>
             )}
             <button type="button" className="header-button" onClick={openSaves}>

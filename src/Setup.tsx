@@ -18,7 +18,7 @@ import {
   Waves,
   Wind,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   applyArchetype,
   archetypes,
@@ -31,8 +31,14 @@ import {
 } from "./creation";
 import type { Character, WorldConfig } from "./sim";
 
-type Stage = 0 | 1 | 2;
-type Mode = "custom" | "archetype" | "random";
+import {
+  persistSetupDraft,
+  readSetupDraft,
+  type Locks,
+  type Mode,
+  type Stage,
+} from "./setupDraft";
+
 const steps = [
   { title: "Le monde", detail: "Définir l’univers", icon: Compass },
   { title: "Personnage", detail: "Créer votre alter ego", icon: Feather },
@@ -152,7 +158,9 @@ function SectionTitle({
     <div className="section-title">
       <span className="section-icon">{icon}</span>
       <div>
-        <h2>{title}</h2>
+        <h2 id="setup-stage-title" tabIndex={-1}>
+          {title}
+        </h2>
         <p>{children}</p>
       </div>
     </div>
@@ -164,16 +172,23 @@ export function Setup({
 }: {
   onStart: (world: WorldConfig, character: Character) => void;
 }) {
-  const [stage, setStage] = useState<Stage>(0);
-  const [world, setWorld] = useState(defaultWorld);
-  const [character, setCharacter] = useState(defaultCharacter);
-  const [mode, setMode] = useState<Mode>("custom");
-  const [preset, setPreset] = useState(0);
-  const [locks, setLocks] = useState<Partial<Record<keyof Character, boolean>>>(
-    {},
+  const [initialDraft] = useState(readSetupDraft);
+  const [stage, setStage] = useState<Stage>(initialDraft?.stage ?? 0);
+  const [world, setWorld] = useState(initialDraft?.world ?? defaultWorld);
+  const [character, setCharacter] = useState(
+    initialDraft?.character ?? defaultCharacter,
   );
-  const [draw, setDraw] = useState(0);
+  const [mode, setMode] = useState<Mode>(initialDraft?.mode ?? "custom");
+  const [preset, setPreset] = useState(initialDraft?.preset ?? 0);
+  const [locks, setLocks] = useState<Locks>(initialDraft?.locks ?? {});
+  const [draw, setDraw] = useState(initialDraft?.draw ?? 0);
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (initialDraft || stage !== 0 || world !== defaultWorld) {
+      persistSetupDraft({ stage, world, character, mode, preset, locks, draw });
+    }
+  }, [initialDraft, stage, world, character, mode, preset, locks, draw]);
   const worldReady = world.seed.trim().length > 0;
   const characterReady = validCharacter(character);
   const climate = climates.find(
@@ -230,11 +245,14 @@ export function Setup({
     setStage(next);
     setNotice("");
     if (next !== stage)
-      requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        document
+          .getElementById("setup-stage-title")
+          ?.focus({ preventScroll: true });
         document
           .getElementById("creation-steps")
-          ?.scrollIntoView({ block: "nearest" }),
-      );
+          ?.scrollIntoView({ block: "nearest" });
+      });
   }
 
   function start() {

@@ -27,9 +27,12 @@ npm run test:e2e
 
 Les tests Playwright essaient Chromium à `/usr/bin/chromium` sur le Cloud. Pour un autre exécutable, définissez `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Si aucun exécutable système n’est retenu, installez le navigateur du projet avec `npx playwright install chromium`. Les profils de test couvrent un écran ordinateur et un Pixel 7 émulé.
 
+Pour rejouer les parcours de playtest par l’interface, exécutez `npm run playtest`. Le registre décrit les observations exploratoires et le prochain parcours à jouer.
+
 ## Continuité du studio
 
 - [Instructions de contribution](AGENTS.md) et [studio Codex](docs/codex.md)
 - [Cahier des charges](docs/specification.md) et [architecture](docs/architecture.md)
 - [Registre des tâches](docs/tasks.md), [feuille de route](docs/roadmap.md) et [décisions](docs/decisions.md)
 - [Rapport de tests](docs/tests.md) et [historique des versions](CHANGELOG.md)
+- [Registre des playtests](docs/playtests.md) et [compétence de playtest](.agents/skills/playtest-loop/SKILL.md)

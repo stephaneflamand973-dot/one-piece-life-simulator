@@ -84,8 +84,8 @@ async function expectViewportWidth(page: Page) {
 
 test("personnalise le personnage, limite un tirage à un champ et reproduit le tirage verrouillé", async ({
   page,
-  context,
-}) => {
+  browser,
+}, testInfo) => {
   await enterCharacterCreation(page);
   await expectViewportWidth(page);
   await tryCreationModes(page);
@@ -114,11 +114,27 @@ test("personnalise le personnage, limite un tirage à un champ et reproduit le t
   }
 
   const generated = await totalWithLockedName(page);
-  const replay = await context.newPage();
+  const {
+    baseURL,
+    viewport,
+    isMobile,
+    hasTouch,
+    userAgent,
+    deviceScaleFactor,
+  } = testInfo.project.use;
+  const replay = await browser.newPage({
+    baseURL,
+    viewport,
+    isMobile,
+    hasTouch,
+    userAgent,
+    deviceScaleFactor,
+  });
   await enterCharacterCreation(replay);
   await tryCreationModes(replay);
   await replay.getByRole("button", { name: "Tirer Âge", exact: true }).click();
   expect(await totalWithLockedName(replay)).toEqual(generated);
+  await replay.close();
 });
 
 test("joue une activité puis recharge et importe sa progression", async ({

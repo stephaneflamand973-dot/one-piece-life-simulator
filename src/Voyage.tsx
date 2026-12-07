@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Anchor,
   ArrowRight,
@@ -81,6 +81,16 @@ const statistics = [
 const formatNumber = new Intl.NumberFormat("fr");
 const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 
+type FeedbackPosition =
+  | { kind: "activity"; id: ActivityId }
+  | { kind: "arrival"; id: string }
+  | { kind: "encounter" };
+
+type TurnFeedback = {
+  position: FeedbackPosition;
+  entry: GameState["journal"][number];
+};
+
 function Cost({
   hours,
   energy,
@@ -121,25 +131,50 @@ export function Voyage({
 }) {
   const encounterRef = useRef<HTMLElement>(null);
   const activitiesRef = useRef<HTMLHeadingElement>(null);
-  const returnToActivities = useRef(false);
+  const arrivalRef = useRef<HTMLHeadingElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const [feedback, setFeedback] = useState<TurnFeedback | null>(null);
   const recentEntry = state.journal[0];
   const location = state.islands.find((island) => island.id === state.location);
+  const visibleFeedback =
+    feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
 
   useEffect(() => {
     if (state.pendingEvent) {
       encounterRef.current?.focus();
-    } else if (returnToActivities.current) {
-      returnToActivities.current = false;
-      activitiesRef.current?.focus();
+      return;
     }
-  }, [state.pendingEvent]);
 
-  function handleChoice(choiceId: string) {
-    const next = resolveEvent(state, choiceId);
+    if (visibleFeedback?.position.kind === "encounter") {
+      activitiesRef.current?.focus();
+    } else if (visibleFeedback?.position.kind === "arrival") {
+      arrivalRef.current?.focus({ preventScroll: true });
+    }
+
+    if (visibleFeedback) {
+      feedbackRef.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [state.pendingEvent, visibleFeedback]);
+
+  function applyTurn(next: GameState, position: FeedbackPosition) {
     if (next === state) return;
-    returnToActivities.current = !next.pendingEvent;
+    setFeedback({ position, entry: next.journal[0] });
     onChange(next);
   }
+
+  const feedbackText = visibleFeedback?.entry.text;
+  const arrivalDescription =
+    visibleFeedback?.position.kind === "arrival" ? location?.description : null;
+  const resultText =
+    arrivalDescription && feedbackText?.startsWith(arrivalDescription)
+      ? feedbackText.slice(arrivalDescription.length).trim()
+      : feedbackText;
+  const turnResult = visibleFeedback && (
+    <div className="voyage-turn-result" ref={feedbackRef}>
+      <strong>{visibleFeedback.entry.title}</strong>
+      {resultText && <p>{resultText}</p>}
+    </div>
+  );
 
   return (
     <section className="site-content voyage" aria-labelledby="voyage-title">
@@ -210,7 +245,11 @@ export function Voyage({
                 <button
                   key={choice.id}
                   type="button"
-                  onClick={() => handleChoice(choice.id)}
+                  onClick={() =>
+                    applyTurn(resolveEvent(state, choice.id), {
+                      kind: "encounter",
+                    })
+                  }
                 >
                   {choice.label}
                   <ArrowRight size={16} aria-hidden="true" />
@@ -234,41 +273,51 @@ export function Voyage({
               <p>Choisissez une réponse à l’événement pour continuer.</p>
             )}
           </div>
+          {visibleFeedback?.position.kind === "encounter" && turnResult}
           <div className="voyage-actions">
             {activities.map(({ id, label, description, icon: Icon }) => {
               const reason = activityBlockReason(state, id);
               return (
-                <button
-                  className="voyage-action"
-                  key={id}
-                  type="button"
-                  disabled={reason !== null}
-                  aria-labelledby={`voyage-action-${id}`}
-                  aria-describedby={`voyage-action-desc-${id}`}
-                  onClick={() => onChange(performActivity(state, id))}
-                >
-                  <span className="voyage-action-icon">
-                    <Icon size={21} aria-hidden="true" />
-                  </span>
-                  <span className="voyage-action-text">
-                    <strong id={`voyage-action-${id}`}>{label}</strong>
-                    <span
-                      className="voyage-action-details"
-                      id={`voyage-action-desc-${id}`}
-                    >
-                      <span>{description}</span>
-                      <Cost {...getActivityCost(state, id)} />
-                      {reason && !state.pendingEvent && (
-                        <span className="voyage-blocked">{reason}</span>
-                      )}
+                <div className="voyage-action-card" key={id}>
+                  <button
+                    className="voyage-action"
+                    type="button"
+                    disabled={reason !== null}
+                    aria-labelledby={`voyage-action-${id}`}
+                    aria-describedby={`voyage-action-desc-${id}`}
+                    onClick={() =>
+                      applyTurn(performActivity(state, id), {
+                        kind: "activity",
+                        id,
+                      })
+                    }
+                  >
+                    <span className="voyage-action-icon">
+                      <Icon size={21} aria-hidden="true" />
                     </span>
-                  </span>
-                  <ArrowRight
-                    className="voyage-action-arrow"
-                    size={18}
-                    aria-hidden="true"
-                  />
-                </button>
+                    <span className="voyage-action-text">
+                      <strong id={`voyage-action-${id}`}>{label}</strong>
+                      <span
+                        className="voyage-action-details"
+                        id={`voyage-action-desc-${id}`}
+                      >
+                        <span>{description}</span>
+                        <Cost {...getActivityCost(state, id)} />
+                        {reason && !state.pendingEvent && (
+                          <span className="voyage-blocked">{reason}</span>
+                        )}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      className="voyage-action-arrow"
+                      size={18}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {visibleFeedback?.position.kind === "activity" &&
+                    visibleFeedback.position.id === id &&
+                    turnResult}
+                </div>
               );
             })}
           </div>
@@ -339,17 +388,32 @@ export function Voyage({
                       <MapPin size={17} aria-hidden="true" />
                     )}
                     <div>
-                      <h3>{island.name}</h3>
+                      <h3
+                        ref={current ? arrivalRef : undefined}
+                        tabIndex={current ? -1 : undefined}
+                      >
+                        {island.name}
+                      </h3>
                       <p>{island.description}</p>
                       {current ? (
-                        <span className="voyage-port">Escale actuelle</span>
+                        <>
+                          <span className="voyage-port">Escale actuelle</span>
+                          {visibleFeedback?.position.kind === "arrival" &&
+                            visibleFeedback.position.id === island.id &&
+                            turnResult}
+                        </>
                       ) : (
                         <>
                           <button
                             type="button"
                             disabled={reason !== null}
                             aria-label={`Naviguer vers ${island.name}`}
-                            onClick={() => onChange(travel(state, island.id))}
+                            onClick={() =>
+                              applyTurn(travel(state, island.id), {
+                                kind: "arrival",
+                                id: island.id,
+                              })
+                            }
                           >
                             Naviguer <ArrowRight size={15} aria-hidden="true" />
                           </button>

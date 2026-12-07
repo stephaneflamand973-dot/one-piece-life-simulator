@@ -19,3 +19,5 @@ Le jeu est un sandbox RPG original pour navigateur, jouable sur ordinateur et sm
 Garder le frontend autonome. La persistance locale doit permettre l’export et l’import de sauvegardes versionnées, avec validation avant remplacement de l’état. Le démarrage et le jeu de base doivent fonctionner sans serveur distant, service payant ou API externe obligatoire.
 
 Utiliser les commandes déclarées par le projet. Si aucun manifeste n’existe, l’initialisation de l’application relève d’une mission de développement dédiée. Les rôles, la procédure et leurs modalités de vérification figurent dans [le guide Codex](docs/codex.md).
+
+Pour les missions de jeu autonome, reprendre le [registre des playtests](docs/playtests.md) et utiliser la compétence `playtest-loop`. Consigner les incidents reproduits et le prochain parcours avant de terminer un cycle.
