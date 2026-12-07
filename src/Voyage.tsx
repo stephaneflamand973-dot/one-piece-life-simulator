@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PortContracts } from "./PortContracts";
 import {
   Anchor,
   ArrowRight,
@@ -23,6 +24,7 @@ import {
   activityBlockReason,
   getActivityCost,
   getActivityForecast,
+  getActiveContract,
   getEventChoiceForecast,
   getTravelCost,
   maxJournalEntries,
@@ -198,6 +200,7 @@ export function Voyage({
     ? travelBlockReason(state, destination.id)
     : null;
   const discoveries = state.visited.length;
+  const contractTarget = getActiveContract(state)?.contract.destinationId;
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
 
@@ -297,6 +300,10 @@ export function Voyage({
         <a href="#voyage-activities-title">
           <Compass size={16} aria-hidden="true" />
           Activités
+        </a>
+        <a href="#voyage-contracts-title">
+          <BriefcaseBusiness size={16} aria-hidden="true" />
+          Contrats
         </a>
         <a href="#voyage-journal-title">
           <BookOpen size={16} aria-hidden="true" />
@@ -419,6 +426,10 @@ export function Voyage({
           </div>
         </section>
 
+        <div className="voyage-contracts-panel">
+          <PortContracts state={state} onChange={onChange} />
+        </div>
+
         <section
           className="voyage-panel voyage-journal-panel"
           aria-labelledby="voyage-journal-title"
@@ -493,6 +504,7 @@ export function Voyage({
               {state.islands.map((island) => {
                 const current = island.id === state.location;
                 const visited = state.visited.includes(island.id);
+                const delivery = island.id === contractTarget;
                 return (
                   <li
                     key={island.id}
@@ -505,12 +517,22 @@ export function Voyage({
                     )}
                     <div>
                       <h3
+                        id={`voyage-island-${island.id}`}
                         ref={current ? arrivalRef : undefined}
-                        tabIndex={current ? -1 : undefined}
+                        tabIndex={-1}
                       >
                         {island.name}
                       </h3>
                       <p>{island.description}</p>
+                      {delivery && (
+                        <a
+                          className="voyage-contract-target"
+                          href="#voyage-contracts-title"
+                        >
+                          <BriefcaseBusiness size={14} aria-hidden="true" />
+                          Destination du contrat
+                        </a>
+                      )}
                       {current ? (
                         <>
                           <span className="voyage-port">Escale actuelle</span>

@@ -1,4 +1,10 @@
 import { events, islands, startingIsland } from "./content";
+import {
+  contractActionHours,
+  contractLimits,
+  portClock,
+  portContractId,
+} from "./contracts";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import type { GameState, Island, JournalEntry, PendingEvent } from "./model";
 
@@ -142,6 +148,46 @@ function journal(
   });
 }
 
+function contracts(
+  value: unknown,
+  islands: ReadonlySet<string>,
+  visited: readonly string[],
+  turn: number,
+  hour: number,
+): boolean {
+  if (value === undefined) return true;
+  if (!record(value) || !integer(value.completed, 0, Math.floor(turn / 2)))
+    return false;
+  if (value.active === null) return true;
+  if (value.completed * 2 >= turn || !record(value.active)) return false;
+
+  const { contract, dueAt } = value.active;
+  if (!record(contract) || !integer(dueAt, 0)) return false;
+  const { hours, originId, destinationId } = contract;
+  if (
+    !integer(hours, ...contractLimits.hours) ||
+    !integer(contract.deposit, ...contractLimits.deposit) ||
+    !integer(contract.coins, ...contractLimits.coins) ||
+    !integer(contract.reputation, ...contractLimits.reputation) ||
+    !text(contract.cargo, 80) ||
+    typeof originId !== "string" ||
+    !visited.includes(originId) ||
+    typeof destinationId !== "string" ||
+    !islands.has(destinationId) ||
+    destinationId === originId
+  ) {
+    return false;
+  }
+
+  const signedAt = dueAt - hours;
+  return (
+    signedAt >= 8 + contractActionHours &&
+    signedAt <= hour &&
+    contract.id ===
+      portContractId(originId, destinationId, signedAt - contractActionHours)
+  );
+}
+
 export function isGameState(value: unknown): value is GameState {
   if (
     !record(value) ||
@@ -178,6 +224,15 @@ export function isGameState(value: unknown): value is GameState {
     value.visited[0] === startingIsland.id &&
     value.visited.includes(value.location) &&
     new Set(value.visited).size === value.visited.length &&
-    value.visited.every((id: unknown) => typeof id === "string" && ids.has(id))
+    value.visited.every(
+      (id: unknown) => typeof id === "string" && ids.has(id),
+    ) &&
+    contracts(
+      value.contractBook,
+      ids,
+      value.visited,
+      value.turn,
+      portClock(value.day, value.hour),
+    )
   );
 }

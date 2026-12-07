@@ -181,9 +181,9 @@
 
 .voyage-columns {
   display: grid;
-  grid-template-areas: "activities chart" "journal chart";
+  grid-template-areas: "activities chart" "contracts chart" "journal chart";
   grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   align-items: start;
   gap: 1.25rem;
 }
@@ -194,6 +194,11 @@
 
 .voyage-journal-panel {
   grid-area: journal;
+}
+
+.voyage-contracts-panel {
+  grid-area: contracts;
+  min-width: 0;
 }
 
 .voyage-panel {
@@ -530,6 +535,22 @@
   color: inherit;
 }
 
+.voyage-contract-target {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  min-height: 44px;
+  color: #ffe2aa;
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-underline-offset: 0.2em;
+}
+
+.voyage-contract-target svg {
+  flex: none;
+}
+
 .voyage-port {
   display: inline-block;
   margin-top: 0.35rem;
@@ -646,7 +667,7 @@
     z-index: 2;
     top: env(safe-area-inset-top, 0px);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.25rem;
     padding: 0.25rem;
     border: 1px solid var(--voyage-line);
@@ -679,13 +700,14 @@
   }
 
   .voyage-columns h2,
+  .voyage-islands h3,
   .voyage-encounter,
   .voyage-turn-result {
     scroll-margin-top: calc(4rem + env(safe-area-inset-top, 0px));
   }
 
   .voyage-columns {
-    grid-template-areas: "activities" "journal" "chart";
+    grid-template-areas: "activities" "contracts" "journal" "chart";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }
@@ -711,6 +733,14 @@
 
   .voyage-statistics {
     gap: 0.4rem;
+  }
+
+  .voyage-shortcuts a {
+    font-size: 0.74rem;
+  }
+
+  .voyage-shortcuts a svg {
+    display: none;
   }
 
   .voyage-stat {

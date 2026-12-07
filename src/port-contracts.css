@@ -1,0 +1,241 @@
+.port-contracts {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.3vw, 1.45rem);
+  border: 1px solid var(--line, #e4e3d9);
+  border-radius: 1rem;
+  background: var(--paper, #fffdfa);
+  color: var(--ink, #172f32);
+}
+
+.port-contract-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.port-contract-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.port-contract-heading h2 svg,
+.port-cargo-heading svg {
+  flex: none;
+  color: #876125;
+}
+
+.port-contract-heading p,
+.port-contract-note {
+  margin: 0;
+  color: var(--muted, #526170);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.port-contract-heading p strong {
+  margin-inline-start: 0.3rem;
+  color: var(--ink, #172f32);
+}
+
+.port-contract-note {
+  margin-block: 0.45rem 0.9rem;
+}
+
+.port-contract-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.7rem;
+}
+
+.port-contract-offer,
+.port-contract-active {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--line, #e4e3d9);
+  border-radius: 0.72rem;
+  background: #f9f6ee;
+  overflow-wrap: anywhere;
+}
+
+.port-contract-active {
+  border-color: #b4a07c;
+  background: #fbf3e5;
+}
+
+.port-cargo-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.port-cargo-heading h3 {
+  flex: 1;
+  min-width: 6rem;
+  margin: 0;
+  font-size: 1.01rem;
+  line-height: 1.3;
+  scroll-margin-top: calc(4rem + env(safe-area-inset-top, 0px));
+}
+
+.port-contract-open,
+.port-contract-expired {
+  padding: 0.24rem 0.45rem;
+  border-radius: 0.35rem;
+  background: #e6eee4;
+  color: #2a5b43;
+  font-size: 0.72rem;
+  font-weight: 720;
+}
+
+.port-contract-expired {
+  background: #f3ded7;
+  color: #833624;
+}
+
+.port-contract-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem 0.45rem;
+  margin: 0;
+  color: var(--muted, #526170);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.port-contract-route strong {
+  color: var(--ink, #172f32);
+}
+
+.port-contract-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  gap: 0.6rem;
+  margin: 0.1rem 0 0;
+}
+
+.port-contract-terms dt {
+  color: var(--muted, #526170);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.port-contract-terms dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.83rem;
+  font-weight: 740;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.port-contract-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.port-contracts button,
+.port-contract-map-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 730;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.port-contracts button {
+  padding: 0.5rem 0.7rem;
+}
+
+.port-contract-offer .port-contract-main {
+  justify-self: start;
+}
+
+.port-contracts .port-contract-main {
+  background: var(--navy, #14373e);
+  color: #fffaf0;
+}
+
+.port-contract-main:not(:disabled):hover {
+  background: #24555b;
+}
+
+.port-contracts .port-contract-secondary {
+  border-color: #b8afa0;
+  background: #fffdfa;
+  color: var(--ink, #172f32);
+}
+
+.port-contract-secondary:not(:disabled):hover {
+  background: #f6ecd9;
+}
+
+.port-contracts .port-contract-danger {
+  background: #813f2e;
+  color: #fffaf0;
+}
+
+.port-contract-danger:not(:disabled):hover {
+  background: #973d29;
+}
+
+.port-contracts .port-contract-map-link {
+  justify-self: start;
+  color: #24555b;
+  text-underline-offset: 0.18em;
+}
+
+.port-contract-block {
+  margin: 0;
+  color: #853b29;
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.port-contract-confirmation,
+.port-contract-output:not(:empty) {
+  padding: 0.7rem;
+  border: 1px solid #d5bd98;
+  border-radius: 0.5rem;
+  background: #fff9eb;
+  overflow-wrap: anywhere;
+}
+
+.port-contract-confirmation p,
+.port-contract-output p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.port-contract-confirmation .port-contract-actions {
+  margin-top: 0.5rem;
+}
+
+.port-contract-output:not(:empty) {
+  margin-bottom: 0.7rem;
+}
+
+.port-contract-output strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.89rem;
+}

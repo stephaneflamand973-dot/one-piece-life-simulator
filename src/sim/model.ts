@@ -49,6 +49,27 @@ export interface PendingEvent {
   choices: { id: string; label: string }[];
 }
 
+export interface PortContract {
+  id: string;
+  cargo: string;
+  originId: string;
+  destinationId: string;
+  hours: number;
+  deposit: number;
+  coins: number;
+  reputation: number;
+}
+
+export interface ActivePortContract {
+  contract: PortContract;
+  dueAt: number;
+}
+
+export interface ContractBook {
+  active: ActivePortContract | null;
+  completed: number;
+}
+
 export interface GameState {
   world: WorldConfig;
   character: Character;
@@ -62,6 +83,7 @@ export interface GameState {
   pendingEvent: PendingEvent | null;
   random: number;
   turn: number;
+  contractBook?: ContractBook;
 }
 
 export interface ActionCost {

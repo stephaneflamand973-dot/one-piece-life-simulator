@@ -5,6 +5,7 @@ import {
   islands,
   startingIsland,
 } from "./content";
+import { getActivityCost, getTravelCost, hoursFor } from "./costs";
 import type {
   ActionCost,
   ActivityForecast,
@@ -17,9 +18,20 @@ import type {
   Stats,
   WorldConfig,
 } from "./model";
-import { maxCoins, maxJournalEntries, statNames } from "./model";
+import { statNames } from "./model";
 import { hashSeed, randomStep } from "./random";
+import { advanceTurn, changeStats, statsAfterCost } from "./turn";
 
+export {
+  abandonContract,
+  deliverContract,
+  getActiveContract,
+  getCompletedContracts,
+  getContractBlockReason,
+  getPortContracts,
+  takeContract,
+} from "./contracts";
+export { getActivityCost, getTravelCost } from "./costs";
 export { maxJournalEntries } from "./model";
 export { isGameState } from "./validation";
 export type {
@@ -27,19 +39,19 @@ export type {
   ActivityForecast,
   ActivityForecastEffect,
   ActivityId,
+  ActivePortContract,
   Character,
   GameState,
   Island,
   JournalEntry,
   PendingEvent,
+  PortContract,
   Stats,
   WorldConfig,
 } from "./model";
 
 const workPayVariance = 12;
-const energyModifier = { story: -4, balanced: 0, survival: 5 } as const;
 const eventModifier = { story: -0.07, balanced: 0, survival: 0.1 } as const;
-const paceMultiplier = { slow: 0.75, normal: 1, fast: 1.5 } as const;
 const careers: Partial<
   Record<string, { bonus: Partial<Stats>; description: string }>
 > = {
@@ -77,20 +89,6 @@ const careers: Partial<
 
 export function describeCareer(name: string) {
   return careers[name.trim()]?.description;
-}
-
-function changeStats(stats: Stats, effects: Partial<Stats>): Stats {
-  const next = { ...stats };
-  for (const key of Object.keys(statNames) as (keyof Stats)[]) {
-    next[key] = Math.max(
-      0,
-      Math.min(
-        key === "coins" ? maxCoins : 100,
-        stats[key] + (effects[key] ?? 0),
-      ),
-    );
-  }
-  return next;
 }
 
 function generateIslands(world: WorldConfig): {
@@ -159,33 +157,6 @@ export function startGame(world: WorldConfig, character: Character): GameState {
   };
 }
 
-function hoursFor(state: GameState, base: number): number {
-  return Math.max(1, Math.round(base * paceMultiplier[state.world.pace]));
-}
-
-export function getActivityCost(state: GameState, id: ActivityId): ActionCost {
-  const activity = activities[id];
-  const exposure = id === "explore" && state.world.climate === "harsh" ? 4 : 0;
-  return {
-    hours: hoursFor(state, activity.hours),
-    energy:
-      activity.energy === 0
-        ? 0
-        : activity.energy + energyModifier[state.world.difficulty] + exposure,
-    coins: activity.coins,
-  };
-}
-
-export function getTravelCost(state: GameState): ActionCost {
-  const weather = state.world.climate === "harsh" ? 5 : 0;
-  const experience = state.character.career === "Cartographe" ? 3 : 0;
-  return {
-    hours: hoursFor(state, 5 + (weather ? 1 : 0)),
-    energy: 16 + energyModifier[state.world.difficulty] + weather - experience,
-    coins: 10 + weather,
-  };
-}
-
 function resourceBlock(state: GameState, cost: ActionCost): string | null {
   if (state.stats.energy < cost.energy)
     return "Énergie insuffisante. Prenez du repos.";
@@ -218,61 +189,6 @@ export function travelBlockReason(
   if (state.stats.health < 12)
     return "Santé trop faible pour voyager. Prenez du repos.";
   return resourceBlock(state, getTravelCost(state));
-}
-
-function statChanges(previous: Stats, current: Stats): string {
-  const changes = [];
-  for (const key of Object.keys(statNames) as (keyof Stats)[]) {
-    const delta = current[key] - previous[key];
-    if (delta !== 0)
-      changes.push(
-        `${delta > 0 ? "+" : "−"}${Math.abs(delta)} ${statNames[key]}`,
-      );
-  }
-  return changes.length ? ` Bilan · ${changes.join(" · ")}.` : "";
-}
-
-function statsAfterCost(
-  stats: Stats,
-  cost: ActionCost,
-  effects: Partial<Stats>,
-): Stats {
-  return changeStats(stats, {
-    ...effects,
-    energy: (effects.energy ?? 0) - cost.energy,
-    coins: (effects.coins ?? 0) - cost.coins,
-  });
-}
-
-function advanceTurn(
-  state: GameState,
-  cost: ActionCost,
-  effects: Partial<Stats>,
-  title: string,
-  text: string,
-): GameState {
-  const stats = statsAfterCost(state.stats, cost, effects);
-  const hour = (state.hour + cost.hours) % 24;
-  const day = Math.min(
-    Number.MAX_SAFE_INTEGER,
-    state.day + Math.floor((state.hour + cost.hours) / 24),
-  );
-  const turn = Math.min(Number.MAX_SAFE_INTEGER, state.turn + 1);
-  const entry = {
-    id: `turn-${turn}`,
-    title,
-    text: text + statChanges(state.stats, stats),
-    day,
-    hour,
-  };
-  return {
-    ...state,
-    stats,
-    turn,
-    day,
-    hour,
-    journal: [entry, ...state.journal.slice(0, maxJournalEntries - 1)],
-  };
 }
 
 function pending(id: EventId): PendingEvent {

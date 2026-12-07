@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.2.0 · 7 décembre 2026
+
+- Contrats de transport renouvelés dans les ports, avec destination, caution, récompense et échéance en temps de jeu.
+- Suivi de la cargaison dans le carnet, accès direct à l’île de destination et historique des décisions dans le journal.
+- Sauvegarde du contrat en cours et du nombre de livraisons terminées. Les parties de la version précédente restent importables.
+
 ## 0.1.9 · 7 décembre 2026
 
 - Limite des soixante dernières entrées du journal affichée dès que l’historique est tronqué.

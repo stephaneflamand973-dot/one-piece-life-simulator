@@ -13,6 +13,8 @@ npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
 
 Ouvrez `http://localhost:3000` sur la machine qui exécute la commande. Pour lancer la version de production depuis les sources, exécutez `npm run build` puis `npm run preview -- --port 3000 --strictPort`. Le dossier `dist/` peut être servi par tout serveur de fichiers HTTP statiques. Le jeu et ses polices fonctionnent à partir des fichiers livrés, sans API externe.
 
+Depuis le carnet, ouvrez **Contrats du port** pour prendre une cargaison. Comparez les offres, réservez de quoi payer la traversée et livrez avant l’échéance pour toucher la récompense et récupérer la caution. [Fonctionnement des contrats](docs/contracts.md)
+
 Utilisez **Sauvegardes** pour exporter votre partie en JSON ou la réimporter. La reprise automatique utilise le stockage du navigateur sur l’adresse du jeu. Avant de changer de navigateur, d’appareil ou de port, exportez la partie.
 
 ## Vérifier
