@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.5 · 7 décembre 2026
+
+- Deux rencontres successives proposent des situations différentes, même après rechargement.
+- Reprise vérifiée d’une sauvegarde 0.1.0 exportée avec une rencontre en cours.
+
 ## 0.1.4 · 7 décembre 2026
 
 - Compteur d’îles découvertes et repère des escales déjà visitées sur la carte.

@@ -267,7 +267,13 @@ function encounter(state: GameState, chance: number): GameState {
   const pool: EventId[] = ["wreck", "surveyor", "festival"];
   if (state.world.climate !== "temperate") pool.push("squall");
   if (state.world.climate === "harsh") pool.push("squall");
-  const id = pool[Math.floor(selection.value * pool.length)];
+  const previous = state.journal.find(({ title }) =>
+    pool.some((eventId) => events[eventId].title === title),
+  );
+  const available = previous
+    ? pool.filter((eventId) => events[eventId].title !== previous.title)
+    : pool;
+  const id = available[Math.floor(selection.value * available.length)];
   return { ...state, random: selection.next, pendingEvent: pending(id) };
 }
 

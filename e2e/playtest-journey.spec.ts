@@ -173,3 +173,31 @@ test("distingue les îles visitées après deux traversées et un rechargement",
   ).toBeVisible();
   await expect(chart.getByText("Déjà visitée", { exact: true })).toHaveCount(1);
 });
+
+test("enchaîne les explorations sans rejouer la même rencontre deux fois de suite", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+
+  const explore = page.getByRole("button", { name: "Explorer", exact: true });
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  const encounter = page.getByRole("region", {
+    name: /La chaloupe renversée|La carte déchirée|Les feux du solstice|Le grain de travers/,
+  });
+  const seen: string[] = [];
+  for (let turn = 0; turn < 9; turn += 1) {
+    if (await explore.isDisabled()) await rest.click();
+    await explore.click();
+    await expect(encounter).toBeVisible();
+    const title = await encounter.getByRole("heading").innerText();
+    expect(title).not.toBe(seen.at(-1));
+    seen.push(title);
+    await encounter.getByRole("button").last().click();
+    if (turn === 3) await page.reload();
+  }
+  expect(new Set(seen).size).toBeGreaterThan(1);
+});
