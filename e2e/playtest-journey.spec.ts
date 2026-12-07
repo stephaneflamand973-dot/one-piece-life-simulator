@@ -201,3 +201,33 @@ test("enchaîne les explorations sans rejouer la même rencontre deux fois de su
   }
   expect(new Set(seen).size).toBeGreaterThan(1);
 });
+
+test("choisit une rencontre en comparant coût et bénéfices", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+  await page.getByRole("button", { name: "Explorer", exact: true }).click();
+
+  const encounter = page.getByRole("region", { name: "Les feux du solstice" });
+  const kitchen = encounter.getByRole("button", {
+    name: "Prêter main-forte en cuisine",
+    exact: true,
+  });
+  const music = encounter.getByRole("button", {
+    name: "Rejoindre les musiciens",
+    exact: true,
+  });
+  await expect(kitchen).toHaveAccessibleDescription(
+    /-7 énergie.*\+11 moral.*\+7 réputation/,
+  );
+  await expect(music).toHaveAccessibleDescription(/\+8 moral.*\+3 compétence/);
+  await kitchen.click();
+  const result = page.getByRole("region", { name: "Activités" });
+  await expect(
+    result.getByText(/Bilan.*−7 énergie.*\+11 moral.*\+7 réputation/),
+  ).toBeVisible();
+});

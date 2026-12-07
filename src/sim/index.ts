@@ -320,13 +320,20 @@ export function getActivityForecast(
         )
       : minimum;
 
+  return {
+    effects: statForecast(state.stats, minimum, maximum),
+    eventChance: activityEventChance(state, id),
+  };
+}
+
+function statForecast(previous: Stats, minimum: Stats, maximum = minimum) {
   const effects: ActivityForecast["effects"] = [];
   for (const stat of Object.keys(statNames) as (keyof Stats)[]) {
-    const min = minimum[stat] - state.stats[stat];
-    const max = maximum[stat] - state.stats[stat];
+    const min = minimum[stat] - previous[stat];
+    const max = maximum[stat] - previous[stat];
     if (min !== 0 || max !== 0) effects.push({ stat, min, max });
   }
-  return { effects, eventChance: activityEventChance(state, id) };
+  return effects;
 }
 
 export function performActivity(state: GameState, id: ActivityId): GameState {
@@ -373,6 +380,15 @@ export function travel(state: GameState, islandId: string): GameState {
     (state.world.climate === "harsh" ? 0.38 : 0.22) +
       eventModifier[state.world.difficulty],
   );
+}
+
+export function getEventChoiceForecast(state: GameState, choiceId: string) {
+  const choice = state.pendingEvent
+    ? events[state.pendingEvent.id].choices.find(({ id }) => id === choiceId)
+    : undefined;
+  return choice
+    ? statForecast(state.stats, changeStats(state.stats, choice.effects))
+    : [];
 }
 
 export function resolveEvent(state: GameState, choiceId: string): GameState {

@@ -32,6 +32,7 @@ import {
 import type { Character, WorldConfig } from "./sim";
 
 import {
+  clearSetupDraft,
   persistSetupDraft,
   readSetupDraft,
   type Locks,
@@ -183,12 +184,13 @@ export function Setup({
   const [locks, setLocks] = useState<Locks>(initialDraft?.locks ?? {});
   const [draw, setDraw] = useState(initialDraft?.draw ?? 0);
   const [notice, setNotice] = useState("");
+  const [draftActive, setDraftActive] = useState(Boolean(initialDraft));
 
   useEffect(() => {
-    if (initialDraft || stage !== 0 || world !== defaultWorld) {
+    if (draftActive) {
       persistSetupDraft({ stage, world, character, mode, preset, locks, draw });
     }
-  }, [initialDraft, stage, world, character, mode, preset, locks, draw]);
+  }, [draftActive, stage, world, character, mode, preset, locks, draw]);
   const worldReady = world.seed.trim().length > 0;
   const characterReady = validCharacter(character);
   const climate = climates.find(
@@ -203,6 +205,7 @@ export function Setup({
     key: Key,
     value: WorldConfig[Key],
   ) {
+    setDraftActive(true);
     setWorld({ ...world, [key]: value });
     if (key === "seed") {
       setDraw(0);
@@ -241,18 +244,37 @@ export function Setup({
     if (next === "random") reroll();
   }
 
+  function focusStage() {
+    requestAnimationFrame(() => {
+      document
+        .getElementById("setup-stage-title")
+        ?.focus({ preventScroll: true });
+      document
+        .getElementById("creation-steps")
+        ?.scrollIntoView({ block: "nearest" });
+    });
+  }
+
   function goTo(next: Stage) {
+    if (next === stage) return;
+    setDraftActive(true);
     setStage(next);
     setNotice("");
-    if (next !== stage)
-      requestAnimationFrame(() => {
-        document
-          .getElementById("setup-stage-title")
-          ?.focus({ preventScroll: true });
-        document
-          .getElementById("creation-steps")
-          ?.scrollIntoView({ block: "nearest" });
-      });
+    focusStage();
+  }
+
+  function discardDraft() {
+    if (!window.confirm("Effacer ce brouillon de création ?")) return;
+    clearSetupDraft();
+    setDraftActive(false);
+    setWorld(defaultWorld);
+    setCharacter(defaultCharacter);
+    setMode("custom");
+    setPreset(0);
+    setLocks({});
+    setDraw(0);
+    setNotice("");
+    focusStage();
   }
 
   function start() {
@@ -549,6 +571,14 @@ export function Setup({
                 onClick={() => goTo(stage === 1 ? 0 : 1)}
               >
                 <ArrowLeft size={17} /> Retour
+              </button>
+            ) : draftActive ? (
+              <button
+                className="button secondary"
+                type="button"
+                onClick={discardDraft}
+              >
+                Effacer le brouillon
               </button>
             ) : (
               <span />

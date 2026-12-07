@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.1.6 · 7 décembre 2026
+
+- Effets des choix de rencontre visibles avant la décision.
+- Étape Monde conservée après un retour et un rechargement.
+- Effacement explicite d’un brouillon de création, avec confirmation.
+
 ## 0.1.5 · 7 décembre 2026
 
 - Deux rencontres successives proposent des situations différentes, même après rechargement.

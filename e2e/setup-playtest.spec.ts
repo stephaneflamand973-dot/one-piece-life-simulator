@@ -84,3 +84,33 @@ test("reprend une partie existante puis revient au brouillon de sa nouvelle cré
   await resumeCreation.click();
   await expect(characterName(page)).toHaveValue("À garder");
 });
+
+test("retrouve le monde après Retour et peut effacer le brouillon", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await nextStage(page).click();
+  await characterName(page).fill("Oona Rochers");
+  await page.getByRole("button", { name: "Retour", exact: true }).click();
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Configuration du monde", exact: true }),
+  ).toBeVisible();
+
+  const discard = page.getByRole("button", {
+    name: "Effacer le brouillon",
+    exact: true,
+  });
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await discard.click();
+  await nextStage(page).click();
+  await expect(characterName(page)).toHaveValue("Oona Rochers");
+  await page.getByRole("button", { name: "Retour", exact: true }).click();
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await discard.click();
+  await expect(discard).toBeHidden();
+  await page.reload();
+  await nextStage(page).click();
+  await expect(characterName(page)).toHaveValue("Namiya Vale");
+});

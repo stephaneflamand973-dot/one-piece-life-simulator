@@ -23,6 +23,7 @@ import {
   activityBlockReason,
   getActivityCost,
   getActivityForecast,
+  getEventChoiceForecast,
   getTravelCost,
   performActivity,
   resolveEvent,
@@ -140,7 +141,24 @@ function ActivityForecast({
 
   return (
     <span className="voyage-forecast">
-      {relevant.map(({ stat, min, max }) => {
+      <ForecastEffects effects={relevant} />
+      {eventChance > 0 && (
+        <span className="voyage-event-chance">
+          {eventChance === 1
+            ? "Événement garanti"
+            : `${formatPercent.format(eventChance)} de chance d’événement`}
+        </span>
+      )}
+    </span>
+  );
+}
+
+function ForecastEffects({
+  effects,
+}: Pick<ReturnType<typeof getActivityForecast>, "effects">) {
+  return (
+    <>
+      {effects.map(({ stat, min, max }) => {
         let amount = formatDelta.format(max);
         if (min !== max) {
           amount =
@@ -154,14 +172,7 @@ function ActivityForecast({
           </span>
         );
       })}
-      {eventChance > 0 && (
-        <span className="voyage-event-chance">
-          {eventChance === 1
-            ? "Événement garanti"
-            : `${formatPercent.format(eventChance)} de chance d’événement`}
-        </span>
-      )}
-    </span>
+    </>
   );
 }
 
@@ -306,20 +317,36 @@ export function Voyage({
             <h2 id="voyage-encounter-title">{state.pendingEvent.title}</h2>
             <p>{state.pendingEvent.text}</p>
             <div className="voyage-choices">
-              {state.pendingEvent.choices.map((choice) => (
-                <button
-                  key={choice.id}
-                  type="button"
-                  onClick={() =>
-                    applyTurn(resolveEvent(state, choice.id), {
-                      kind: "encounter",
-                    })
-                  }
-                >
-                  {choice.label}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              ))}
+              {state.pendingEvent.choices.map((choice) => {
+                const effects = getEventChoiceForecast(state, choice.id);
+                const labelId = `voyage-choice-${choice.id}`;
+                const effectsId = `${labelId}-effects`;
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    aria-labelledby={labelId}
+                    aria-describedby={effectsId}
+                    onClick={() =>
+                      applyTurn(resolveEvent(state, choice.id), {
+                        kind: "encounter",
+                      })
+                    }
+                  >
+                    <span className="voyage-choice-copy">
+                      <span id={labelId}>{choice.label}</span>
+                      <span className="voyage-forecast" id={effectsId}>
+                        {effects.length > 0 ? (
+                          <ForecastEffects effects={effects} />
+                        ) : (
+                          "Statistiques stables"
+                        )}
+                      </span>
+                    </span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>

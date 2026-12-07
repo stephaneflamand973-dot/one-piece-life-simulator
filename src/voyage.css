@@ -415,10 +415,23 @@
   text-align: left;
 }
 
+.voyage-choice-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+}
+
 .voyage-choices button {
+  max-width: 100%;
+  justify-content: space-between;
+  flex: 1 1 14rem;
   border: 1px solid #825c22;
   background: #fffaf0;
   color: #583808;
+}
+
+.voyage-choices button > svg {
+  flex: none;
 }
 
 .voyage-choices button:hover {
