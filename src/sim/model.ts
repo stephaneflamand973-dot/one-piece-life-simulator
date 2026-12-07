@@ -1,0 +1,83 @@
+export interface WorldConfig {
+  seed: string;
+  climate: "temperate" | "tropical" | "harsh";
+  difficulty: "story" | "balanced" | "survival";
+  pace: "slow" | "normal" | "fast";
+}
+
+export interface Character {
+  name: string;
+  age: number;
+  pronouns: string;
+  origin: string;
+  career: string;
+  temperament: string;
+  ambition: string;
+  appearance: string;
+}
+
+export interface Stats {
+  health: number;
+  energy: number;
+  morale: number;
+  skill: number;
+  reputation: number;
+  coins: number;
+}
+
+export interface Island {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface JournalEntry {
+  id: string;
+  title: string;
+  text: string;
+  day: number;
+  hour: number;
+}
+
+export type ActivityId = "work" | "train" | "explore" | "rest" | "trade";
+export type EventId = "wreck" | "surveyor" | "festival" | "squall";
+
+export interface PendingEvent {
+  id: EventId;
+  title: string;
+  text: string;
+  choices: { id: string; label: string }[];
+}
+
+export interface GameState {
+  world: WorldConfig;
+  character: Character;
+  day: number;
+  hour: number;
+  stats: Stats;
+  location: string;
+  islands: Island[];
+  visited: string[];
+  journal: JournalEntry[];
+  pendingEvent: PendingEvent | null;
+  random: number;
+  turn: number;
+}
+
+export interface ActionCost {
+  hours: number;
+  energy: number;
+  coins: number;
+}
+
+export const statNames = {
+  health: "santé",
+  energy: "énergie",
+  morale: "moral",
+  skill: "savoir-faire",
+  reputation: "réputation",
+  coins: "pièces",
+} as const satisfies Record<keyof Stats, string>;
+
+export const maxJournalEntries = 60;
+export const maxCoins = 1_000_000;

@@ -1,0 +1,183 @@
+import { events, islands, startingIsland } from "./content";
+import { maxCoins, maxJournalEntries, statNames } from "./model";
+import type { GameState, Island, JournalEntry, PendingEvent } from "./model";
+
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function integer(
+  value: unknown,
+  min: number,
+  max = Number.MAX_SAFE_INTEGER,
+): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isSafeInteger(value) &&
+    value >= min &&
+    value <= max
+  );
+}
+
+function text(value: unknown, max: number, required = true): value is string {
+  return (
+    typeof value === "string" &&
+    value.length <= max &&
+    (!required || value.trim().length > 0)
+  );
+}
+
+function choice(value: unknown, options: readonly string[]): boolean {
+  return typeof value === "string" && options.includes(value);
+}
+
+function world(value: unknown): boolean {
+  return (
+    record(value) &&
+    text(value.seed, 120) &&
+    choice(value.climate, ["temperate", "tropical", "harsh"]) &&
+    choice(value.difficulty, ["story", "balanced", "survival"]) &&
+    choice(value.pace, ["slow", "normal", "fast"])
+  );
+}
+
+function character(value: unknown): boolean {
+  return (
+    record(value) &&
+    text(value.name, 64) &&
+    integer(value.age, 0, 150) &&
+    [
+      "pronouns",
+      "origin",
+      "career",
+      "temperament",
+      "ambition",
+      "appearance",
+    ].every((key) => text(value[key], 240, false))
+  );
+}
+
+function stats(value: unknown): boolean {
+  return (
+    record(value) &&
+    Object.keys(statNames).every((key) =>
+      integer(value[key], 0, key === "coins" ? maxCoins : 100),
+    )
+  );
+}
+
+const islandIds = new Set([startingIsland.id, ...islands.map(({ id }) => id)]);
+
+function island(value: unknown): value is Island {
+  return (
+    record(value) &&
+    typeof value.id === "string" &&
+    islandIds.has(value.id) &&
+    text(value.name, 80) &&
+    text(value.description, 400)
+  );
+}
+
+function entry(value: unknown): value is JournalEntry {
+  return (
+    record(value) &&
+    text(value.id, 40) &&
+    text(value.title, 160) &&
+    text(value.text, 700) &&
+    integer(value.day, 1) &&
+    integer(value.hour, 0, 23)
+  );
+}
+
+function pending(value: unknown): value is PendingEvent | null {
+  if (value === null) return true;
+  if (
+    !record(value) ||
+    typeof value.id !== "string" ||
+    !Object.hasOwn(events, value.id)
+  )
+    return false;
+  const definition = events[value.id as keyof typeof events];
+  return (
+    value.title === definition.title &&
+    value.text === definition.text &&
+    Array.isArray(value.choices) &&
+    value.choices.length === definition.choices.length &&
+    value.choices.every((item: unknown, index) => {
+      const expected = definition.choices[index];
+      return (
+        record(item) && item.id === expected.id && item.label === expected.label
+      );
+    })
+  );
+}
+
+function journal(
+  value: unknown,
+  turn: number,
+  day: number,
+  hour: number,
+): boolean {
+  if (
+    !Array.isArray(value) ||
+    value.length !== Math.min(turn + 1, maxJournalEntries)
+  )
+    return false;
+  if (!value.every(entry)) return false;
+  if (value[0].day !== day || value[0].hour !== hour) return false;
+
+  return value.every((current, index) => {
+    const expectedTurn = turn - index;
+    if (expectedTurn === 0)
+      return (
+        current.id === "arrival" && current.day === 1 && current.hour === 8
+      );
+    if (current.id !== `turn-${expectedTurn}`) return false;
+    const newer = value[index - 1];
+    return (
+      !newer ||
+      current.day < newer.day ||
+      (current.day === newer.day && current.hour <= newer.hour)
+    );
+  });
+}
+
+export function isGameState(value: unknown): value is GameState {
+  if (
+    !record(value) ||
+    !world(value.world) ||
+    !character(value.character) ||
+    !stats(value.stats)
+  )
+    return false;
+
+  if (
+    !integer(value.day, 1) ||
+    !integer(value.hour, 0, 23) ||
+    !integer(value.random, 0, 0xffffffff) ||
+    !integer(value.turn, 0) ||
+    value.turn > (value.day - 1) * 24 + value.hour - 8 ||
+    !journal(value.journal, value.turn, value.day, value.hour) ||
+    !pending(value.pendingEvent)
+  ) {
+    return false;
+  }
+
+  if (
+    !Array.isArray(value.islands) ||
+    value.islands.length !== 5 ||
+    !value.islands.every(island)
+  )
+    return false;
+  const ids = new Set(value.islands.map(({ id }) => id));
+  if (ids.size !== 5 || value.islands[0].id !== startingIsland.id) return false;
+
+  return (
+    typeof value.location === "string" &&
+    Array.isArray(value.visited) &&
+    value.visited[0] === startingIsland.id &&
+    value.visited.includes(value.location) &&
+    new Set(value.visited).size === value.visited.length &&
+    value.visited.every((id: unknown) => typeof id === "string" && ids.has(id))
+  );
+}

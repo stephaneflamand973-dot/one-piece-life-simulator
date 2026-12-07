@@ -1,0 +1,35 @@
+# ONE PIECE — LIFE SIMULATOR
+
+Sandbox RPG maritime en français pour navigateur. Configurez la Mer de l’Aube, créez un personnage et faites avancer sa vie à travers vos décisions sur cinq îles. Le projet utilise un univers, des personnages et une illustration originaux.
+
+## Jouer
+
+Avec Node.js 24 LTS et npm, depuis la racine du dépôt :
+
+```sh
+npm ci
+npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
+```
+
+Ouvrez `http://localhost:3000` sur la machine qui exécute la commande. Pour lancer la version de production depuis les sources, exécutez `npm run build` puis `npm run preview -- --port 3000 --strictPort`. Le dossier `dist/` peut être servi par tout serveur de fichiers HTTP statiques. Le jeu et ses polices fonctionnent à partir des fichiers livrés, sans API externe.
+
+Utilisez **Sauvegardes** pour exporter votre partie en JSON ou la réimporter. La reprise automatique utilise le stockage du navigateur sur l’adresse du jeu. Avant de changer de navigateur, d’appareil ou de port, exportez la partie.
+
+## Vérifier
+
+```sh
+npm run lint
+npm run format:check
+npm test
+npm run build
+npm run test:e2e
+```
+
+Les tests Playwright essaient Chromium à `/usr/bin/chromium` sur le Cloud. Pour un autre exécutable, définissez `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Si aucun exécutable système n’est retenu, installez le navigateur du projet avec `npx playwright install chromium`. Les profils de test couvrent un écran ordinateur et un Pixel 7 émulé.
+
+## Continuité du studio
+
+- [Instructions de contribution](AGENTS.md) et [studio Codex](docs/codex.md)
+- [Cahier des charges](docs/specification.md) et [architecture](docs/architecture.md)
+- [Registre des tâches](docs/tasks.md), [feuille de route](docs/roadmap.md) et [décisions](docs/decisions.md)
+- [Rapport de tests](docs/tests.md) et [historique des versions](CHANGELOG.md)

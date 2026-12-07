@@ -1,0 +1,26 @@
+[agents]
+max_depth = 1
+
+[agents.character_career_designer]
+config_file = "agents/character_career_designer.toml"
+
+[agents.combat_power_systems_designer]
+config_file = "agents/combat_power_systems_designer.toml"
+
+[agents.game_designer]
+config_file = "agents/game_designer.toml"
+
+[agents.lead_developer]
+config_file = "agents/lead_developer.toml"
+
+[agents.one_piece_lore_specialist]
+config_file = "agents/one_piece_lore_specialist.toml"
+
+[agents.qa_balancing_engineer]
+config_file = "agents/qa_balancing_engineer.toml"
+
+[agents.ux_ui_art_director]
+config_file = "agents/ux_ui_art_director.toml"
+
+[agents.world_simulation_engineer]
+config_file = "agents/world_simulation_engineer.toml"

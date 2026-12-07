@@ -1,0 +1,373 @@
+import { useEffect, useRef } from "react";
+import {
+  Anchor,
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Clock3,
+  Coins,
+  Compass,
+  Flame,
+  HeartPulse,
+  MapPin,
+  Moon,
+  Navigation,
+  ShoppingBag,
+  Smile,
+  Sparkles,
+  Swords,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
+import {
+  activityBlockReason,
+  getActivityCost,
+  getTravelCost,
+  performActivity,
+  resolveEvent,
+  travel,
+  travelBlockReason,
+} from "./sim";
+import type { ActivityId, GameState } from "./sim";
+import "./voyage.css";
+
+const activities = [
+  {
+    id: "work",
+    label: "Travailler",
+    description: "Prêter main-forte au port et toucher un salaire.",
+    icon: BriefcaseBusiness,
+  },
+  {
+    id: "train",
+    label: "S’entraîner",
+    description: "Perfectionner sa technique pour les jours difficiles.",
+    icon: Swords,
+  },
+  {
+    id: "explore",
+    label: "Explorer",
+    description: "Suivre les chemins de traverse et tenter sa chance.",
+    icon: Compass,
+  },
+  {
+    id: "rest",
+    label: "Se reposer",
+    description: "Récupérer ses forces et reprendre son souffle.",
+    icon: Moon,
+  },
+  {
+    id: "trade",
+    label: "Commercer",
+    description: "Acheter des provisions chez les marchands de l’île.",
+    icon: ShoppingBag,
+  },
+] as const satisfies readonly {
+  id: ActivityId;
+  label: string;
+  description: string;
+  icon: typeof Anchor;
+}[];
+
+const statistics = [
+  { id: "health", label: "Santé", icon: HeartPulse, hue: "rose" },
+  { id: "energy", label: "Énergie", icon: Zap, hue: "gold" },
+  { id: "morale", label: "Moral", icon: Smile, hue: "green" },
+  { id: "skill", label: "Compétence", icon: Flame, hue: "orange" },
+  { id: "reputation", label: "Réputation", icon: TrendingUp, hue: "blue" },
+  { id: "coins", label: "Pièces", icon: Coins, hue: "gold" },
+] as const;
+
+const formatNumber = new Intl.NumberFormat("fr");
+const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
+
+function Cost({
+  hours,
+  energy,
+  coins,
+}: {
+  hours: number;
+  energy: number;
+  coins: number;
+}) {
+  return (
+    <span className="voyage-cost">
+      <span>
+        <Clock3 size={13} aria-hidden="true" />
+        {hours} h
+      </span>
+      {energy > 0 && (
+        <span>
+          <Zap size={13} aria-hidden="true" />
+          {energy} énergie
+        </span>
+      )}
+      {coins > 0 && (
+        <span>
+          <Coins size={13} aria-hidden="true" />
+          {coins} pièces
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function Voyage({
+  state,
+  onChange,
+}: {
+  state: GameState;
+  onChange: (next: GameState) => void;
+}) {
+  const encounterRef = useRef<HTMLElement>(null);
+  const activitiesRef = useRef<HTMLHeadingElement>(null);
+  const returnToActivities = useRef(false);
+  const recentEntry = state.journal[0];
+  const location = state.islands.find((island) => island.id === state.location);
+
+  useEffect(() => {
+    if (state.pendingEvent) {
+      encounterRef.current?.focus();
+    } else if (returnToActivities.current) {
+      returnToActivities.current = false;
+      activitiesRef.current?.focus();
+    }
+  }, [state.pendingEvent]);
+
+  function handleChoice(choiceId: string) {
+    const next = resolveEvent(state, choiceId);
+    if (next === state) return;
+    returnToActivities.current = !next.pendingEvent;
+    onChange(next);
+  }
+
+  return (
+    <section className="site-content voyage" aria-labelledby="voyage-title">
+      <div className="voyage-masthead">
+        <div className="voyage-masthead-content">
+          <p>
+            <MapPin size={16} aria-hidden="true" />
+            {location?.name ?? "En mer"}
+          </p>
+          <h1 id="voyage-title">Carnet de voyage</h1>
+          <div className="voyage-identity">
+            {state.character.name} <span aria-hidden="true">·</span>{" "}
+            {state.character.career}
+          </div>
+        </div>
+        <div className="voyage-clock">
+          <Clock3 size={20} aria-hidden="true" />
+          <div>
+            <strong>Jour {state.day}</strong>
+            <span>{formatHour(state.hour)}</span>
+          </div>
+        </div>
+        <Compass
+          className="voyage-compass"
+          aria-hidden="true"
+          strokeWidth={0.75}
+        />
+      </div>
+
+      <dl className="voyage-statistics" aria-label="Statistiques du personnage">
+        {statistics.map(({ id, label, icon: Icon, hue }) => {
+          const value = state.stats[id];
+          return (
+            <div className={`voyage-stat voyage-stat--${hue}`} key={id}>
+              <dt>
+                <Icon size={16} aria-hidden="true" />
+                {label}
+              </dt>
+              <dd>
+                <strong>{formatNumber.format(value)}</strong>
+                {id !== "coins" && (
+                  <>
+                    <span> / 100</span>
+                    <span className="voyage-meter" aria-hidden="true">
+                      <span style={{ width: `${value}%` }} />
+                    </span>
+                  </>
+                )}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+
+      {state.pendingEvent && (
+        <section
+          className="voyage-encounter"
+          aria-labelledby="voyage-encounter-title"
+          ref={encounterRef}
+          tabIndex={-1}
+        >
+          <Sparkles size={24} aria-hidden="true" />
+          <div>
+            <h2 id="voyage-encounter-title">{state.pendingEvent.title}</h2>
+            <p>{state.pendingEvent.text}</p>
+            <div className="voyage-choices">
+              {state.pendingEvent.choices.map((choice) => (
+                <button
+                  key={choice.id}
+                  type="button"
+                  onClick={() => handleChoice(choice.id)}
+                >
+                  {choice.label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="voyage-columns">
+        <section
+          className="voyage-panel voyage-activities-panel"
+          aria-labelledby="voyage-activities-title"
+        >
+          <div className="voyage-section-heading">
+            <h2 id="voyage-activities-title" ref={activitiesRef} tabIndex={-1}>
+              Activités
+            </h2>
+            {state.pendingEvent && (
+              <p>Choisissez une réponse à l’événement pour continuer.</p>
+            )}
+          </div>
+          <div className="voyage-actions">
+            {activities.map(({ id, label, description, icon: Icon }) => {
+              const reason = activityBlockReason(state, id);
+              return (
+                <button
+                  className="voyage-action"
+                  key={id}
+                  type="button"
+                  disabled={reason !== null}
+                  aria-labelledby={`voyage-action-${id}`}
+                  aria-describedby={`voyage-action-desc-${id}`}
+                  onClick={() => onChange(performActivity(state, id))}
+                >
+                  <span className="voyage-action-icon">
+                    <Icon size={21} aria-hidden="true" />
+                  </span>
+                  <span className="voyage-action-text">
+                    <strong id={`voyage-action-${id}`}>{label}</strong>
+                    <span
+                      className="voyage-action-details"
+                      id={`voyage-action-desc-${id}`}
+                    >
+                      <span>{description}</span>
+                      <Cost {...getActivityCost(state, id)} />
+                      {reason && !state.pendingEvent && (
+                        <span className="voyage-blocked">{reason}</span>
+                      )}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    className="voyage-action-arrow"
+                    size={18}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section
+          className="voyage-panel voyage-journal-panel"
+          aria-labelledby="voyage-journal-title"
+        >
+          <div className="voyage-section-heading">
+            <h2 id="voyage-journal-title">
+              <BookOpen size={22} aria-hidden="true" />
+              Journal de bord
+            </h2>
+          </div>
+          <p className="voyage-sr-only" role="status" aria-atomic="true">
+            {recentEntry &&
+              `Jour ${recentEntry.day}, ${formatHour(recentEntry.hour)}. ${recentEntry.title}. ${recentEntry.text}`}
+          </p>
+          {state.journal.length > 0 ? (
+            <ol
+              className="voyage-journal"
+              role="list"
+              tabIndex={0}
+              aria-label="Historique des événements"
+            >
+              {state.journal.map((entry) => (
+                <li key={entry.id}>
+                  <div className="voyage-entry-date">
+                    Jour {entry.day} <span aria-hidden="true">·</span>{" "}
+                    {formatHour(entry.hour)}
+                  </div>
+                  <strong>{entry.title}</strong>
+                  <p>{entry.text}</p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="voyage-empty">
+              Les prochains événements de votre voyage apparaîtront ici.
+            </p>
+          )}
+        </section>
+
+        <aside className="voyage-chart" aria-labelledby="voyage-chart-title">
+          <div className="voyage-chart-heading">
+            <div className="voyage-chart-icon">
+              <Navigation size={22} aria-hidden="true" />
+            </div>
+            <h2 id="voyage-chart-title">Carte des îles</h2>
+            <Cost {...getTravelCost(state)} />
+          </div>
+          {state.islands.length ? (
+            <ul className="voyage-islands" role="list">
+              {state.islands.map((island) => {
+                const current = island.id === state.location;
+                const reason = current
+                  ? null
+                  : travelBlockReason(state, island.id);
+                return (
+                  <li
+                    key={island.id}
+                    className={current ? "voyage-island-current" : undefined}
+                  >
+                    {current ? (
+                      <Anchor size={17} aria-hidden="true" />
+                    ) : (
+                      <MapPin size={17} aria-hidden="true" />
+                    )}
+                    <div>
+                      <h3>{island.name}</h3>
+                      <p>{island.description}</p>
+                      {current ? (
+                        <span className="voyage-port">Escale actuelle</span>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            disabled={reason !== null}
+                            aria-label={`Naviguer vers ${island.name}`}
+                            onClick={() => onChange(travel(state, island.id))}
+                          >
+                            Naviguer <ArrowRight size={15} aria-hidden="true" />
+                          </button>
+                          {reason && !state.pendingEvent && (
+                            <p className="voyage-chart-reason">{reason}</p>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="voyage-empty">Aucune destination disponible.</p>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}
