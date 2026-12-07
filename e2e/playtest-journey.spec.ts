@@ -88,3 +88,46 @@ test("compare les effets annoncés puis le bilan d’un repos", async ({
   await expect(activities.getByText(/Bilan.*\+17 énergie/)).toBeVisible();
   await expect(rest).not.toContainText("+17 énergie");
 });
+
+test("rejoint la carte et revient aux activités sur petit écran", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+
+  const shortcuts = page.getByRole("navigation", {
+    name: "Raccourcis du carnet",
+  });
+  const chart = page.getByRole("heading", {
+    name: "Carte des îles",
+    exact: true,
+  });
+  const activities = page.getByRole("heading", {
+    name: "Activités",
+    exact: true,
+  });
+  const mapLink = shortcuts.getByRole("link", { name: "Carte", exact: true });
+  await expect(chart).not.toBeInViewport();
+
+  await mapLink.focus();
+  await page.keyboard.press("Enter");
+  await expect(chart).toBeFocused();
+  await expect(chart).toBeInViewport();
+  await expect(mapLink).toBeInViewport();
+  const navigationBounds = await shortcuts.boundingBox();
+  const chartBounds = await chart.boundingBox();
+  expect(chartBounds!.y).toBeGreaterThanOrEqual(
+    navigationBounds!.y + navigationBounds!.height,
+  );
+
+  await shortcuts.getByRole("link", { name: "Activités", exact: true }).click();
+  await expect(activities).toBeFocused();
+  await expect(activities).toBeInViewport();
+  await expect(
+    page.getByRole("button", { name: "Travailler", exact: true }),
+  ).toBeInViewport();
+});

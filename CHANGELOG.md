@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.3 · 7 décembre 2026
+
+- Raccourcis tactiles dans le carnet pour rejoindre les activités, le journal et la carte.
+- Focus clavier déplacé vers la section ciblée par un raccourci.
+
 ## 0.1.2 · 7 décembre 2026
 
 - Fourchettes de revenus, effets prévus sur les statistiques et probabilité d’événement visibles avant une activité.

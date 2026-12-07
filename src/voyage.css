@@ -613,7 +613,54 @@
   }
 }
 
+.voyage-shortcuts {
+  display: none;
+}
+
 @media (max-width: 52rem) {
+  .voyage-shortcuts {
+    position: sticky;
+    z-index: 2;
+    top: env(safe-area-inset-top, 0px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--voyage-line);
+    border-radius: 0.75rem;
+    background: var(--voyage-paper);
+    box-shadow: 0 3px 12px rgb(20 38 56 / 10%);
+  }
+
+  .voyage-shortcuts a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 44px;
+    border-radius: 0.5rem;
+    color: var(--voyage-navy);
+    font-size: 0.82rem;
+    font-weight: 780;
+    text-decoration: none;
+  }
+
+  .voyage-shortcuts a:hover,
+  .voyage-shortcuts a:focus-visible {
+    background: #f5eedb;
+  }
+
+  .voyage-shortcuts a svg {
+    flex: none;
+    color: #876125;
+  }
+
+  .voyage-columns h2,
+  .voyage-encounter,
+  .voyage-turn-result {
+    scroll-margin-top: calc(4rem + env(safe-area-inset-top, 0px));
+  }
+
   .voyage-columns {
     grid-template-areas: "activities" "journal" "chart";
     grid-template-columns: minmax(0, 1fr);

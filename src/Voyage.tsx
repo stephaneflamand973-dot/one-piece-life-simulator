@@ -272,6 +272,21 @@ export function Voyage({
         })}
       </dl>
 
+      <nav className="voyage-shortcuts" aria-label="Raccourcis du carnet">
+        <a href="#voyage-activities-title">
+          <Compass size={16} aria-hidden="true" />
+          Activités
+        </a>
+        <a href="#voyage-journal-title">
+          <BookOpen size={16} aria-hidden="true" />
+          Journal
+        </a>
+        <a href="#voyage-chart-title">
+          <Navigation size={16} aria-hidden="true" />
+          Carte
+        </a>
+      </nav>
+
       {state.pendingEvent && (
         <section
           className="voyage-encounter"
@@ -372,7 +387,7 @@ export function Voyage({
           aria-labelledby="voyage-journal-title"
         >
           <div className="voyage-section-heading">
-            <h2 id="voyage-journal-title">
+            <h2 id="voyage-journal-title" tabIndex={-1}>
               <BookOpen size={22} aria-hidden="true" />
               Journal de bord
             </h2>
@@ -411,7 +426,9 @@ export function Voyage({
             <div className="voyage-chart-icon">
               <Navigation size={22} aria-hidden="true" />
             </div>
-            <h2 id="voyage-chart-title">Carte des îles</h2>
+            <h2 id="voyage-chart-title" tabIndex={-1}>
+              Carte des îles
+            </h2>
             <Cost {...getTravelCost(state)} />
           </div>
           {state.islands.length ? (
