@@ -84,3 +84,42 @@ test("une marchande prudente découvre l’archipel en s’adaptant aux blocages
     });
   }
 });
+
+test("retrouve le journal plafonné après plusieurs jours de jeu", async ({
+  page,
+}) => {
+  test.slow();
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+
+  const journal = page.getByRole("region", { name: "Journal de bord" });
+  const entries = journal.getByRole("listitem");
+  const work = page.getByRole("button", { name: "Travailler", exact: true });
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  const encounter = page.getByRole("region", {
+    name: /La chaloupe renversée|La carte déchirée|Les feux du solstice|Le grain de travers/,
+  });
+  const notice = journal.getByText(
+    "Les 60 dernières entrées sont conservées.",
+    { exact: true },
+  );
+
+  await expect(notice).toBeHidden();
+  for (let turn = 0; turn < 61; turn += 1) {
+    if (await encounter.isVisible())
+      await encounter.getByRole("button").last().click();
+    else if (await work.isEnabled()) await work.click();
+    else await rest.click();
+  }
+
+  await expect(entries).toHaveCount(60);
+  await expect(notice).toBeVisible();
+  const newest = await entries.first().innerText();
+  await page.reload();
+  await expect(entries).toHaveCount(60);
+  await expect(entries.first()).toHaveText(newest, { useInnerText: true });
+  await expect(notice).toBeVisible();
+});

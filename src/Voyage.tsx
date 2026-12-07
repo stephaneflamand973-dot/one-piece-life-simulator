@@ -25,6 +25,7 @@ import {
   getActivityForecast,
   getEventChoiceForecast,
   getTravelCost,
+  maxJournalEntries,
   performActivity,
   resolveEvent,
   travel,
@@ -427,6 +428,11 @@ export function Voyage({
               <BookOpen size={22} aria-hidden="true" />
               Journal de bord
             </h2>
+            {state.turn >= maxJournalEntries && (
+              <p id="voyage-journal-note">
+                Les {maxJournalEntries} dernières entrées sont conservées.
+              </p>
+            )}
           </div>
           <p className="voyage-sr-only" role="status" aria-atomic="true">
             {recentEntry &&
@@ -438,6 +444,11 @@ export function Voyage({
               role="list"
               tabIndex={0}
               aria-label="Historique des événements"
+              aria-describedby={
+                state.turn >= maxJournalEntries
+                  ? "voyage-journal-note"
+                  : undefined
+              }
             >
               {state.journal.map((entry) => (
                 <li key={entry.id}>

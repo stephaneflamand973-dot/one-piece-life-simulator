@@ -20,6 +20,7 @@ import type {
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import { hashSeed, randomStep } from "./random";
 
+export { maxJournalEntries } from "./model";
 export { isGameState } from "./validation";
 export type {
   ActionCost,

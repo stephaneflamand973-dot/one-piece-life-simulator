@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.9 · 7 décembre 2026
+
+- Limite des soixante dernières entrées du journal affichée dès que l’historique est tronqué.
+- Parcours de reprise vérifié après plusieurs jours de jeu.
+
 ## 0.1.8 · 7 décembre 2026
 
 - Focus clavier sur le titre de la vue après le départ ou la reprise.
