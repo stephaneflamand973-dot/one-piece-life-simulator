@@ -299,7 +299,7 @@ export function Setup({
           <div className="hero-kicker">
             <Compass size={15} aria-hidden="true" /> SIMULATEUR DE VIE MARITIME
           </div>
-          <h1 id="hero-title">
+          <h1 id="hero-title" tabIndex={-1}>
             L’appel du large<span>.</span>
           </h1>
           <p>

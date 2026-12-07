@@ -245,7 +245,9 @@ export function Voyage({
             <MapPin size={16} aria-hidden="true" />
             {location?.name ?? "En mer"}
           </p>
-          <h1 id="voyage-title">Carnet de voyage</h1>
+          <h1 id="voyage-title" tabIndex={-1}>
+            Carnet de voyage
+          </h1>
           <div className="voyage-identity">
             {state.character.name} <span aria-hidden="true">·</span>{" "}
             {state.character.career}

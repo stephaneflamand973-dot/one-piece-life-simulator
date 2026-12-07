@@ -132,3 +132,28 @@ test("compare les carrières avant de choisir son départ", async ({ page }) => 
     page.getByRole("button", { name: "Travailler", exact: true }),
   ).toContainText("+27 à +38 pièces");
 });
+
+test("annonce le carnet au clavier après le départ et le retour à la partie", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .focus();
+  await page.keyboard.press("Enter");
+  await page
+    .getByRole("button", { name: "Prendre le large", exact: true })
+    .focus();
+  await page.keyboard.press("Enter");
+
+  const voyage = page.getByRole("heading", { name: "Carnet de voyage" });
+  await expect(voyage).toBeFocused();
+  await page
+    .getByRole("button", { name: "Nouvelle partie", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "L’appel du large." }),
+  ).toBeFocused();
+  await page.getByRole("button", { name: "Reprendre", exact: true }).click();
+  await expect(voyage).toBeFocused();
+});

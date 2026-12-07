@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.1.8 · 7 décembre 2026
+
+- Focus clavier sur le titre de la vue après le départ ou la reprise.
+- Parcours de playtest adaptatif pour découvrir les cinq îles selon les blocages visibles.
+
 ## 0.1.7 · 7 décembre 2026
 
 - Avantages des métiers proposés visibles dans la création et le récapitulatif.

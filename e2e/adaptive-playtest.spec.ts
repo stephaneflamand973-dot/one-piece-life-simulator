@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+
+test("une marchande prudente découvre l’archipel en s’adaptant aux blocages", async ({
+  page,
+}, testInfo) => {
+  test.slow();
+  await page.goto("/");
+  await page.getByLabel("Graine du monde").fill("atlas-52");
+  for (const setting of ["Rude", "Survie", "Rapide"]) {
+    await page.getByText(setting, { exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Suivant", exact: true }).click();
+  await page.getByLabel("Nom", { exact: true }).fill("Alba Nacre");
+  await page.getByLabel("Carrière", { exact: true }).fill("Marchand");
+  await page.getByRole("button", { name: "Suivant", exact: true }).click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+
+  const chart = page.getByRole("complementary", { name: "Carte des îles" });
+  const discovered = chart.getByText("5 îles découvertes sur 5", {
+    exact: true,
+  });
+  const work = page.getByRole("button", { name: "Travailler", exact: true });
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  const encounter = page.getByRole("region", {
+    name: /La chaloupe renversée|La carte déchirée|Les feux du solstice|Le grain de travers/,
+  });
+  const decisions: string[] = [];
+  let resumed = false;
+
+  try {
+    for (let turn = 0; turn < 24; turn += 1) {
+      if (await encounter.isVisible()) {
+        const response = encounter.getByRole("button").last();
+        decisions.push(`Rencontre · ${await response.innerText()}`);
+        await response.click();
+      } else if (await discovered.isVisible()) {
+        break;
+      } else if (
+        !resumed &&
+        (await chart
+          .getByText("3 îles découvertes sur 5", { exact: true })
+          .isVisible())
+      ) {
+        decisions.push("Rechargement à mi-parcours");
+        await page.reload();
+        resumed = true;
+      } else {
+        const nextPort = chart
+          .getByRole("listitem")
+          .filter({ hasNotText: /Escale actuelle|Déjà visitée/ })
+          .getByRole("button", { name: /^Naviguer vers / })
+          .first();
+        if (await nextPort.isEnabled()) {
+          decisions.push(
+            (await nextPort.getAttribute("aria-label")) ?? "Traversée",
+          );
+          await nextPort.click();
+        } else {
+          const needsCoins = await chart
+            .getByText(/Pièces insuffisantes/)
+            .isVisible();
+          if (needsCoins && (await work.isEnabled())) {
+            decisions.push("Travailler pour financer la traversée");
+            await work.click();
+          } else {
+            decisions.push("Se reposer pour reprendre la mer");
+            await rest.click();
+          }
+        }
+      }
+    }
+
+    await expect(discovered).toBeVisible();
+    expect(resumed).toBe(true);
+    expect(
+      decisions.filter((decision) => decision.startsWith("Naviguer vers ")),
+    ).toHaveLength(4);
+    expect(decisions).toContain("Se reposer pour reprendre la mer");
+    expect(decisions).toContain("Travailler pour financer la traversée");
+  } finally {
+    await testInfo.attach("décisions-de-la-partie", {
+      body: decisions.join("\n"),
+      contentType: "text/plain",
+    });
+  }
+});

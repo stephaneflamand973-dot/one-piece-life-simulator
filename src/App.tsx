@@ -58,10 +58,17 @@ export function App() {
     }
   }
 
-  function showVoyage() {
+  function focusView(headingId: string) {
+    requestAnimationFrame(() => {
+      document.getElementById(headingId)?.focus({ preventScroll: true });
+    });
+  }
+
+  function showVoyage(next: GameState) {
     setHasDraft(Boolean(readSetupDraft()));
     setShowSetup(false);
     window.scrollTo({ top: 0 });
+    if (!next.pendingEvent) focusView("voyage-title");
   }
 
   function start(world: WorldConfig, character: Character) {
@@ -72,8 +79,9 @@ export function App() {
       )
     )
       return;
-    if (save(startGame(world, character))) clearSetupDraft();
-    showVoyage();
+    const next = startGame(world, character);
+    if (save(next)) clearSetupDraft();
+    showVoyage(next);
   }
 
   function openSaves() {
@@ -109,7 +117,7 @@ export function App() {
       )
         return;
       save(next);
-      showVoyage();
+      showVoyage(next);
       dialog.current?.close();
     } catch (error) {
       setDialogNotice(
@@ -146,10 +154,11 @@ export function App() {
                 className="header-button"
                 type="button"
                 onClick={() => {
-                  if (showSetup) showVoyage();
+                  if (showSetup) showVoyage(game);
                   else {
                     setShowSetup(true);
                     window.scrollTo({ top: 0 });
+                    focusView("hero-title");
                   }
                 }}
               >
