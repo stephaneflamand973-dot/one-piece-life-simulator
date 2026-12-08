@@ -100,6 +100,14 @@ export interface PortRelation {
   lastServiceDay?: number;
 }
 
+export type GiftId = "winds" | "spring" | "echo";
+
+export interface GiftState {
+  id: GiftId;
+  attunedDay: number;
+  usedOnDay?: number;
+}
+
 export interface GameState {
   world: WorldConfig;
   character: Character;
@@ -118,6 +126,7 @@ export interface GameState {
   careerPractice?: number;
   portRelations?: Partial<Record<string, PortRelation>>;
   lastDuelDay?: number;
+  gift?: GiftState;
 }
 
 export interface ActionCost {

@@ -8,6 +8,7 @@ import {
   portContractId,
 } from "./contracts";
 import { duelDefinition, duelRounds } from "./duels";
+import { isGiftId, requiredGiftDiscoveries } from "./gifts";
 import { isMarketGoodId, marketCapacity } from "./market";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import type { GameState, Island, JournalEntry, PendingEvent } from "./model";
@@ -257,6 +258,24 @@ function portRelations(
   return minimumTurns <= turn;
 }
 
+function gift(
+  value: unknown,
+  discoveries: number,
+  day: number,
+  turn: number,
+): boolean {
+  if (value === undefined) return true;
+  return (
+    discoveries >= requiredGiftDiscoveries &&
+    turn >= discoveries &&
+    record(value) &&
+    isGiftId(value.id) &&
+    integer(value.attunedDay, 1, day) &&
+    (value.usedOnDay === undefined ||
+      (turn >= 3 && integer(value.usedOnDay, 1, day)))
+  );
+}
+
 export function isGameState(value: unknown): value is GameState {
   if (
     !record(value) ||
@@ -299,6 +318,7 @@ export function isGameState(value: unknown): value is GameState {
     value.visited.every(
       (id: unknown) => typeof id === "string" && ids.has(id),
     ) &&
+    gift(value.gift, value.visited.length, value.day, value.turn) &&
     portRelations(value.portRelations, value.visited, value.day, value.turn) &&
     contracts(
       value.contractBook,

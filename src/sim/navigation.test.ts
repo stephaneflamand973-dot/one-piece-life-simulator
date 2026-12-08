@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  attuneGift,
   getTravelCost,
   getTravelForecast,
   isGameState,
   performActivity,
+  resolveEvent,
   startGame,
   travel,
   travelBlockReason,
@@ -181,5 +183,55 @@ describe("choix de navigation", () => {
     );
     expect(travel(state, mills).pendingEvent).toBeNull();
     expect(travel(state, mills, "offshore").pendingEvent).not.toBeNull();
+  });
+});
+
+describe("Souffle des alizés en mer", () => {
+  function atSecondPort() {
+    const arrived = travel(begin(), harbor);
+    const choice = arrived.pendingEvent?.choices.at(-1);
+    return choice ? resolveEvent(arrived, choice.id) : arrived;
+  }
+
+  it("réduit le coût des deux routes et ne se dépense qu’au premier départ de la journée", () => {
+    const visited = atSecondPort();
+    const attuned = attuneGift(visited, "winds");
+    for (const route of ["coastal", "offshore"] as const) {
+      const base = getTravelForecast(visited, port, route);
+      const reduced = getTravelForecast(attuned, port, route);
+      expect(reduced.windDiscount).toBe(8);
+      expect(reduced.cost).toEqual({
+        ...base.cost,
+        energy: base.cost.energy - 8,
+      });
+      expect(reduced.eventChance).toBe(base.eventChance);
+    }
+
+    const offshore = getTravelForecast(attuned, port, "offshore");
+    const arrived = travel(attuned, port, "offshore");
+    expect(arrived.day).toBe(attuned.day);
+    expect(arrived.stats.energy).toBe(
+      attuned.stats.energy - offshore.cost.energy,
+    );
+    expect(arrived.gift?.usedOnDay).toBe(attuned.day);
+    expect(arrived.journal[0].text).toContain("Souffle des alizés");
+    expect(getTravelForecast(arrived, harbor).windDiscount).toBe(0);
+    expect(getTravelForecast(arrived, harbor).cost).toEqual(
+      getTravelCost(arrived),
+    );
+    expect(isGameState(JSON.parse(JSON.stringify(arrived)))).toBe(true);
+  });
+
+  it("ne consomme rien sans départ et compte le jour de départ lors d’une arrivée après minuit", () => {
+    const attuned = attuneGift(atSecondPort(), "winds");
+    const exhausted = { ...attuned, stats: { ...attuned.stats, energy: 0 } };
+    expect(travel(exhausted, port)).toBe(exhausted);
+    expect(travel(attuned, "unknown")).toBe(attuned);
+    const leavingAtNight = { ...attuned, hour: 23 };
+    expect(getTravelForecast(leavingAtNight, port).windDiscount).toBe(8);
+    const arrived = travel(leavingAtNight, port);
+    expect(arrived.gift?.usedOnDay).toBe(leavingAtNight.day);
+    expect(arrived.day).toBe(leavingAtNight.day + 1);
+    expect(getTravelForecast(arrived, harbor).windDiscount).toBe(8);
   });
 });

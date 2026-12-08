@@ -8,6 +8,7 @@ import {
 import { awardCareerPractice } from "./careers";
 import { getActivityCost, hoursFor, resourceBlock } from "./costs";
 import { getDuelPreview, isDuelEvent, playDuelRound } from "./duels";
+import { consumeWindGift } from "./gifts";
 import type {
   ActivityForecast,
   ActivityId,
@@ -50,6 +51,7 @@ export {
 } from "./contracts";
 export { getActivityCost, getTravelCost } from "./costs";
 export { getDuelPreview, playDuelRound, startDuel } from "./duels";
+export { attuneGift, getGiftPanel, invokeGift } from "./gifts";
 export {
   getCargoLoad,
   getMarketBlockReason,
@@ -68,6 +70,7 @@ export type {
   ActivePortContract,
   Character,
   GameState,
+  GiftId,
   Island,
   JournalEntry,
   MarketGoodId,
@@ -221,6 +224,7 @@ export function getTravelForecast(
   const {
     cost,
     effects,
+    windDiscount,
     weather,
     weatherLabel,
     blockReason,
@@ -228,6 +232,7 @@ export function getTravelForecast(
   } = getTravelPlan(state, islandId, route);
   return {
     cost,
+    windDiscount,
     effects: statForecast(
       state.stats,
       statsAfterCost(state.stats, cost, effects),
@@ -357,11 +362,15 @@ export function travel(
     blockReason,
     encounterModifier,
     journalSuffix,
+    windDiscount,
   } = getTravelPlan(state, islandId, route);
   if (!island || blockReason) return state;
 
+  const departure = windDiscount > 0 ? consumeWindGift(state) : state;
+  const windNote =
+    windDiscount > 0 ? " Le Souffle des alizés allège la traversée." : "";
   const next = {
-    ...state,
+    ...departure,
     location: islandId,
     visited: discovered ? [...state.visited, islandId] : state.visited,
   };
@@ -371,7 +380,7 @@ export function travel(
       cost,
       effects,
       `Traversée vers ${island.name}`,
-      island.description + journalSuffix,
+      island.description + journalSuffix + windNote,
     ),
     travelEventChance(state, encounterModifier),
   );

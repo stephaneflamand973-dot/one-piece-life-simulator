@@ -15,6 +15,7 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | SOCIAL-01 | Ajouter des contacts portuaires et faire évoluer la confiance.  | Moteur des contacts, sauvegarde, panneau du carnet et tests.      | Vérifier les paliers, le coût des actions, le jour d’utilisation, la confiance par île et l’import d’une partie 0.4.0.                             |
 | NAV-01    | Mettre en jeu la météo et les itinéraires de traversée.         | Moteur de navigation, carte, prévision de fret et tests.          | Vérifier le temps, la fatigue, la santé, le risque de rencontre et la compatibilité des traversées existantes.                                     |
 | DUEL-01   | Ajouter des duels d’entraînement au port.                       | Rencontres, calendrier, pratique, sauvegarde et interface.        | Vérifier les trois manches, les scores, les récompenses, le retrait et la reprise d’une sauvegarde.                                                |
+| DON-01    | Ajouter trois dons accessibles après une nouvelle escale.       | Moteur des dons, navigation, carnet et sauvegarde.                | Vérifier les gains, la limite partagée, le changement de don et les deux routes.                                                                   |
 
 ## Format pour les nouvelles missions
 

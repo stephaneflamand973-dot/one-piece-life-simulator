@@ -35,3 +35,7 @@ La météo du large dépend de la graine, du jour, du port de départ, de la des
 ## ADR-009 · Duel sportif au temps de jeu
 
 Un duel dure trois manches au plus. Les intentions du partenaire sont déterminées par la graine, le port, le jour d’inscription et la manche, indépendamment du tirage des événements. Le duel utilise l’emplacement de rencontre en cours pour bloquer les autres activités jusqu’à la fin ou au retrait. L’inscription puis chaque choix font avancer le calendrier et peuvent réduire la marge d’un fret en cours. Un joueur peut se retirer même sans énergie. La sauvegarde suit le score, la manche et le jour d’inscription sans modifier le format des parties antérieures.
+
+## ADR-010 · Dons liés à l’exploration
+
+Port-Écume compte comme première île. Une escale sur une autre île ouvre les dons. Le choix fait avancer l’horloge et peut être renouvelé une fois par jour. Changer de don conserve la date du dernier usage, ce qui empêche de cumuler les bonus le même jour. Le Souffle des alizés modifie le coût réel de la première traversée qui l’utilise, par la côte ou au large. Il se consomme au départ, même si la traversée se termine après minuit. Les dons actifs passent par les mêmes transitions temporelles et la même validation de sauvegarde que les activités.

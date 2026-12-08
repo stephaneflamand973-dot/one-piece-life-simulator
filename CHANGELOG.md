@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.8.0 · 8 décembre 2026
+
+- Trois Dons de l’Aube à découvrir après la première nouvelle escale. Le choix reste modifiable au fil des jours de jeu.
+- Source claire pour récupérer, Mémoire des pierres pour progresser et Souffle des alizés pour économiser de l’énergie à la traversée.
+- Prévisions intégrées au carnet et à la carte, et choix et usages quotidiens conservés en sauvegarde.
+
 ## 0.7.0 · 8 décembre 2026
 
 - Duels amicaux en trois manches, avec intention du partenaire, score et aperçu des coûts de chaque choix.

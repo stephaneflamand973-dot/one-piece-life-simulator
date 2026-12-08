@@ -1,4 +1,5 @@
 import { getTravelCost, hoursFor, resourceBlock } from "./costs";
+import { getWindGiftDiscount } from "./gifts";
 import type {
   ActionCost,
   GameState,
@@ -78,7 +79,9 @@ export function getTravelPlan(
   const weather = weatherFor(state, islandId);
   const conditions = offshoreConditions[weather];
   const offshore = route === "offshore" ? conditions : null;
-  const coastCost = getTravelCost(state);
+  const baseCost = getTravelCost(state);
+  const windDiscount = Math.min(baseCost.energy, getWindGiftDiscount(state));
+  const coastCost = { ...baseCost, energy: baseCost.energy - windDiscount };
   const cost = offshore
     ? {
         ...coastCost,
@@ -98,6 +101,7 @@ export function getTravelPlan(
     island,
     discovered,
     cost,
+    windDiscount,
     weather,
     weatherLabel: conditions.label,
     effects,

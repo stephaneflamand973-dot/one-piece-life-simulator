@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CareerProgress } from "./CareerProgress";
+import { DawnGifts } from "./DawnGifts";
 import { PortContacts } from "./PortContacts";
 import { PortContracts } from "./PortContracts";
 import { PortMarket } from "./PortMarket";
@@ -43,7 +44,6 @@ import {
   performActivity,
   resolveEvent,
   travel,
-  travelBlockReason,
 } from "./sim";
 import { getRouteDeliveryStatus } from "./sim/contracts";
 import type { ActivityId, GameState, Island } from "./sim";
@@ -224,8 +224,15 @@ function OffshorePassage({
   coastalHours: number;
   onTravel: () => void;
 }) {
-  const { cost, effects, eventChance, weather, weatherLabel, blockReason } =
-    getTravelForecast(state, island.id, "offshore");
+  const {
+    cost,
+    effects,
+    eventChance,
+    weather,
+    weatherLabel,
+    blockReason,
+    windDiscount,
+  } = getTravelForecast(state, island.id, "offshore");
   const forecastId = `voyage-offshore-forecast-${island.id}`;
 
   return (
@@ -256,7 +263,9 @@ function OffshorePassage({
         <button
           type="button"
           disabled={blockReason !== null}
-          aria-describedby={forecastId}
+          aria-describedby={
+            windDiscount > 0 ? `${forecastId} voyage-wind-gift` : forecastId
+          }
           aria-label={`Prendre le large vers ${island.name}`}
           onClick={onTravel}
         >
@@ -284,10 +293,12 @@ export function Voyage({
   const destination = state.islands.find(
     (island) => island.id !== state.location,
   );
-  const passageBlock = destination
-    ? travelBlockReason(state, destination.id)
+  const coastalForecast = destination
+    ? getTravelForecast(state, destination.id)
     : null;
-  const coastalCost = getTravelCost(state);
+  const passageBlock = coastalForecast?.blockReason ?? null;
+  const coastalCost = coastalForecast?.cost ?? getTravelCost(state);
+  const windDiscount = coastalForecast?.windDiscount ?? 0;
   const discoveries = state.visited.length;
   const career = getCareerProgress(state);
   const contractTarget = getActiveContract(state)?.contract.destinationId;
@@ -481,6 +492,10 @@ export function Voyage({
                   <Swords size={17} aria-hidden="true" />
                   Duel
                 </a>
+                <a className="voyage-activity-link" href="#voyage-gifts-title">
+                  <Sparkles size={17} aria-hidden="true" />
+                  Dons
+                </a>
                 <a className="voyage-activity-link" href="#voyage-career-title">
                   <GraduationCap size={17} aria-hidden="true" />
                   Carrière · {career.rank}
@@ -557,6 +572,10 @@ export function Voyage({
           <CareerProgress state={state} onChange={onChange} />
         </div>
 
+        <div className="voyage-gifts-panel">
+          <DawnGifts state={state} onChange={onChange} />
+        </div>
+
         <div className="voyage-contacts-panel">
           <PortContacts state={state} onChange={onChange} />
         </div>
@@ -630,6 +649,13 @@ export function Voyage({
               <strong>Route côtière</strong>
               <Cost {...coastalCost} />
             </div>
+            {windDiscount > 0 && (
+              <p className="voyage-wind-gift" id="voyage-wind-gift">
+                <Wind size={14} aria-hidden="true" />
+                Souffle des alizés · {windDiscount} énergie économisée au
+                prochain départ
+              </p>
+            )}
             <p className="voyage-chart-progress">
               {discoveries}{" "}
               {discoveries === 1 ? "île découverte" : "îles découvertes"} sur{" "}
@@ -718,6 +744,7 @@ export function Voyage({
                             disabled={passageBlock !== null}
                             aria-describedby={[
                               "voyage-coastal-cost",
+                              windDiscount > 0 && "voyage-wind-gift",
                               passageBlock && "voyage-passage-block",
                               deliveryStatus && deliveryEstimateId,
                             ]

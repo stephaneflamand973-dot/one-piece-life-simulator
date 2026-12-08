@@ -185,6 +185,7 @@
   grid-template-areas:
     "activities chart"
     "career chart"
+    "gifts chart"
     "contacts chart"
     "contracts chart"
     "market chart"
@@ -204,6 +205,11 @@
 
 .voyage-career-panel {
   grid-area: career;
+  min-width: 0;
+}
+
+.voyage-gifts-panel {
+  grid-area: gifts;
   min-width: 0;
 }
 
@@ -651,6 +657,19 @@
   color: #f3cfb1;
 }
 
+.voyage-wind-gift {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0;
+  color: #b7dfd6;
+  font-size: 0.8rem;
+}
+
+.voyage-wind-gift svg {
+  flex: none;
+}
+
 .voyage-journal {
   display: grid;
   max-block-size: 19rem;
@@ -778,7 +797,7 @@
   }
 
   .voyage-columns {
-    grid-template-areas: "activities" "career" "contacts" "contracts" "market" "journal" "chart";
+    grid-template-areas: "activities" "career" "gifts" "contacts" "contracts" "market" "journal" "chart";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }

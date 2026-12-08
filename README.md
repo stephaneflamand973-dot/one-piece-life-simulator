@@ -23,6 +23,8 @@ Depuis **Activités**, ouvrez **Carrière**. Les actions liées à votre métier
 
 Depuis **Activités**, ouvrez **Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
 
+Après votre première nouvelle escale, ouvrez **Activités → Dons**. Choisissez le Souffle des alizés pour économiser de l’énergie à la prochaine traversée, la Source claire pour récupérer ou la Mémoire des pierres pour progresser en savoir-faire. Vous pouvez changer de don un autre jour de jeu. Les trois dons partagent un usage quotidien.
+
 Ouvrez **Contacts** pour rencontrer la personne qui peut vous aider au port. Donnez-lui un coup de main sur deux jours de jeu pour accéder à son service. Chaque île garde sa propre relation.
 
 Utilisez **Sauvegardes** pour exporter votre partie en JSON ou la réimporter. La reprise automatique utilise le stockage du navigateur sur l’adresse du jeu. Avant de changer de navigateur, d’appareil ou de port, exportez la partie.

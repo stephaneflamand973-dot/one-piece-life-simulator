@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.8.0
+
+Le 8 décembre 2026, 63 tests Vitest et 62 exécutions Playwright ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi. Les nouveaux tests couvrent le seuil de découverte, les effets plafonnés, le quota partagé, les sauvegardes et le bonus de traversée déterminé au départ. Les parcours navigateur vérifient le soin, le changement de don, un départ au large avec bonus, puis un départ côtier au coût normal.
+
+Le build GitHub Pages servi localement a repris une sauvegarde 0.7.0 créée sur une partie Survie. Sur Chromium au profil iPhone SE (320 × 568), le rang Confirmé du Duelliste, ses deux découvertes et le quota de don ont été retrouvés après rechargement. La Mémoire des pierres a donné les gains annoncés, puis le Souffle a réduit de 8 le coût du départ côtier le jour suivant. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+Quatre sous-agents natifs ont contribué. `gifts_engine` a livré les règles et leurs tests, `gifts_ui` le panneau et le parcours tactile, `gifts_qa` les scénarios Playwright et `gifts_baseline` le comparatif de progression du Duelliste. L’agent principal a intégré le don de traversée et vérifié la migration sur le build de production.
+
 ## Validation de la 0.7.0
 
 Le 8 décembre 2026, 54 tests Vitest et 58 exécutions Playwright ont réussi. Les nouveaux tests couvrent les scores et les trois issues, les prévisions d’énergie, la limite quotidienne, les duels qui traversent minuit, le retrait à énergie nulle et la reprise de sauvegardes. TypeScript, Vite, ESLint et Prettier ont également réussi.
