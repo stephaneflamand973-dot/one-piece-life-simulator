@@ -23,3 +23,7 @@ Une conversation principale porte les arbitrages, l’intégration et la communi
 ## ADR-006 · Périmètre et univers originaux
 
 La première boucle porte sur la création du personnage, les activités, les voyages, les événements et la reprise de partie. Les lieux, personnages et contenus narratifs sont originaux. Les règles plus vastes de carrière, de combat et de progression restent des extensions du moteur.
+
+## ADR-007 · Relations propres aux ports
+
+L’identité du contact dépend de l’île. Le moteur conserve la confiance et les jours d’utilisation par île. Un coup de main fait gagner un point de confiance, au plus une fois par jour de jeu. Le service correspondant est accessible à deux points et devient plus efficace à quatre. Il a sa propre limite quotidienne. Le jour d’utilisation est celui du début de l’action, y compris si elle se termine après minuit. Ce coût temporel fait du service un choix d’escale et permet de reconstituer la même partie à partir de la graine et des décisions du joueur. Les sauvegardes sans données de relation démarrent chaque lien à zéro.

@@ -110,6 +110,15 @@ test("rejoint la carte et revient aux activités sur petit écran", async ({
     name: "Activités",
     exact: true,
   });
+  const narrowLinks = await shortcuts.getByRole("link").evaluateAll((links) =>
+    links
+      .filter((link) => {
+        const { width, height } = link.getBoundingClientRect();
+        return width < 44 || height < 44 || link.scrollWidth > link.clientWidth;
+      })
+      .map((link) => link.textContent?.trim()),
+  );
+  expect(narrowLinks).toEqual([]);
   const mapLink = shortcuts.getByRole("link", { name: "Carte", exact: true });
   await expect(chart).not.toBeInViewport();
 

@@ -82,6 +82,12 @@ export interface MarketQuote {
 
 export type MarketCargo = Partial<Record<MarketGoodId, number>>;
 
+export interface PortRelation {
+  trust: number;
+  lastHelpDay: number;
+  lastServiceDay?: number;
+}
+
 export interface GameState {
   world: WorldConfig;
   character: Character;
@@ -98,6 +104,7 @@ export interface GameState {
   contractBook?: ContractBook;
   marketCargo?: MarketCargo;
   careerPractice?: number;
+  portRelations?: Partial<Record<string, PortRelation>>;
 }
 
 export interface ActionCost {

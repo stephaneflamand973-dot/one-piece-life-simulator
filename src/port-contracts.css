@@ -84,7 +84,7 @@
   margin: 0;
   font-size: 1.01rem;
   line-height: 1.3;
-  scroll-margin-top: calc(4rem + env(safe-area-inset-top, 0px));
+  scroll-margin-top: var(--voyage-scroll-margin);
 }
 
 .port-contract-open,

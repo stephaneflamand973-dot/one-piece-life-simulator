@@ -1,6 +1,6 @@
 # Registre des tâches
 
-Les missions ci-dessous sont celles de la première version. L’état vérifié d’une livraison est consigné avec les résultats de tests et l’historique des versions.
+Les missions initiales et leurs extensions figurent ci-dessous. L’état vérifié d’une livraison est consigné avec les résultats de tests et l’historique des versions.
 
 | ID        | Mission                                                         | Périmètre et fichiers                                             | Dépendances et validation                                                                                                                          |
 | --------- | --------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,6 +12,7 @@ Les missions ci-dessous sont celles de la première version. L’état vérifié
 | SAVE-01   | Permettre la reprise et le transfert de la partie.              | Adaptateur navigateur et intégration à l’application.             | Vérifier le rechargement, l’export JSON et l’import validé.                                                                                        |
 | QA-01     | Exercer le parcours réel et restituer les résultats.            | Configuration Playwright, scénarios E2E et rapport.               | Lancer les contrôles de style, la compilation, les tests Vitest et les scénarios Chromium. Identifier les appareils et les limites.                |
 | REL-01    | Préparer la livraison et la continuité entre sessions.          | Procédure de lancement, historique et Git.                        | Intégrer et relire le résultat. Préserver la branche principale. Vérifier le service local et l’accès à un aperçu privé, s’il est disponible.      |
+| SOCIAL-01 | Ajouter des contacts portuaires et faire évoluer la confiance.  | Moteur des contacts, sauvegarde, panneau du carnet et tests.      | Vérifier les paliers, le coût des actions, le jour d’utilisation, la confiance par île et l’import d’une partie 0.4.0.                             |
 
 ## Format pour les nouvelles missions
 

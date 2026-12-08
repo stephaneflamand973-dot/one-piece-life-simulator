@@ -109,7 +109,7 @@ export const activities: Record<
   },
   trade: {
     title: "Échange au marché",
-    text: "Vous achetez des provisions fraîches et nouez une relation avec les marchands.",
+    text: "Vous achetez des provisions fraîches et échangez les nouvelles avec les marchands.",
     hours: 2,
     energy: 10,
     coins: 12,

@@ -1,4 +1,5 @@
 import { maxCareerPractice } from "./careers";
+import { contactServiceThreshold, maxContactTrust } from "./contacts";
 import { events, islands, startingIsland } from "./content";
 import {
   contractActionHours,
@@ -202,6 +203,36 @@ function marketCargo(value: unknown): boolean {
   return load <= marketCapacity;
 }
 
+function portRelations(
+  value: unknown,
+  visited: readonly string[],
+  day: number,
+  turn: number,
+): boolean {
+  if (value === undefined) return true;
+  if (!record(value)) return false;
+  let minimumTurns = 0;
+  for (const [id, relation] of Object.entries(value)) {
+    if (!visited.includes(id) || !record(relation)) return false;
+    const { trust, lastHelpDay, lastServiceDay } = relation;
+    if (
+      !integer(trust, 1, maxContactTrust) ||
+      !integer(lastHelpDay, trust, day)
+    )
+      return false;
+    minimumTurns += trust;
+    if (lastServiceDay !== undefined) {
+      if (
+        trust < contactServiceThreshold ||
+        !integer(lastServiceDay, contactServiceThreshold, day)
+      )
+        return false;
+      minimumTurns += 1;
+    }
+  }
+  return minimumTurns <= turn;
+}
+
 export function isGameState(value: unknown): value is GameState {
   if (
     !record(value) ||
@@ -244,6 +275,7 @@ export function isGameState(value: unknown): value is GameState {
     value.visited.every(
       (id: unknown) => typeof id === "string" && ids.has(id),
     ) &&
+    portRelations(value.portRelations, value.visited, value.day, value.turn) &&
     contracts(
       value.contractBook,
       ids,

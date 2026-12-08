@@ -5,6 +5,7 @@
   --voyage-line: var(--line, #e6ddd0);
   --voyage-navy: var(--navy, #132c41);
   --voyage-gold: #efc580;
+  --voyage-scroll-margin: 0.7rem;
 
   display: grid;
   gap: 1.25rem;
@@ -184,11 +185,11 @@
   grid-template-areas:
     "activities chart"
     "career chart"
+    "contacts chart"
     "contracts chart"
     "market chart"
     "journal chart";
   grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
-  grid-template-rows: auto auto auto auto 1fr;
   align-items: start;
   gap: 1.25rem;
 }
@@ -203,6 +204,11 @@
 
 .voyage-career-panel {
   grid-area: career;
+  min-width: 0;
+}
+
+.voyage-contacts-panel {
+  grid-area: contacts;
   min-width: 0;
 }
 
@@ -703,56 +709,66 @@
 }
 
 .voyage-shortcuts {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--voyage-line);
+  border-radius: 0.75rem;
+  background: var(--voyage-paper);
+  box-shadow: 0 3px 12px rgb(20 38 56 / 10%);
+}
+
+.voyage-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  border-radius: 0.5rem;
+  color: var(--voyage-navy);
+  font-size: 0.82rem;
+  font-weight: 780;
+  text-decoration: none;
+}
+
+.voyage-shortcuts a:hover,
+.voyage-shortcuts a:focus-visible {
+  background: #f5eedb;
+}
+
+.voyage-shortcuts a svg {
+  flex: none;
+  color: #876125;
 }
 
 @media (max-width: 52rem) {
+  .voyage {
+    --voyage-scroll-margin: calc(4rem + env(safe-area-inset-top, 0px));
+  }
+
   .voyage-shortcuts {
     position: sticky;
     z-index: 2;
     top: env(safe-area-inset-top, 0px);
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.25rem;
-    padding: 0.25rem;
-    border: 1px solid var(--voyage-line);
-    border-radius: 0.75rem;
-    background: var(--voyage-paper);
-    box-shadow: 0 3px 12px rgb(20 38 56 / 10%);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   .voyage-shortcuts a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3rem;
-    min-height: 44px;
-    border-radius: 0.5rem;
-    color: var(--voyage-navy);
-    font-size: 0.82rem;
-    font-weight: 780;
-    text-decoration: none;
-  }
-
-  .voyage-shortcuts a:hover,
-  .voyage-shortcuts a:focus-visible {
-    background: #f5eedb;
-  }
-
-  .voyage-shortcuts a svg {
-    flex: none;
-    color: #876125;
+    padding-inline: 0;
   }
 
   .voyage-columns h2,
   .voyage-islands h3,
   .voyage-encounter,
   .voyage-turn-result {
-    scroll-margin-top: calc(4rem + env(safe-area-inset-top, 0px));
+    scroll-margin-top: var(--voyage-scroll-margin);
   }
 
   .voyage-columns {
-    grid-template-areas: "activities" "career" "contracts" "market" "journal" "chart";
+    grid-template-areas: "activities" "career" "contacts" "contracts" "market" "journal" "chart";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }
@@ -807,6 +823,20 @@
 
   .voyage-action {
     min-height: 0;
+  }
+}
+
+@media (max-width: 24rem) {
+  .voyage {
+    --voyage-scroll-margin: calc(7rem + env(safe-area-inset-top, 0px));
+  }
+
+  .voyage-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .voyage-shortcuts a svg {
+    display: block;
   }
 }
 

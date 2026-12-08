@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CareerProgress } from "./CareerProgress";
+import { PortContacts } from "./PortContacts";
 import { PortContracts } from "./PortContracts";
 import { PortMarket } from "./PortMarket";
 import {
@@ -21,6 +22,7 @@ import {
   Sparkles,
   Swords,
   TrendingUp,
+  UsersRound,
   Zap,
 } from "lucide-react";
 import {
@@ -308,6 +310,10 @@ export function Voyage({
           <Compass size={16} aria-hidden="true" />
           Activités
         </a>
+        <a href="#port-contacts-title">
+          <UsersRound size={16} aria-hidden="true" />
+          Contacts
+        </a>
         <a href="#voyage-contracts-title">
           <BriefcaseBusiness size={16} aria-hidden="true" />
           Contrats
@@ -454,6 +460,10 @@ export function Voyage({
 
         <div className="voyage-career-panel">
           <CareerProgress state={state} onChange={onChange} />
+        </div>
+
+        <div className="voyage-contacts-panel">
+          <PortContacts state={state} onChange={onChange} />
         </div>
 
         <div className="voyage-contracts-panel">

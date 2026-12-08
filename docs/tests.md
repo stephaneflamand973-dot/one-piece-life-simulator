@@ -1,4 +1,16 @@
-# Rapport de tests · 0.1.0
+# Rapport de tests
+
+## Validation de la 0.5.0
+
+Le 8 décembre 2026, 39 tests Vitest et 48 exécutions Playwright ont réussi. Les scénarios Playwright tournent sur Chromium ordinateur et Pixel 7 émulé. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Les nouveaux tests couvrent les effets et coûts des contacts, les limites quotidiennes après minuit, l’isolement de la confiance par île et la validation des sauvegardes. Le scénario navigateur exporte la partie, l’importe dans un contexte vierge et vérifie la confiance et le service consommé après le retour au port.
+
+Le build GitHub Pages servi localement a été joué sur Chromium au profil iPhone SE (320 × 568). Une sauvegarde créée et exportée en 0.4.0 a conservé le rang de carrière. Le parcours de Mara a couvert les rangs Allié et Ami, les repas, le rechargement et une traversée aller-retour. Le téléchargement de WebKit a reçu un refus du réseau Cloud. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
+Quatre sous-agents natifs ont contribué à cette livraison. `relations_engine` a implémenté les règles et les tests unitaires. `relations_ui` a livré le panneau et contrôlé ses commandes à 320 px. `relations_qa` a écrit et joué le scénario Playwright. `survival_playtest` a comparé les spécialités du Marchand et du Cuisinier sur le build 0.4.0. L’agent principal a intégré le carnet, corrigé les raccourcis et vérifié la migration sur le build de production.
+
+## Validation de la 0.1.0
 
 Validation du 7 décembre 2026 dans l’environnement Cloud, avec Node.js 24 LTS et Chromium système.
 

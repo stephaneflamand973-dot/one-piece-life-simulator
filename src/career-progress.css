@@ -219,7 +219,7 @@
 }
 
 .career-output {
-  scroll-margin-block: calc(4rem + env(safe-area-inset-top, 0px)) 1rem;
+  scroll-margin-block: var(--voyage-scroll-margin) 1rem;
 }
 
 .career-output:empty {

@@ -36,6 +36,13 @@ export {
 export type { CareerProgress } from "./careers";
 
 export {
+  applyContactAction,
+  contactServiceThreshold,
+  getPortContact,
+  maxContactTrust,
+} from "./contacts";
+export type { ContactAction, ContactActionKind, PortContact } from "./contacts";
+export {
   abandonContract,
   deliverContract,
   getActiveContract,

@@ -19,6 +19,8 @@ Ouvrez **Marché du port** pour acheter et revendre des marchandises. Comparez l
 
 Depuis **Activités**, ouvrez **Carrière**. Les actions liées à votre métier font avancer votre pratique. Le rang Confirmé débloque une spécialité dont le jeu affiche le temps, le coût et les effets avant exécution. [Guide des carrières](docs/careers.md)
 
+Ouvrez **Contacts** pour rencontrer la personne qui peut vous aider au port. Donnez-lui un coup de main sur deux jours de jeu pour accéder à son service. Chaque île garde sa propre relation.
+
 Utilisez **Sauvegardes** pour exporter votre partie en JSON ou la réimporter. La reprise automatique utilise le stockage du navigateur sur l’adresse du jeu. Avant de changer de navigateur, d’appareil ou de port, exportez la partie.
 
 ## Vérifier

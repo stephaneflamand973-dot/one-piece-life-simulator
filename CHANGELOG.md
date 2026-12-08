@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.5.0 · 8 décembre 2026
+
+- Contacts propres aux îles et progression de la confiance par coups de main quotidiens.
+- Repas, soins ou conseils au rang Allié. Le rang Ami renforce le service.
+- Raccourci Contacts dans le carnet, effets visibles avant chaque action et relations conservées dans la sauvegarde.
+
 ## 0.4.0 · 8 décembre 2026
 
 - Progression propre au métier avec paliers Novice, Confirmé et Maître.

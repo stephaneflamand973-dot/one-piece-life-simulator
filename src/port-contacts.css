@@ -1,0 +1,241 @@
+.port-contacts {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: clamp(0.9rem, 2.3vw, 1.45rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.port-contacts h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  line-height: 1.2;
+  scroll-margin-block-start: var(--voyage-scroll-margin);
+}
+
+.port-contacts h2 svg,
+.port-contact-button svg {
+  flex: none;
+}
+
+.port-contacts h2 svg {
+  color: #2e6663;
+}
+
+.port-contact-profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.7rem 1rem;
+  align-items: start;
+  padding: 0.8rem;
+  border: 1px solid #c7d8d1;
+  border-radius: 0.75rem;
+  background: #eef4ed;
+}
+
+.port-contact-profile h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.port-contact-role {
+  margin: 0.15rem 0 0.35rem;
+  color: #2b5951;
+  font-size: 0.81rem;
+  font-weight: 750;
+}
+
+.port-contact-relationship {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.port-contact-relationship dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.port-contact-relationship dl,
+.port-contact-forecast {
+  margin: 0;
+}
+
+.port-contact-relationship dt,
+.port-contact-forecast dt {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.port-contact-relationship dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.port-contact-relationship progress {
+  width: 100%;
+  height: 0.48rem;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: #d3e2d9;
+  accent-color: #347460;
+}
+
+.port-contact-relationship progress::-webkit-progress-bar {
+  background: #d3e2d9;
+}
+
+.port-contact-relationship progress::-webkit-progress-value {
+  background: #347460;
+}
+
+.port-contact-relationship progress::-moz-progress-bar {
+  background: #347460;
+}
+
+.port-contact-relationship p,
+.port-contact-description,
+.port-contact-action > p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.port-contact-relationship p,
+.port-contact-description {
+  color: var(--muted);
+}
+
+.port-contact-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.port-contact-action {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #f9f6ee;
+}
+
+.port-contact-forecast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+}
+
+.port-contact-forecast dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+  margin: 0.16rem 0 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.port-contact-forecast dd span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.port-contact-gain {
+  color: #286047;
+  font-weight: 740;
+}
+
+.port-contact-loss {
+  color: #853b29;
+}
+
+.port-contacts .port-contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--navy);
+  color: #fffaf0;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.port-contacts .port-contact-button:hover:not(:disabled) {
+  background: #24555b;
+}
+
+.port-contact-service .port-contact-button {
+  border-color: #91aca2;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.port-contacts .port-contact-service .port-contact-button:hover:not(:disabled) {
+  background: #e8f0e9;
+}
+
+.port-contact-output {
+  scroll-margin-block: var(--voyage-scroll-margin) 1rem;
+}
+
+.port-contact-output:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.port-contact-output:not(:empty) {
+  padding: 0.65rem;
+  border: 1px solid #b5cfc4;
+  border-radius: 0.55rem;
+  background: #f2f7ef;
+}
+
+.port-contact-output strong {
+  font-size: 0.86rem;
+}
+
+.port-contact-output p {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 44rem) {
+  .port-contact-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .port-contact-action {
+    grid-row: 1;
+  }
+
+  .port-contact-output {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
