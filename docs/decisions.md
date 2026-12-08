@@ -31,3 +31,7 @@ L’identité du contact dépend de l’île. Le moteur conserve la confiance et
 ## ADR-008 · Météo au départ et choix de traversée
 
 La météo du large dépend de la graine, du jour, du port de départ, de la destination et du climat configuré. Le calcul peut être refait sans modifier le tirage des événements ni ajouter de champ à la sauvegarde. La côte conserve les coûts des traversées habituelles et sert de référence aux marchés et aux offres de fret. Au large, le temps économisé, le supplément d’énergie et les pertes de santé annoncées suivent la prévision du port. La carte compare le temps restant avant l’échéance à la traversée et à l’heure de remise. Le joueur peut encore rencontrer un événement dont la résolution prend du temps.
+
+## ADR-009 · Duel sportif au temps de jeu
+
+Un duel dure trois manches au plus. Les intentions du partenaire sont déterminées par la graine, le port, le jour d’inscription et la manche, indépendamment du tirage des événements. Le duel utilise l’emplacement de rencontre en cours pour bloquer les autres activités jusqu’à la fin ou au retrait. L’inscription puis chaque choix font avancer le calendrier et peuvent réduire la marge d’un fret en cours. Un joueur peut se retirer même sans énergie. La sauvegarde suit le score, la manche et le jour d’inscription sans modifier le format des parties antérieures.

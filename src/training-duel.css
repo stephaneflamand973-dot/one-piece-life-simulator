@@ -1,0 +1,249 @@
+.training-duel {
+  display: grid;
+  min-width: 0;
+  gap: 0.8rem;
+  padding: clamp(0.75rem, 2vw, 1.15rem);
+  border: 1px solid #d6d6c6;
+  border-radius: 0.9rem;
+  background: #f7f5eb;
+  color: var(--voyage-ink);
+  overflow-wrap: anywhere;
+}
+
+.training-duel h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.2;
+  scroll-margin-block-start: var(--voyage-scroll-margin);
+}
+
+.training-duel h2 svg {
+  flex: none;
+  color: #806334;
+}
+
+.training-duel p {
+  margin: 0;
+  color: var(--voyage-muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.training-duel-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.training-duel-intro p strong {
+  color: var(--voyage-ink);
+}
+
+.training-duel .training-duel-start {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  background: var(--voyage-navy);
+  color: #fffaf0;
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+.training-duel .training-duel-start:not(:disabled):hover {
+  background: #254f55;
+}
+
+.training-duel .training-duel-start .training-duel-cost {
+  color: #f4e3ba;
+}
+
+.training-duel-scoreboard {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  background: #17383e;
+  color: #fff8e9;
+}
+
+.training-duel-scoreboard h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.02rem, 2.3vw, 1.2rem);
+  scroll-margin-block-start: var(--voyage-scroll-margin);
+}
+
+.training-duel-scoreboard h3:focus-visible {
+  outline-color: #efc580;
+}
+
+.training-duel-score {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.training-duel-score > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #4f6966;
+  border-radius: 0.5rem;
+  background: #29494b;
+}
+
+.training-duel-score dt {
+  font-size: 0.8rem;
+  font-weight: 690;
+}
+
+.training-duel-score dd {
+  margin: 0;
+  color: #f8d998;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.training-duel .training-duel-scoreboard p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.45rem;
+  color: #d3e2dd;
+}
+
+.training-duel-scoreboard p strong {
+  color: #fff8e9;
+}
+
+.training-duel-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+.training-duel-exhausted {
+  grid-column: 1 / -1;
+}
+
+.training-duel .training-duel-exchange {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid #d4d7c7;
+  border-radius: 0.6rem;
+  background: #fffdf7;
+  color: var(--voyage-ink);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  text-align: left;
+  scroll-margin-block-start: var(--voyage-scroll-margin);
+}
+
+.training-duel .training-duel-exchange:disabled {
+  border-color: #d4d7c7;
+  background: #f2f0e7;
+  color: #64736e;
+  opacity: 1;
+}
+
+.training-duel-exchange > strong {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.training-duel .training-duel-exchange[data-exchange="point"]:not(:disabled) {
+  border-color: #87a892;
+  background: #eff5ed;
+}
+
+.training-duel .training-duel-exchange:not(:disabled):hover {
+  outline: 1px solid #819a8a;
+  outline-offset: -1px;
+}
+
+.training-duel .training-duel-exchange[data-exchange="withdraw"] {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), max-content));
+  align-items: center;
+  gap: 0.3rem 0.75rem;
+  background: transparent;
+}
+
+.training-duel-details {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+}
+
+.training-duel-cost,
+.training-duel-effects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.55rem;
+  color: var(--voyage-muted);
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-duel-cost > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.training-duel-cost svg {
+  flex: none;
+}
+
+.training-duel-exchange-result {
+  color: var(--voyage-muted);
+  font-size: 0.77rem;
+  font-weight: 730;
+}
+
+.training-duel-exchange[data-exchange="point"] .training-duel-exchange-result,
+.training-duel-effects [data-loss="false"] {
+  color: #24583d;
+}
+
+.training-duel-exchange[data-exchange="rival"] .training-duel-exchange-result,
+.training-duel-effects [data-loss="true"],
+.training-duel .training-duel-reason {
+  color: #873e2e;
+}
+
+.training-duel-output {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b6cabc;
+  border-radius: 0.6rem;
+  background: #eff4eb;
+  scroll-margin-block-start: var(--voyage-scroll-margin);
+}
+
+.training-duel-output h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.95rem;
+}

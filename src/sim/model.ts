@@ -42,12 +42,24 @@ export interface JournalEntry {
 export type ActivityId = "work" | "train" | "explore" | "rest" | "trade";
 export type EventId = "wreck" | "surveyor" | "festival" | "squall";
 
-export interface PendingEvent {
-  id: EventId;
+interface PendingActivity {
   title: string;
   text: string;
   choices: { id: string; label: string }[];
 }
+
+export interface NarrativeEvent extends PendingActivity {
+  id: EventId;
+}
+
+export interface PendingDuel extends PendingActivity {
+  id: "training-duel";
+  round: number;
+  playerScore: number;
+  rivalScore: number;
+}
+
+export type PendingEvent = NarrativeEvent | PendingDuel;
 
 export interface PortContract {
   id: string;
@@ -105,6 +117,7 @@ export interface GameState {
   marketCargo?: MarketCargo;
   careerPractice?: number;
   portRelations?: Partial<Record<string, PortRelation>>;
+  lastDuelDay?: number;
 }
 
 export interface ActionCost {

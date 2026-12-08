@@ -18,7 +18,7 @@ Jouez les activités indiquées sous **Pratique reconnue** pour gagner des point
 | Marchand     | Travailler, vendre une marchandise ou livrer un contrat de fret.                                   | Négocier un accord            |
 | Mécanicien   | Travailler.                                                                                        | Remettre un treuil en service |
 | Médecin      | Acheter des provisions via l’activité Commercer.                                                   | Ouvrir une halte de soins     |
-| Duelliste    | S’entraîner.                                                                                       | Disputer une passe d’armes    |
+| Duelliste    | S’entraîner ou jouer les trois manches d’un duel au port.                                          | Disputer une passe d’armes    |
 | Cuisinier    | Acheter des provisions ou se reposer quand la santé, l’énergie ou le moral sont sous leur maximum. | Préparer une table commune    |
 | Autre métier | Travailler.                                                                                        | Partager son savoir-faire     |
 

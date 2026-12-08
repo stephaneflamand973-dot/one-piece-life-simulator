@@ -7,6 +7,7 @@ import {
   portClock,
   portContractId,
 } from "./contracts";
+import { duelDefinition, duelRounds } from "./duels";
 import { isMarketGoodId, marketCapacity } from "./market";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import type { GameState, Island, JournalEntry, PendingEvent } from "./model";
@@ -98,15 +99,38 @@ function entry(value: unknown): value is JournalEntry {
   );
 }
 
-function pending(value: unknown): value is PendingEvent | null {
-  if (value === null) return true;
+function pending(
+  value: unknown,
+  lastDuelDay: unknown,
+  day: number,
+  turn: number,
+): value is PendingEvent | null {
   if (
-    !record(value) ||
-    typeof value.id !== "string" ||
-    !Object.hasOwn(events, value.id)
+    lastDuelDay !== undefined &&
+    (!integer(lastDuelDay, 1, day) || turn === 0)
   )
     return false;
-  const definition = events[value.id as keyof typeof events];
+  if (value === null) return true;
+  if (!record(value) || typeof value.id !== "string") return false;
+
+  const definition =
+    value.id === duelDefinition.id
+      ? duelDefinition
+      : Object.hasOwn(events, value.id)
+        ? events[value.id as keyof typeof events]
+        : null;
+  if (!definition) return false;
+  if (definition === duelDefinition) {
+    const { round, playerScore, rivalScore } = value;
+    if (
+      !integer(lastDuelDay, Math.max(1, day - 1), day) ||
+      !integer(round, 1, Math.min(duelRounds, turn)) ||
+      !integer(playerScore, 0, round - 1) ||
+      !integer(rivalScore, 0, round - 1) ||
+      playerScore + rivalScore >= round
+    )
+      return false;
+  }
   return (
     value.title === definition.title &&
     value.text === definition.text &&
@@ -252,7 +276,7 @@ export function isGameState(value: unknown): value is GameState {
     !integer(value.turn, 0) ||
     value.turn > (value.day - 1) * 24 + value.hour - 8 ||
     !journal(value.journal, value.turn, value.day, value.hour) ||
-    !pending(value.pendingEvent)
+    !pending(value.pendingEvent, value.lastDuelDay, value.day, value.turn)
   ) {
     return false;
   }

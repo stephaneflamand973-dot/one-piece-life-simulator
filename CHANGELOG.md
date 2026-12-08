@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.7.0 · 8 décembre 2026
+
+- Duels amicaux en trois manches, avec intention du partenaire, score et aperçu des coûts de chaque choix.
+- Récompenses selon le résultat et pratique de carrière pour les Duellistes à la fin de la troisième manche.
+- Retrait possible à tout moment. Les duels en cours reprennent à la manche sauvegardée.
+
 ## 0.6.0 · 8 décembre 2026
 
 - Deux itinéraires vers chaque île. Le passage au large gagne du temps en échange d’un effort plus élevé.

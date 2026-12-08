@@ -12,7 +12,11 @@ const unlockPoints = 3;
 export const maxCareerPractice = 8;
 type CareerRank = "Novice" | "Confirmé" | "Maître";
 type CareerPractice =
-  ActivityId | "first-visit" | "market-sale" | "contract-delivery";
+  | ActivityId
+  | "first-visit"
+  | "market-sale"
+  | "contract-delivery"
+  | "duel-completed";
 
 export interface CareerProgress {
   name: string;
@@ -93,8 +97,8 @@ const paths: Record<string, CareerPath> = {
     },
   },
   Duelliste: {
-    actions: ["train"],
-    practice: "Entraînez-vous pour affiner votre technique.",
+    actions: ["train", "duel-completed"],
+    practice: "Entraînez-vous ou terminez un duel au port.",
     specialty: {
       name: "Disputer une passe d’armes",
       description:

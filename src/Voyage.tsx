@@ -3,6 +3,7 @@ import { CareerProgress } from "./CareerProgress";
 import { PortContacts } from "./PortContacts";
 import { PortContracts } from "./PortContracts";
 import { PortMarket } from "./PortMarket";
+import { TrainingDuel } from "./TrainingDuel";
 import {
   Anchor,
   ArrowRight,
@@ -290,11 +291,13 @@ export function Voyage({
   const discoveries = state.visited.length;
   const career = getCareerProgress(state);
   const contractTarget = getActiveContract(state)?.contract.destinationId;
+  const isDueling = state.pendingEvent?.id === "training-duel";
+  const encounter = isDueling ? null : state.pendingEvent;
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
 
   useEffect(() => {
-    if (state.pendingEvent) {
+    if (encounter) {
       encounterRef.current?.focus();
       return;
     }
@@ -308,7 +311,7 @@ export function Voyage({
     if (visibleFeedback) {
       feedbackRef.current?.scrollIntoView({ block: "nearest" });
     }
-  }, [state.pendingEvent, visibleFeedback]);
+  }, [encounter, visibleFeedback]);
 
   function applyTurn(next: GameState, position: FeedbackPosition) {
     if (next === state) return;
@@ -412,7 +415,7 @@ export function Voyage({
         </a>
       </nav>
 
-      {state.pendingEvent && (
+      {encounter && (
         <section
           className="voyage-encounter"
           aria-labelledby="voyage-encounter-title"
@@ -421,10 +424,10 @@ export function Voyage({
         >
           <Sparkles size={24} aria-hidden="true" />
           <div>
-            <h2 id="voyage-encounter-title">{state.pendingEvent.title}</h2>
-            <p>{state.pendingEvent.text}</p>
+            <h2 id="voyage-encounter-title">{encounter.title}</h2>
+            <p>{encounter.text}</p>
             <div className="voyage-choices">
-              {state.pendingEvent.choices.map((choice) => {
+              {encounter.choices.map((choice) => {
                 const effects = getEventChoiceForecast(state, choice.id);
                 const labelId = `voyage-choice-${choice.id}`;
                 const effectsId = `${labelId}-effects`;
@@ -473,13 +476,24 @@ export function Voyage({
               >
                 Activités
               </h2>
-              <a className="voyage-career-link" href="#voyage-career-title">
-                <GraduationCap size={17} aria-hidden="true" />
-                Carrière · {career.rank}
-              </a>
+              <div className="voyage-activity-links">
+                <a className="voyage-activity-link" href="#voyage-duel-title">
+                  <Swords size={17} aria-hidden="true" />
+                  Duel
+                </a>
+                <a className="voyage-activity-link" href="#voyage-career-title">
+                  <GraduationCap size={17} aria-hidden="true" />
+                  Carrière · {career.rank}
+                </a>
+              </div>
             </div>
-            {state.pendingEvent && (
+            {encounter && (
               <p>Choisissez une réponse à l’événement pour continuer.</p>
+            )}
+            {isDueling && (
+              <p>
+                Terminez le duel ou retirez-vous pour reprendre vos activités.
+              </p>
             )}
           </div>
           {visibleFeedback?.position.kind === "encounter" && turnResult}
@@ -536,6 +550,7 @@ export function Voyage({
               );
             })}
           </div>
+          <TrainingDuel state={state} onChange={onChange} />
         </section>
 
         <div className="voyage-career-panel">

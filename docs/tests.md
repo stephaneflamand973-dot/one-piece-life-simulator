@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.7.0
+
+Le 8 décembre 2026, 54 tests Vitest et 58 exécutions Playwright ont réussi. Les nouveaux tests couvrent les scores et les trois issues, les prévisions d’énergie, la limite quotidienne, les duels qui traversent minuit, le retrait à énergie nulle et la reprise de sauvegardes. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build GitHub Pages servi localement a repris une sauvegarde 0.6.0 créée sur une partie Survie. Sur Chromium au profil iPhone SE (320 × 568), le score et l’intention du partenaire ont survécu à un rechargement à la deuxième manche. Le retrait est resté disponible avec 9 points d’énergie et le fret a été livré après le repos. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+Le moteur et la validation ont été démarrés par `duel_engine`. `duel_ui` a livré le panneau et `duel_qa` a écrit les scénarios de victoire et de retrait. `duel_unit_finish` a exécuté les tests moteur. `duel_baseline` a joué la 0.6.0 et exporté la sauvegarde utilisée dans la vérification d’intégration. L’agent principal a intégré le module, vérifié l’import et ajouté la régression de retrait à court d’énergie.
+
 ## Validation de la 0.6.0
 
 Le 8 décembre 2026, 47 tests Vitest et 52 exécutions Playwright ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi. Les nouveaux tests couvrent la météo déterministe, les coûts des deux routes, le risque de rencontre, les blocages et le calcul du délai de remise. Les scénarios Playwright sur Chromium ordinateur et mobile exercent les rafales, les effets annoncés et un fret livré à temps grâce au passage au large.

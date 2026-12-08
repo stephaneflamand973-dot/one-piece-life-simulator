@@ -7,6 +7,7 @@ import {
 } from "./content";
 import { awardCareerPractice } from "./careers";
 import { getActivityCost, hoursFor, resourceBlock } from "./costs";
+import { getDuelPreview, isDuelEvent, playDuelRound } from "./duels";
 import type {
   ActivityForecast,
   ActivityId,
@@ -48,6 +49,7 @@ export {
   takeContract,
 } from "./contracts";
 export { getActivityCost, getTravelCost } from "./costs";
+export { getDuelPreview, playDuelRound, startDuel } from "./duels";
 export {
   getCargoLoad,
   getMarketBlockReason,
@@ -376,9 +378,15 @@ export function travel(
 }
 
 export function getEventChoiceForecast(state: GameState, choiceId: string) {
-  const choice = state.pendingEvent
-    ? events[state.pendingEvent.id].choices.find(({ id }) => id === choiceId)
-    : undefined;
+  const pending = state.pendingEvent;
+  if (!pending) return [];
+  if (isDuelEvent(pending)) {
+    const action = getDuelPreview(state).active?.actions.find(
+      ({ id }) => id === choiceId,
+    );
+    return action?.effects ?? [];
+  }
+  const choice = events[pending.id].choices.find(({ id }) => id === choiceId);
   return choice
     ? statForecast(state.stats, changeStats(state.stats, choice.effects))
     : [];
@@ -386,6 +394,7 @@ export function getEventChoiceForecast(state: GameState, choiceId: string) {
 
 export function resolveEvent(state: GameState, choiceId: string): GameState {
   if (!state.pendingEvent) return state;
+  if (isDuelEvent(state.pendingEvent)) return playDuelRound(state, choiceId);
   const event = events[state.pendingEvent.id];
   const choice = event.choices.find(({ id }) => id === choiceId);
   if (!choice) return state;

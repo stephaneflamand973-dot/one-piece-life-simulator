@@ -262,7 +262,13 @@
   gap: 0.3rem 0.7rem;
 }
 
-.voyage-career-link {
+.voyage-activity-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+}
+
+.voyage-activity-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -284,6 +290,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
+}
+
+.voyage-activities-panel > .training-duel {
+  margin-top: 1rem;
 }
 
 .voyage-action-card {

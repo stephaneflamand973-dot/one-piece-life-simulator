@@ -14,6 +14,7 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | REL-01    | Préparer la livraison et la continuité entre sessions.          | Procédure de lancement, historique et Git.                        | Intégrer et relire le résultat. Préserver la branche principale. Vérifier le service local et l’accès à un aperçu privé, s’il est disponible.      |
 | SOCIAL-01 | Ajouter des contacts portuaires et faire évoluer la confiance.  | Moteur des contacts, sauvegarde, panneau du carnet et tests.      | Vérifier les paliers, le coût des actions, le jour d’utilisation, la confiance par île et l’import d’une partie 0.4.0.                             |
 | NAV-01    | Mettre en jeu la météo et les itinéraires de traversée.         | Moteur de navigation, carte, prévision de fret et tests.          | Vérifier le temps, la fatigue, la santé, le risque de rencontre et la compatibilité des traversées existantes.                                     |
+| DUEL-01   | Ajouter des duels d’entraînement au port.                       | Rencontres, calendrier, pratique, sauvegarde et interface.        | Vérifier les trois manches, les scores, les récompenses, le retrait et la reprise d’une sauvegarde.                                                |
 
 ## Format pour les nouvelles missions
 
