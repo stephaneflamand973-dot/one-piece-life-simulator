@@ -32,6 +32,13 @@ export {
   takeContract,
 } from "./contracts";
 export { getActivityCost, getTravelCost } from "./costs";
+export {
+  getCargoLoad,
+  getMarketBlockReason,
+  getMarketQuotes,
+  marketCapacity,
+  tradeMarket,
+} from "./market";
 export { maxJournalEntries } from "./model";
 export { isGameState } from "./validation";
 export type {
@@ -44,6 +51,8 @@ export type {
   GameState,
   Island,
   JournalEntry,
+  MarketGoodId,
+  MarketQuote,
   PendingEvent,
   PortContract,
   Stats,

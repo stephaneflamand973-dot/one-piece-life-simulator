@@ -181,9 +181,13 @@
 
 .voyage-columns {
   display: grid;
-  grid-template-areas: "activities chart" "contracts chart" "journal chart";
+  grid-template-areas:
+    "activities chart"
+    "contracts chart"
+    "market chart"
+    "journal chart";
   grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr;
   align-items: start;
   gap: 1.25rem;
 }
@@ -198,6 +202,11 @@
 
 .voyage-contracts-panel {
   grid-area: contracts;
+  min-width: 0;
+}
+
+.voyage-market-panel {
+  grid-area: market;
   min-width: 0;
 }
 
@@ -525,6 +534,10 @@
   line-height: 1.45;
 }
 
+.voyage-islands .voyage-island-specialty {
+  color: #e4d2b2;
+}
+
 .voyage-islands .voyage-turn-result {
   border-color: #9c8052;
   background: #243f4b;
@@ -535,7 +548,7 @@
   color: inherit;
 }
 
-.voyage-contract-target {
+.voyage-island-link {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -547,7 +560,7 @@
   text-underline-offset: 0.2em;
 }
 
-.voyage-contract-target svg {
+.voyage-island-link svg {
   flex: none;
 }
 
@@ -667,7 +680,7 @@
     z-index: 2;
     top: env(safe-area-inset-top, 0px);
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.25rem;
     padding: 0.25rem;
     border: 1px solid var(--voyage-line);
@@ -707,7 +720,7 @@
   }
 
   .voyage-columns {
-    grid-template-areas: "activities" "contracts" "journal" "chart";
+    grid-template-areas: "activities" "contracts" "market" "journal" "chart";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }

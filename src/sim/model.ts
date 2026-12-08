@@ -70,6 +70,18 @@ export interface ContractBook {
   completed: number;
 }
 
+export type MarketGoodId = "salt" | "canvas" | "tea" | "ore";
+
+export interface MarketQuote {
+  id: MarketGoodId;
+  name: string;
+  buy: number;
+  sell: number;
+  quantity: number;
+}
+
+export type MarketCargo = Partial<Record<MarketGoodId, number>>;
+
 export interface GameState {
   world: WorldConfig;
   character: Character;
@@ -84,6 +96,7 @@ export interface GameState {
   random: number;
   turn: number;
   contractBook?: ContractBook;
+  marketCargo?: MarketCargo;
 }
 
 export interface ActionCost {

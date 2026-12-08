@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PortContracts } from "./PortContracts";
+import { PortMarket } from "./PortMarket";
 import {
   Anchor,
   ArrowRight,
@@ -26,6 +27,7 @@ import {
   getActivityForecast,
   getActiveContract,
   getEventChoiceForecast,
+  getMarketQuotes,
   getTravelCost,
   maxJournalEntries,
   performActivity,
@@ -305,6 +307,10 @@ export function Voyage({
           <BriefcaseBusiness size={16} aria-hidden="true" />
           Contrats
         </a>
+        <a href="#voyage-market-title">
+          <ShoppingBag size={16} aria-hidden="true" />
+          Marché
+        </a>
         <a href="#voyage-journal-title">
           <BookOpen size={16} aria-hidden="true" />
           Journal
@@ -430,6 +436,10 @@ export function Voyage({
           <PortContracts state={state} onChange={onChange} />
         </div>
 
+        <div className="voyage-market-panel">
+          <PortMarket state={state} onChange={onChange} />
+        </div>
+
         <section
           className="voyage-panel voyage-journal-panel"
           aria-labelledby="voyage-journal-title"
@@ -505,6 +515,9 @@ export function Voyage({
                 const current = island.id === state.location;
                 const visited = state.visited.includes(island.id);
                 const delivery = island.id === contractTarget;
+                const specialty = getMarketQuotes(state, island.id).sort(
+                  (first, second) => first.buy - second.buy,
+                )[0];
                 return (
                   <li
                     key={island.id}
@@ -524,9 +537,14 @@ export function Voyage({
                         {island.name}
                       </h3>
                       <p>{island.description}</p>
+                      {specialty && (
+                        <p className="voyage-island-specialty">
+                          Spécialité locale · {specialty.name}
+                        </p>
+                      )}
                       {delivery && (
                         <a
-                          className="voyage-contract-target"
+                          className="voyage-island-link"
                           href="#voyage-contracts-title"
                         >
                           <BriefcaseBusiness size={14} aria-hidden="true" />
@@ -536,6 +554,13 @@ export function Voyage({
                       {current ? (
                         <>
                           <span className="voyage-port">Escale actuelle</span>
+                          <a
+                            className="voyage-island-link"
+                            href="#voyage-market-title"
+                          >
+                            <ShoppingBag size={14} aria-hidden="true" />
+                            Marché de cette escale
+                          </a>
                           {visibleFeedback?.position.kind === "arrival" &&
                             visibleFeedback.position.id === island.id &&
                             turnResult}

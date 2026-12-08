@@ -15,6 +15,8 @@ Ouvrez `http://localhost:3000` sur la machine qui exécute la commande. Pour lan
 
 Depuis le carnet, ouvrez **Contrats du port** pour prendre une cargaison. Comparez les offres, réservez de quoi payer la traversée et livrez avant l’échéance pour toucher la récompense et récupérer la caution. [Fonctionnement des contrats](docs/contracts.md)
 
+Ouvrez **Marché du port** pour acheter et revendre des marchandises. Comparez les prix et les frais de traversée, puis choisissez la quantité à embarquer dans la cale. [Fonctionnement du marché](docs/markets.md)
+
 Utilisez **Sauvegardes** pour exporter votre partie en JSON ou la réimporter. La reprise automatique utilise le stockage du navigateur sur l’adresse du jeu. Avant de changer de navigateur, d’appareil ou de port, exportez la partie.
 
 ## Vérifier

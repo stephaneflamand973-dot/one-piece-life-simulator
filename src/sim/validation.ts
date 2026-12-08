@@ -5,6 +5,7 @@ import {
   portClock,
   portContractId,
 } from "./contracts";
+import { isMarketGoodId, marketCapacity } from "./market";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import type { GameState, Island, JournalEntry, PendingEvent } from "./model";
 
@@ -188,12 +189,25 @@ function contracts(
   );
 }
 
+function marketCargo(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!record(value)) return false;
+  let load = 0;
+  for (const [id, quantity] of Object.entries(value)) {
+    if (!isMarketGoodId(id) || !integer(quantity, 1, marketCapacity))
+      return false;
+    load += quantity;
+  }
+  return load <= marketCapacity;
+}
+
 export function isGameState(value: unknown): value is GameState {
   if (
     !record(value) ||
     !world(value.world) ||
     !character(value.character) ||
-    !stats(value.stats)
+    !stats(value.stats) ||
+    !marketCargo(value.marketCargo)
   )
     return false;
 

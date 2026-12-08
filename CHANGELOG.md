@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.3.0 · 7 décembre 2026
+
+- Marchés propres à chaque île et cale de douze unités pour quatre marchandises.
+- Prix portuaires, comparaison des débouchés et estimation de la marge après frais de traversée.
+- Achats et ventes journalisés. Marchandises conservées dans les sauvegardes.
+
 ## 0.2.0 · 7 décembre 2026
 
 - Contrats de transport renouvelés dans les ports, avec destination, caution, récompense et échéance en temps de jeu.

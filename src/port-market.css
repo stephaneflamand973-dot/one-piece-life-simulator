@@ -1,0 +1,271 @@
+.port-market {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.3vw, 1.45rem);
+  border: 1px solid var(--line, #e4e3d9);
+  border-radius: 1rem;
+  background: var(--paper, #fffdfa);
+  color: var(--ink, #172f32);
+}
+
+.port-market-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.port-market-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.port-market-heading h2 svg {
+  flex: none;
+  color: #876125;
+}
+
+.port-market-heading p,
+.port-market-note,
+.port-market-crossing {
+  margin: 0;
+  color: var(--muted, #526170);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.port-market-heading p strong {
+  margin-inline-start: 0.25rem;
+  color: var(--ink, #172f32);
+  font-variant-numeric: tabular-nums;
+}
+
+.port-market-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.port-market-table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.port-market-table caption {
+  padding: 0 0 0.4rem;
+  color: var(--ink, #172f32);
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-align: left;
+}
+
+.port-market-table th,
+.port-market-table td {
+  padding: 0.46rem 0.32rem;
+  border-bottom: 1px solid var(--line, #e4e3d9);
+  text-align: right;
+}
+
+.port-market-table thead th {
+  color: var(--muted, #526170);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.port-market-table th:first-child {
+  text-align: left;
+}
+
+.port-market-table .port-market-selected {
+  background: #f5eddb;
+}
+
+.port-market-form {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--line, #e4e3d9);
+  border-radius: 0.7rem;
+  background: #f9f6ee;
+}
+
+.port-market-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.75rem, 27%);
+  gap: 0.45rem;
+}
+
+.port-market-fields > div {
+  display: grid;
+  gap: 0.24rem;
+  min-width: 0;
+}
+
+.port-market-fields label {
+  font-size: 0.77rem;
+  font-weight: 730;
+}
+
+.port-market-fields input,
+.port-market-fields select {
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid #b8afa0;
+  border-radius: 0.45rem;
+  background: #fffdfa;
+  color: var(--ink, #172f32);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.port-market-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.port-market-actions dl {
+  margin: 0 0 0.35rem;
+}
+
+.port-market-actions dt {
+  color: var(--muted, #526170);
+  font-size: 0.76rem;
+}
+
+.port-market-actions dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.89rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.port-market-actions button,
+.port-market-recommendation a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 730;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.port-market-actions button {
+  width: 100%;
+  padding: 0.46rem 0.35rem;
+}
+
+.port-market-actions button svg,
+.port-market-crossing svg,
+.port-market-recommendation a svg {
+  flex: none;
+}
+
+.port-market-actions .port-market-buy {
+  background: var(--navy, #14373e);
+  color: #fffaf0;
+}
+
+.port-market-actions .port-market-buy:hover:not(:disabled) {
+  background: #24555b;
+}
+
+.port-market-actions .port-market-sell {
+  border-color: #b8afa0;
+  background: #fffdfa;
+  color: var(--ink, #172f32);
+}
+
+.port-market-actions .port-market-sell:hover:not(:disabled) {
+  background: #f6ecd9;
+}
+
+.port-market-reason {
+  margin: 0.28rem 0 0;
+  color: #853b29;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.port-market-output {
+  scroll-margin-block: calc(4rem + env(safe-area-inset-top, 0px)) 1rem;
+}
+
+.port-market-output:empty {
+  margin-top: -0.55rem;
+}
+
+.port-market-output:not(:empty),
+.port-market-recommendation {
+  padding: 0.65rem;
+  border: 1px solid #d5bd98;
+  border-radius: 0.5rem;
+  background: #fff9eb;
+  overflow-wrap: anywhere;
+}
+
+.port-market-output strong,
+.port-market-recommendation strong {
+  font-size: 0.85rem;
+}
+
+.port-market-output p,
+.port-market-recommendation p {
+  margin: 0.2rem 0 0;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.port-market-comparison {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line, #e4e3d9);
+}
+
+.port-market-comparison h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.port-market-crossing {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.port-market-recommendation a {
+  justify-content: flex-start;
+  color: #24555b;
+  text-align: left;
+  text-underline-offset: 0.18em;
+}
+
+.port-market-gain {
+  color: #2a5b43;
+  font-weight: 720;
+}
+
+.port-market-loss {
+  color: #853b29;
+}
