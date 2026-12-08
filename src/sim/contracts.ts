@@ -83,8 +83,24 @@ export function getPortContracts(state: GameState): PortContract[] {
 function contractCannotFinish(
   state: GameState,
   active: ActivePortContract,
+  travelHours = 0,
 ): boolean {
-  return portClock(state.day, state.hour) + contractActionHours > active.dueAt;
+  return (
+    portClock(state.day, state.hour) + travelHours + contractActionHours >
+    active.dueAt
+  );
+}
+
+export function getRouteDeliveryStatus(
+  state: GameState,
+  destinationId: string,
+  passageHours: number,
+): "possible" | "late" | null {
+  const active = getActiveContract(state);
+  if (!active || active.contract.destinationId !== destinationId) return null;
+  return contractCannotFinish(state, active, passageHours)
+    ? "late"
+    : "possible";
 }
 
 export function getContractBlockReason(

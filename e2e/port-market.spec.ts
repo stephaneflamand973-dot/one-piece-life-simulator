@@ -95,7 +95,9 @@ test("charge trois unités, reprend sa cale et revend à un port plus rémunéra
     .match(/^Voir (.+) sur la carte$/)?.[1];
   if (!destination) throw new Error("Conseil de revente sans destination.");
   const map = page.getByRole("complementary", { name: "Carte des îles" });
-  const fare = await readAmount(map.getByText(/^\d+ pièces$/));
+  const fare = await readAmount(
+    map.locator("#voyage-coastal-cost").getByText(/^\d+ pièces$/),
+  );
   const destinationQuote = panel
     .getByRole("table", { name: "Cours des autres ports" })
     .getByRole("row")

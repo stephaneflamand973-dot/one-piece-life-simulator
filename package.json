@@ -1,6 +1,6 @@
 {
   "name": "one-piece-life-simulator",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,7 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "playtest": "playwright test e2e/setup-playtest.spec.ts e2e/playtest-journey.spec.ts e2e/adaptive-playtest.spec.ts e2e/port-contracts.spec.ts e2e/port-market.spec.ts e2e/career-progression.spec.ts e2e/port-contacts.spec.ts"
+    "playtest": "playwright test e2e/setup-playtest.spec.ts e2e/playtest-journey.spec.ts e2e/adaptive-playtest.spec.ts e2e/port-contracts.spec.ts e2e/port-market.spec.ts e2e/career-progression.spec.ts e2e/port-contacts.spec.ts e2e/navigation-routes.spec.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getRouteDeliveryStatus } from "./contracts";
 import {
   abandonContract,
   deliverContract,
@@ -135,6 +136,28 @@ describe("contrats de fret", () => {
     expect(recovered.journal[0].title).toBe("Contrat abandonné");
     expect(isGameState(recovered)).toBe(true);
     expect(abandonContract(recovered)).toBe(recovered);
+  });
+
+  it("inclut l’heure de remise dans la comparaison de deux routes vers le port du fret", () => {
+    const first = initial();
+    const [offer, other] = getPortContracts(first);
+    const accepted = takeContract(first, offer.id);
+    const dueAt = getActiveContract(accepted)!.dueAt;
+    const departureAt = dueAt - 5;
+    const beforeDeadline = {
+      ...accepted,
+      day: Math.floor(departureAt / 24) + 1,
+      hour: departureAt % 24,
+    };
+
+    expect(getRouteDeliveryStatus(first, offer.destinationId, 4)).toBeNull();
+    expect(getRouteDeliveryStatus(accepted, other.destinationId, 4)).toBeNull();
+    expect(getRouteDeliveryStatus(beforeDeadline, offer.destinationId, 4)).toBe(
+      "possible",
+    );
+    expect(getRouteDeliveryStatus(beforeDeadline, offer.destinationId, 5)).toBe(
+      "late",
+    );
   });
 
   it("bloque une offre hors budget et attend une décision avant la paperasse", () => {

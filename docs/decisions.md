@@ -27,3 +27,7 @@ La première boucle porte sur la création du personnage, les activités, les vo
 ## ADR-007 · Relations propres aux ports
 
 L’identité du contact dépend de l’île. Le moteur conserve la confiance et les jours d’utilisation par île. Un coup de main fait gagner un point de confiance, au plus une fois par jour de jeu. Le service correspondant est accessible à deux points et devient plus efficace à quatre. Il a sa propre limite quotidienne. Le jour d’utilisation est celui du début de l’action, y compris si elle se termine après minuit. Ce coût temporel fait du service un choix d’escale et permet de reconstituer la même partie à partir de la graine et des décisions du joueur. Les sauvegardes sans données de relation démarrent chaque lien à zéro.
+
+## ADR-008 · Météo au départ et choix de traversée
+
+La météo du large dépend de la graine, du jour, du port de départ, de la destination et du climat configuré. Le calcul peut être refait sans modifier le tirage des événements ni ajouter de champ à la sauvegarde. La côte conserve les coûts des traversées habituelles et sert de référence aux marchés et aux offres de fret. Au large, le temps économisé, le supplément d’énergie et les pertes de santé annoncées suivent la prévision du port. La carte compare le temps restant avant l’échéance à la traversée et à l’heure de remise. Le joueur peut encore rencontrer un événement dont la résolution prend du temps.

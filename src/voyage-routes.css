@@ -1,0 +1,116 @@
+.voyage-coastal-cost {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.voyage-coastal-cost strong {
+  color: #f3ead9;
+  font-size: 0.8rem;
+}
+
+.voyage-offshore {
+  margin-top: 0.45rem;
+  border: 1px solid #576d79;
+  border-radius: 0.55rem;
+  background: #193644;
+}
+
+.voyage-offshore summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  color: #e0eceb;
+  font-size: 0.82rem;
+  font-weight: 680;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.voyage-offshore summary::-webkit-details-marker {
+  display: none;
+}
+
+.voyage-offshore summary:hover,
+.voyage-offshore[open] summary {
+  background: #254754;
+}
+
+.voyage-offshore summary svg {
+  flex: none;
+  color: #b6d6d5;
+}
+
+.voyage-offshore summary svg:last-child {
+  margin-inline-start: auto;
+}
+
+.voyage-offshore[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+
+.voyage-offshore-details {
+  padding: 0.55rem 0.6rem;
+}
+
+.voyage-offshore-forecast {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.voyage-islands .voyage-offshore-weather {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.45rem;
+  margin: 0;
+  color: #cbd9df;
+}
+
+.voyage-offshore-weather strong {
+  color: #a7e1d3;
+}
+
+.voyage-offshore-weather[data-weather="swell"] strong {
+  color: #f2d394;
+}
+
+.voyage-offshore-weather[data-weather="gale"] strong {
+  color: #ffd2be;
+}
+
+.voyage-offshore .voyage-offshore-saving {
+  margin: 0;
+  color: #b7dfd6;
+  font-size: 0.74rem;
+}
+
+.voyage-offshore .voyage-event-chance {
+  color: #e4d8c2;
+}
+
+.voyage-offshore .voyage-gain {
+  color: #a7e1d3;
+}
+
+.voyage-offshore .voyage-loss,
+.voyage-islands .voyage-offshore-reason,
+.voyage-islands .voyage-delivery-estimate[data-status="late"] {
+  color: #ffd2be;
+}
+
+.voyage-islands .voyage-delivery-estimate {
+  color: #b7dfd6;
+}
+
+.voyage-islands .voyage-offshore button {
+  margin-top: 0.55rem;
+}
+
+.voyage-offshore summary,
+.voyage-islands button {
+  scroll-margin-top: var(--voyage-scroll-margin);
+}

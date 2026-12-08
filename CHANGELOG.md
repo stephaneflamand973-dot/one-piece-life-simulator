@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.6.0 · 8 décembre 2026
+
+- Deux itinéraires vers chaque île. Le passage au large gagne du temps en échange d’un effort plus élevé.
+- Météo du jour, coûts, santé et risque de rencontre consultables avant un départ au large.
+- Estimation du délai de remise d’un fret pour les deux itinéraires.
+
 ## 0.5.0 · 8 décembre 2026
 
 - Contacts propres aux îles et progression de la confiance par coups de main quotidiens.

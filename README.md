@@ -15,6 +15,8 @@ Ouvrez `http://localhost:3000` sur la machine qui exécute la commande. Pour lan
 
 Depuis le carnet, ouvrez **Contrats du port** pour prendre une cargaison. Comparez les offres, réservez de quoi payer la traversée et livrez avant l’échéance pour toucher la récompense et récupérer la caution. [Fonctionnement des contrats](docs/contracts.md)
 
+Dans la **Carte**, ouvrez **Passage au large** sous une île pour voir la météo et comparer les coûts. Le large fait gagner du temps et demande plus d’énergie. La houle et les rafales peuvent aussi entamer la santé. Pour un fret en cours, la carte indique si chaque route donne le temps de remettre la cargaison sans imprévu.
+
 Ouvrez **Marché du port** pour acheter et revendre des marchandises. Comparez les prix et les frais de traversée, puis choisissez la quantité à embarquer dans la cale. [Fonctionnement du marché](docs/markets.md)
 
 Depuis **Activités**, ouvrez **Carrière**. Les actions liées à votre métier font avancer votre pratique. Le rang Confirmé débloque une spécialité dont le jeu affiche le temps, le coût et les effets avant exécution. [Guide des carrières](docs/careers.md)

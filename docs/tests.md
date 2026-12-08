@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.6.0
+
+Le 8 décembre 2026, 47 tests Vitest et 52 exécutions Playwright ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi. Les nouveaux tests couvrent la météo déterministe, les coûts des deux routes, le risque de rencontre, les blocages et le calcul du délai de remise. Les scénarios Playwright sur Chromium ordinateur et mobile exercent les rafales, les effets annoncés et un fret livré à temps grâce au passage au large.
+
+Le build GitHub Pages servi localement a été joué sur Chromium au profil iPhone SE (320 × 568). Une sauvegarde de la 0.5.0 a gardé le fret en cours et la confiance de Mara. La traversée au large vers le Relais du Souffle a duré 3 h par vent portant et son résultat est resté visible après rechargement. Le trajet retour a emprunté la côte, puis le fret a été livré. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+Quatre sous-agents natifs ont contribué. `navigation_engine` a livré le moteur et ses tests. `navigation_ui` a livré la carte et joué la traversée à 320 px. `navigation_qa` a écrit et exécuté les scénarios d’interface. `navigation_dogfood` a comparé soins et conseils en Survie sur la 0.5.0. L’agent principal a intégré et testé l’estimation de fret et rejoué la migration sur le build de production.
+
 ## Validation de la 0.5.0
 
 Le 8 décembre 2026, 39 tests Vitest et 48 exécutions Playwright ont réussi. Les scénarios Playwright tournent sur Chromium ordinateur et Pixel 7 émulé. TypeScript, Vite, ESLint et Prettier ont également réussi.

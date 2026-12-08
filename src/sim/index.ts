@@ -6,12 +6,7 @@ import {
   startingIsland,
 } from "./content";
 import { awardCareerPractice } from "./careers";
-import {
-  getActivityCost,
-  getTravelCost,
-  hoursFor,
-  resourceBlock,
-} from "./costs";
+import { getActivityCost, hoursFor, resourceBlock } from "./costs";
 import type {
   ActivityForecast,
   ActivityId,
@@ -23,6 +18,7 @@ import type {
   Stats,
   WorldConfig,
 } from "./model";
+import { getTravelPlan, type TravelRoute } from "./navigation";
 import { hashSeed, randomStep } from "./random";
 import { advanceTurn, changeStats, statForecast, statsAfterCost } from "./turn";
 
@@ -60,6 +56,7 @@ export {
   tradeMarket,
 } from "./market";
 export { maxJournalEntries } from "./model";
+export type { TravelRoute, TravelWeather } from "./navigation";
 export { isGameState } from "./validation";
 export type {
   ActionCost,
@@ -201,15 +198,43 @@ export function activityBlockReason(
 export function travelBlockReason(
   state: GameState,
   islandId: string,
+  route: TravelRoute = "coastal",
 ): string | null {
-  if (!state.islands.some(({ id }) => id === islandId))
-    return "Cette île ne figure pas sur la carte.";
-  if (state.location === islandId) return "Vous êtes déjà sur cette île.";
-  if (state.pendingEvent)
-    return "Prenez d'abord une décision sur l'événement en cours.";
-  if (state.stats.health < 12)
-    return "Santé trop faible pour voyager. Prenez du repos.";
-  return resourceBlock(state, getTravelCost(state));
+  return getTravelPlan(state, islandId, route).blockReason;
+}
+
+function travelEventChance(state: GameState, extra: number): number {
+  return (
+    (state.world.climate === "harsh" ? 0.38 : 0.22) +
+    eventModifier[state.world.difficulty] +
+    extra
+  );
+}
+
+export function getTravelForecast(
+  state: GameState,
+  islandId: string,
+  route: TravelRoute = "coastal",
+) {
+  const {
+    cost,
+    effects,
+    weather,
+    weatherLabel,
+    blockReason,
+    encounterModifier,
+  } = getTravelPlan(state, islandId, route);
+  return {
+    cost,
+    effects: statForecast(
+      state.stats,
+      statsAfterCost(state.stats, cost, effects),
+    ),
+    eventChance: travelEventChance(state, encounterModifier),
+    weather,
+    weatherLabel,
+    blockReason,
+  };
 }
 
 function pending(id: EventId): PendingEvent {
@@ -317,27 +342,36 @@ export function performActivity(state: GameState, id: ActivityId): GameState {
   return eventChance === 0 ? next : encounter(next, eventChance);
 }
 
-export function travel(state: GameState, islandId: string): GameState {
-  const island = state.islands.find(({ id }) => id === islandId);
-  if (!island || travelBlockReason(state, islandId)) return state;
+export function travel(
+  state: GameState,
+  islandId: string,
+  route: TravelRoute = "coastal",
+): GameState {
+  const {
+    island,
+    discovered,
+    cost,
+    effects,
+    blockReason,
+    encounterModifier,
+    journalSuffix,
+  } = getTravelPlan(state, islandId, route);
+  if (!island || blockReason) return state;
 
-  const discovered = !state.visited.includes(islandId);
   const next = {
     ...state,
     location: islandId,
     visited: discovered ? [...state.visited, islandId] : state.visited,
   };
-  const cost = getTravelCost(state);
   return encounter(
     advanceTurn(
       discovered ? awardCareerPractice(next, "first-visit") : next,
       cost,
-      discovered ? { morale: 7, reputation: 2 } : { morale: 2 },
+      effects,
       `Traversée vers ${island.name}`,
-      island.description,
+      island.description + journalSuffix,
     ),
-    (state.world.climate === "harsh" ? 0.38 : 0.22) +
-      eventModifier[state.world.difficulty],
+    travelEventChance(state, encounterModifier),
   );
 }
 

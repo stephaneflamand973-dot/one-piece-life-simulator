@@ -6,7 +6,7 @@ Les contrats ajoutent une boucle de transport rémunéré au carnet de voyage. D
 
 1. Dans **Contrats du port**, examinez la destination, le délai, la caution et la récompense. Vous pouvez prendre une cargaison à la fois.
 2. Acceptez une offre si vous disposez de la caution. La somme est retirée immédiatement de votre bourse. L’acceptation prend une heure de jeu.
-3. Naviguez vers l’île de destination. Les activités et rencontres sur le trajet font partie de la partie. Gardez une heure pour la livraison une fois arrivé.
+3. Sur la carte, comparez la côte et le passage au large. L’estimation inclut la traversée et l’heure de remise. Si un événement survient, sa résolution peut prendre du temps supplémentaire. Gardez cette marge avant de partir.
 4. Livrez au port de destination. La livraison prend une heure et doit se terminer à l’échéance ou avant. La caution est alors rendue, la récompense est versée en plus et votre réputation augmente.
 
 Quand le délai ne permet plus de finir la livraison, le paiement devient indisponible. Un contrat expiré occupe toujours la place. L’abandon la libère, prend une heure et fait perdre la caution. L’échéance se mesure en jours et heures de jeu. Le contrat, la caution et l’échéance sont conservés dans la sauvegarde.

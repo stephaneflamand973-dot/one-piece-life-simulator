@@ -8,6 +8,7 @@ import {
   ArrowRight,
   BookOpen,
   BriefcaseBusiness,
+  ChevronDown,
   Clock3,
   Coins,
   GraduationCap,
@@ -23,6 +24,7 @@ import {
   Swords,
   TrendingUp,
   UsersRound,
+  Wind,
   Zap,
 } from "lucide-react";
 import {
@@ -35,14 +37,17 @@ import {
   getEventChoiceForecast,
   getMarketQuotes,
   getTravelCost,
+  getTravelForecast,
   maxJournalEntries,
   performActivity,
   resolveEvent,
   travel,
   travelBlockReason,
 } from "./sim";
-import type { ActivityId, GameState } from "./sim";
+import { getRouteDeliveryStatus } from "./sim/contracts";
+import type { ActivityId, GameState, Island } from "./sim";
 import "./voyage.css";
+import "./voyage-routes.css";
 
 const activities = [
   {
@@ -187,6 +192,80 @@ function ForecastEffects({
   );
 }
 
+function DeliveryEstimate({
+  status,
+  route,
+  id,
+}: {
+  status: ReturnType<typeof getRouteDeliveryStatus>;
+  route: "par la côte" | "au large";
+  id?: string;
+}) {
+  if (!status) return null;
+
+  return (
+    <p className="voyage-delivery-estimate" data-status={status} id={id}>
+      {status === "possible"
+        ? `Remise possible ${route} sans événement.`
+        : `Trop tard ${route}, même sans événement.`}
+    </p>
+  );
+}
+
+function OffshorePassage({
+  state,
+  island,
+  coastalHours,
+  onTravel,
+}: {
+  state: GameState;
+  island: Island;
+  coastalHours: number;
+  onTravel: () => void;
+}) {
+  const { cost, effects, eventChance, weather, weatherLabel, blockReason } =
+    getTravelForecast(state, island.id, "offshore");
+  const forecastId = `voyage-offshore-forecast-${island.id}`;
+
+  return (
+    <details className="voyage-offshore">
+      <summary aria-label={`Passage au large vers ${island.name}`}>
+        <Wind size={16} aria-hidden="true" />
+        Passage au large
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
+      <div className="voyage-offshore-details">
+        <div className="voyage-offshore-forecast" id={forecastId}>
+          <p className="voyage-offshore-weather" data-weather={weather}>
+            Météo du jour <strong>{weatherLabel}</strong>
+          </p>
+          <Cost {...cost} />
+          <p className="voyage-offshore-saving">
+            {coastalHours - cost.hours} h de moins que par la côte.
+          </p>
+          <ActivityForecast effects={effects} eventChance={eventChance} />
+          <DeliveryEstimate
+            status={getRouteDeliveryStatus(state, island.id, cost.hours)}
+            route="au large"
+          />
+          {blockReason && (
+            <p className="voyage-offshore-reason">{blockReason}</p>
+          )}
+        </div>
+        <button
+          type="button"
+          disabled={blockReason !== null}
+          aria-describedby={forecastId}
+          aria-label={`Prendre le large vers ${island.name}`}
+          onClick={onTravel}
+        >
+          Prendre le large <ArrowRight size={15} aria-hidden="true" />
+        </button>
+      </div>
+    </details>
+  );
+}
+
 export function Voyage({
   state,
   onChange,
@@ -207,6 +286,7 @@ export function Voyage({
   const passageBlock = destination
     ? travelBlockReason(state, destination.id)
     : null;
+  const coastalCost = getTravelCost(state);
   const discoveries = state.visited.length;
   const career = getCareerProgress(state);
   const contractTarget = getActiveContract(state)?.contract.destinationId;
@@ -531,7 +611,10 @@ export function Voyage({
             <h2 id="voyage-chart-title" tabIndex={-1}>
               Carte des îles
             </h2>
-            <Cost {...getTravelCost(state)} />
+            <div className="voyage-coastal-cost" id="voyage-coastal-cost">
+              <strong>Route côtière</strong>
+              <Cost {...coastalCost} />
+            </div>
             <p className="voyage-chart-progress">
               {discoveries}{" "}
               {discoveries === 1 ? "île découverte" : "îles découvertes"} sur{" "}
@@ -549,6 +632,12 @@ export function Voyage({
                 const current = island.id === state.location;
                 const visited = state.visited.includes(island.id);
                 const delivery = island.id === contractTarget;
+                const deliveryStatus = getRouteDeliveryStatus(
+                  state,
+                  island.id,
+                  coastalCost.hours,
+                );
+                const deliveryEstimateId = `voyage-coastal-delivery-${island.id}`;
                 const specialty = getMarketQuotes(state, island.id).sort(
                   (first, second) => first.buy - second.buy,
                 )[0];
@@ -604,12 +693,21 @@ export function Voyage({
                           {visited && (
                             <span className="voyage-port">Déjà visitée</span>
                           )}
+                          <DeliveryEstimate
+                            status={deliveryStatus}
+                            route="par la côte"
+                            id={deliveryEstimateId}
+                          />
                           <button
                             type="button"
                             disabled={passageBlock !== null}
-                            aria-describedby={
-                              passageBlock ? "voyage-passage-block" : undefined
-                            }
+                            aria-describedby={[
+                              "voyage-coastal-cost",
+                              passageBlock && "voyage-passage-block",
+                              deliveryStatus && deliveryEstimateId,
+                            ]
+                              .filter(Boolean)
+                              .join(" ")}
                             aria-label={`Naviguer vers ${island.name}`}
                             onClick={() =>
                               applyTurn(travel(state, island.id), {
@@ -620,6 +718,18 @@ export function Voyage({
                           >
                             Naviguer <ArrowRight size={15} aria-hidden="true" />
                           </button>
+                          <OffshorePassage
+                            key={state.location}
+                            state={state}
+                            island={island}
+                            coastalHours={coastalCost.hours}
+                            onTravel={() =>
+                              applyTurn(travel(state, island.id, "offshore"), {
+                                kind: "arrival",
+                                id: island.id,
+                              })
+                            }
+                          />
                         </>
                       )}
                     </div>

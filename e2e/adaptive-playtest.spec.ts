@@ -57,7 +57,8 @@ test("une marchande prudente découvre l’archipel en s’adaptant aux blocages
           await nextPort.click();
         } else {
           const needsCoins = await chart
-            .getByText(/Pièces insuffisantes/)
+            .locator("#voyage-passage-block")
+            .filter({ hasText: /Pièces insuffisantes/ })
             .isVisible();
           if (needsCoins && (await work.isEnabled())) {
             decisions.push("Travailler pour financer la traversée");
