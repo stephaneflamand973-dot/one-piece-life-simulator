@@ -1,3 +1,4 @@
+import { maxCareerPractice } from "./careers";
 import { events, islands, startingIsland } from "./content";
 import {
   contractActionHours,
@@ -207,7 +208,9 @@ export function isGameState(value: unknown): value is GameState {
     !world(value.world) ||
     !character(value.character) ||
     !stats(value.stats) ||
-    !marketCargo(value.marketCargo)
+    !marketCargo(value.marketCargo) ||
+    (value.careerPractice !== undefined &&
+      !integer(value.careerPractice, 1, maxCareerPractice))
   )
     return false;
 

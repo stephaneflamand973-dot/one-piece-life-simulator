@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CareerProgress } from "./CareerProgress";
 import { PortContracts } from "./PortContracts";
 import { PortMarket } from "./PortMarket";
 import {
@@ -8,6 +9,7 @@ import {
   BriefcaseBusiness,
   Clock3,
   Coins,
+  GraduationCap,
   Compass,
   Flame,
   HeartPulse,
@@ -26,6 +28,8 @@ import {
   getActivityCost,
   getActivityForecast,
   getActiveContract,
+  getCareerPracticeGain,
+  getCareerProgress,
   getEventChoiceForecast,
   getMarketQuotes,
   getTravelCost,
@@ -202,6 +206,7 @@ export function Voyage({
     ? travelBlockReason(state, destination.id)
     : null;
   const discoveries = state.visited.length;
+  const career = getCareerProgress(state);
   const contractTarget = getActiveContract(state)?.contract.destinationId;
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
@@ -374,9 +379,19 @@ export function Voyage({
           aria-labelledby="voyage-activities-title"
         >
           <div className="voyage-section-heading">
-            <h2 id="voyage-activities-title" ref={activitiesRef} tabIndex={-1}>
-              Activités
-            </h2>
+            <div className="voyage-heading-row">
+              <h2
+                id="voyage-activities-title"
+                ref={activitiesRef}
+                tabIndex={-1}
+              >
+                Activités
+              </h2>
+              <a className="voyage-career-link" href="#voyage-career-title">
+                <GraduationCap size={17} aria-hidden="true" />
+                Carrière · {career.rank}
+              </a>
+            </div>
             {state.pendingEvent && (
               <p>Choisissez une réponse à l’événement pour continuer.</p>
             )}
@@ -412,6 +427,11 @@ export function Voyage({
                         <span>{description}</span>
                         <Cost {...getActivityCost(state, id)} />
                         <ActivityForecast {...getActivityForecast(state, id)} />
+                        {!reason && getCareerPracticeGain(state, id) > 0 && (
+                          <span className="voyage-practice">
+                            +1 point de pratique
+                          </span>
+                        )}
                         {reason && !state.pendingEvent && (
                           <span className="voyage-blocked">{reason}</span>
                         )}
@@ -431,6 +451,10 @@ export function Voyage({
             })}
           </div>
         </section>
+
+        <div className="voyage-career-panel">
+          <CareerProgress state={state} onChange={onChange} />
+        </div>
 
         <div className="voyage-contracts-panel">
           <PortContracts state={state} onChange={onChange} />

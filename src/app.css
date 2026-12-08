@@ -676,6 +676,14 @@ a {
   margin: 0;
   overflow-wrap: anywhere;
 }
+.career-setup-hint span {
+  display: block;
+}
+
+.career-setup-hint span + span {
+  margin-top: 0.3rem;
+}
+
 .recap-career-description {
   display: block;
   margin-top: 0.25rem;

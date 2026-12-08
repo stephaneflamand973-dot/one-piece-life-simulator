@@ -1,0 +1,245 @@
+.career-progress {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.3vw, 1.45rem);
+  border: 1px solid var(--line, #e4e3d9);
+  border-radius: 1rem;
+  background: var(--paper, #fffdfa);
+  color: var(--ink, #172f32);
+}
+
+.career-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.career-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.career-heading h2 svg,
+.career-specialty-heading > svg {
+  flex: none;
+  color: #876125;
+}
+
+.career-heading p {
+  margin: 0;
+  color: #725322;
+  font-size: 0.85rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.career-overview {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
+.career-ranks,
+.career-forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.1rem), 1fr));
+  gap: 0.45rem 0.65rem;
+  margin: 0;
+}
+
+.career-ranks > div {
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line, #e4e3d9);
+  border-radius: 0.5rem;
+  background: #f9f6ee;
+}
+
+.career-ranks dt,
+.career-forecast dt {
+  color: var(--muted, #526170);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.career-ranks dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.91rem;
+  font-weight: 760;
+  overflow-wrap: anywhere;
+}
+
+.career-meter {
+  width: 100%;
+  height: 0.48rem;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: #eee5d5;
+  accent-color: #9c7538;
+  color: #9c7538;
+}
+
+.career-meter::-webkit-progress-bar {
+  border-radius: inherit;
+  background: #eee5d5;
+}
+
+.career-meter::-webkit-progress-value {
+  border-radius: inherit;
+  background: #9c7538;
+}
+
+.career-meter::-moz-progress-bar {
+  border-radius: inherit;
+  background: #9c7538;
+}
+
+.career-max,
+.career-gain {
+  color: #2a5b43;
+  font-weight: 740;
+}
+
+.career-max {
+  font-size: 0.79rem;
+}
+
+.career-practice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  margin: 0;
+  color: var(--muted, #526170);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.career-practice strong {
+  color: var(--ink, #172f32);
+}
+
+.career-specialty {
+  display: grid;
+  gap: 0.48rem;
+  padding: 0.75rem;
+  border: 1px solid #d5bd98;
+  border-radius: 0.65rem;
+  background: #fbf3e5;
+}
+
+.career-specialty-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.career-specialty-heading h3 {
+  flex: 1;
+  min-width: min(100%, 9rem);
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.career-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.27rem;
+  padding: 0.22rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #f1e5d1;
+  color: #6a532d;
+  font-size: 0.73rem;
+  font-weight: 730;
+}
+
+.career-description,
+.career-reason {
+  margin: 0;
+  color: var(--muted, #526170);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.career-forecast dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.55rem;
+  margin: 0.18rem 0 0;
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-forecast dd span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.career-forecast dd svg,
+.career-action svg {
+  flex: none;
+}
+
+.career-loss,
+.career-reason {
+  color: #853b29;
+}
+
+.career-progress .career-action {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--navy, #14373e);
+  color: #fffaf0;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.career-progress .career-action:hover:not(:disabled) {
+  background: #24555b;
+}
+
+.career-output {
+  scroll-margin-block: calc(4rem + env(safe-area-inset-top, 0px)) 1rem;
+}
+
+.career-output:empty {
+  margin-top: -0.48rem;
+}
+
+.career-output:not(:empty) {
+  padding: 0.6rem;
+  border: 1px solid #d5bd98;
+  border-radius: 0.5rem;
+  background: #fff9eb;
+  overflow-wrap: anywhere;
+}
+
+.career-output strong {
+  font-size: 0.86rem;
+}
+
+.career-output p {
+  margin: 0.2rem 0 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+}

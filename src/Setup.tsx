@@ -29,7 +29,12 @@ import {
   randomizeCharacter,
   validCharacter,
 } from "./creation";
-import { describeCareer, type Character, type WorldConfig } from "./sim";
+import {
+  describeCareer,
+  describeCareerPractice,
+  type Character,
+  type WorldConfig,
+} from "./sim";
 
 import {
   clearSetupDraft,
@@ -194,6 +199,7 @@ export function Setup({
   const worldReady = world.seed.trim().length > 0;
   const characterReady = validCharacter(character);
   const careerDescription = describeCareer(character.career);
+  const careerPractice = describeCareerPractice(character.career);
   const climate = climates.find(
     (option) => option.value === world.climate,
   )!.label;
@@ -469,7 +475,7 @@ export function Setup({
                             id={key}
                             value={character[key]}
                             aria-describedby={
-                              key === "career" && careerDescription
+                              key === "career"
                                 ? "career-description"
                                 : undefined
                             }
@@ -515,9 +521,15 @@ export function Setup({
                           )}
                         </button>
                       </div>
-                      {key === "career" && careerDescription && (
-                        <small id="career-description">
-                          {careerDescription}
+                      {key === "career" && (
+                        <small
+                          className="career-setup-hint"
+                          id="career-description"
+                        >
+                          {careerDescription && (
+                            <span>{careerDescription}</span>
+                          )}
+                          <span>{careerPractice}</span>
                         </small>
                       )}
                     </div>
@@ -567,9 +579,12 @@ export function Setup({
                         <dt>{label}</dt>
                         <dd>
                           {character[key]}
-                          {key === "career" && careerDescription && (
-                            <small className="recap-career-description">
-                              {careerDescription}
+                          {key === "career" && (
+                            <small className="recap-career-description career-setup-hint">
+                              {careerDescription && (
+                                <span>{careerDescription}</span>
+                              )}
+                              <span>{careerPractice}</span>
                             </small>
                           )}
                         </dd>

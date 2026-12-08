@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.4.0 · 8 décembre 2026
+
+- Progression propre au métier avec paliers Novice, Confirmé et Maître.
+- Spécialité à débloquer et aperçu de ses coûts et bénéfices. Les métiers personnalisés ont une trajectoire polyvalente.
+- Points de pratique gagnés pendant les activités indiquées dans le carnet, conservés dans la sauvegarde.
+
 ## 0.3.0 · 7 décembre 2026
 
 - Marchés propres à chaque île et cale de douze unités pour quatre marchandises.

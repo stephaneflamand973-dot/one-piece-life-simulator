@@ -1,3 +1,4 @@
+import { awardCareerPractice } from "./careers";
 import { getTravelCost } from "./costs";
 import type { ActivePortContract, GameState, PortContract } from "./model";
 import { hashSeed, randomStep } from "./random";
@@ -142,13 +143,16 @@ export function deliverContract(state: GameState): GameState {
   const { contract } = active;
 
   return advanceTurn(
-    {
-      ...state,
-      contractBook: {
-        active: null,
-        completed: getCompletedContracts(state) + 1,
+    awardCareerPractice(
+      {
+        ...state,
+        contractBook: {
+          active: null,
+          completed: getCompletedContracts(state) + 1,
+        },
       },
-    },
+      "contract-delivery",
+    ),
     paperworkCost,
     {
       coins: contract.coins + contract.deposit,

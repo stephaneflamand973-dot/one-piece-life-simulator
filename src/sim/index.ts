@@ -5,9 +5,14 @@ import {
   islands,
   startingIsland,
 } from "./content";
-import { getActivityCost, getTravelCost, hoursFor } from "./costs";
+import { awardCareerPractice } from "./careers";
+import {
+  getActivityCost,
+  getTravelCost,
+  hoursFor,
+  resourceBlock,
+} from "./costs";
 import type {
-  ActionCost,
   ActivityForecast,
   ActivityId,
   Character,
@@ -18,9 +23,17 @@ import type {
   Stats,
   WorldConfig,
 } from "./model";
-import { statNames } from "./model";
 import { hashSeed, randomStep } from "./random";
-import { advanceTurn, changeStats, statsAfterCost } from "./turn";
+import { advanceTurn, changeStats, statForecast, statsAfterCost } from "./turn";
+
+export {
+  describeCareerPractice,
+  getCareerBlockReason,
+  getCareerPracticeGain,
+  getCareerProgress,
+  practiceSpecialty,
+} from "./careers";
+export type { CareerProgress } from "./careers";
 
 export {
   abandonContract,
@@ -166,14 +179,6 @@ export function startGame(world: WorldConfig, character: Character): GameState {
   };
 }
 
-function resourceBlock(state: GameState, cost: ActionCost): string | null {
-  if (state.stats.energy < cost.energy)
-    return "Énergie insuffisante. Prenez du repos.";
-  if (state.stats.coins < cost.coins)
-    return "Pièces insuffisantes. Travaillez au quai.";
-  return null;
-}
-
 export function activityBlockReason(
   state: GameState,
   id: ActivityId,
@@ -282,16 +287,6 @@ export function getActivityForecast(
   };
 }
 
-function statForecast(previous: Stats, minimum: Stats, maximum = minimum) {
-  const effects: ActivityForecast["effects"] = [];
-  for (const stat of Object.keys(statNames) as (keyof Stats)[]) {
-    const min = minimum[stat] - previous[stat];
-    const max = maximum[stat] - previous[stat];
-    if (min !== 0 || max !== 0) effects.push({ stat, min, max });
-  }
-  return effects;
-}
-
 export function performActivity(state: GameState, id: ActivityId): GameState {
   if (!Object.hasOwn(activities, id) || activityBlockReason(state, id))
     return state;
@@ -305,7 +300,7 @@ export function performActivity(state: GameState, id: ActivityId): GameState {
     roll ? Math.floor(roll.value * workPayVariance) : 0,
   );
   const next = advanceTurn(
-    { ...state, random: roll?.next ?? state.random },
+    awardCareerPractice({ ...state, random: roll?.next ?? state.random }, id),
     cost,
     effects,
     activity.title,
@@ -320,14 +315,15 @@ export function travel(state: GameState, islandId: string): GameState {
   if (!island || travelBlockReason(state, islandId)) return state;
 
   const discovered = !state.visited.includes(islandId);
+  const next = {
+    ...state,
+    location: islandId,
+    visited: discovered ? [...state.visited, islandId] : state.visited,
+  };
   const cost = getTravelCost(state);
   return encounter(
     advanceTurn(
-      {
-        ...state,
-        location: islandId,
-        visited: discovered ? [...state.visited, islandId] : state.visited,
-      },
+      discovered ? awardCareerPractice(next, "first-visit") : next,
       cost,
       discovered ? { morale: 7, reputation: 2 } : { morale: 2 },
       `Traversée vers ${island.name}`,

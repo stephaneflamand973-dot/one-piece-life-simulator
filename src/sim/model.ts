@@ -97,6 +97,7 @@ export interface GameState {
   turn: number;
   contractBook?: ContractBook;
   marketCargo?: MarketCargo;
+  careerPractice?: number;
 }
 
 export interface ActionCost {

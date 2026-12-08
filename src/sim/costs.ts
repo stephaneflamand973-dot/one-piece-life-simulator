@@ -8,15 +8,27 @@ export function hoursFor(state: GameState, base: number): number {
   return Math.max(1, Math.round(base * paceMultiplier[state.world.pace]));
 }
 
+export function energyFor(state: GameState, base: number): number {
+  return base === 0 ? 0 : base + energyModifier[state.world.difficulty];
+}
+
+export function resourceBlock(
+  state: GameState,
+  cost: ActionCost,
+): string | null {
+  if (state.stats.energy < cost.energy)
+    return "Énergie insuffisante. Prenez du repos.";
+  if (state.stats.coins < cost.coins)
+    return "Pièces insuffisantes. Travaillez au quai.";
+  return null;
+}
+
 export function getActivityCost(state: GameState, id: ActivityId): ActionCost {
   const activity = activities[id];
   const exposure = id === "explore" && state.world.climate === "harsh" ? 4 : 0;
   return {
     hours: hoursFor(state, activity.hours),
-    energy:
-      activity.energy === 0
-        ? 0
-        : activity.energy + energyModifier[state.world.difficulty] + exposure,
+    energy: energyFor(state, activity.energy) + exposure,
     coins: activity.coins,
   };
 }
@@ -26,7 +38,7 @@ export function getTravelCost(state: GameState): ActionCost {
   const experience = state.character.career === "Cartographe" ? 3 : 0;
   return {
     hours: hoursFor(state, 5 + (weather ? 1 : 0)),
-    energy: 16 + energyModifier[state.world.difficulty] + weather - experience,
+    energy: energyFor(state, 16 + weather - experience),
     coins: 10 + weather,
   };
 }

@@ -1,5 +1,10 @@
 import { maxCoins, maxJournalEntries, statNames } from "./model";
-import type { ActionCost, GameState, Stats } from "./model";
+import type {
+  ActionCost,
+  ActivityForecastEffect,
+  GameState,
+  Stats,
+} from "./model";
 
 export function changeStats(stats: Stats, effects: Partial<Stats>): Stats {
   const next = { ...stats };
@@ -68,4 +73,17 @@ export function advanceTurn(
     hour,
     journal: [entry, ...state.journal.slice(0, maxJournalEntries - 1)],
   };
+}
+export function statForecast(
+  previous: Stats,
+  minimum: Stats,
+  maximum = minimum,
+) {
+  const effects: ActivityForecastEffect[] = [];
+  for (const stat of Object.keys(statNames) as (keyof Stats)[]) {
+    const min = minimum[stat] - previous[stat];
+    const max = maximum[stat] - previous[stat];
+    if (min !== 0 || max !== 0) effects.push({ stat, min, max });
+  }
+  return effects;
 }

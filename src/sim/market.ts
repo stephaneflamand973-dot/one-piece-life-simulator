@@ -1,3 +1,4 @@
+import { awardCareerPractice } from "./careers";
 import { maxCoins } from "./model";
 import type { GameState, MarketGoodId, MarketQuote } from "./model";
 import { hashSeed } from "./random";
@@ -120,8 +121,9 @@ export function tradeMarket(
   if (quantityInHold === 0) delete marketCargo[goodId];
   else marketCargo[goodId] = quantityInHold;
 
+  const next = { ...state, marketCargo };
   return advanceTurn(
-    { ...state, marketCargo },
+    purchase ? next : awardCareerPractice(next, "market-sale"),
     { hours: 1, energy: 0, coins: purchase ? total : 0 },
     { coins: purchase ? 0 : total },
     purchase ? "Achat au marché" : "Vente au marché",
