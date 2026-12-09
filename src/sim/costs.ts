@@ -1,4 +1,4 @@
-import { activities } from "./content";
+import { activities, drumIsland } from "./content";
 import type { ActionCost, ActivityId, GameState } from "./model";
 
 const energyModifier = { story: -4, balanced: 0, survival: 5 } as const;
@@ -25,7 +25,11 @@ export function resourceBlock(
 
 export function getActivityCost(state: GameState, id: ActivityId): ActionCost {
   const activity = activities[id];
-  const exposure = id === "explore" && state.world.climate === "harsh" ? 4 : 0;
+  const exposure =
+    id === "explore"
+      ? (state.world.climate === "harsh" ? 4 : 0) +
+        (state.location === drumIsland.id ? 4 : 0)
+      : 0;
   return {
     hours: hoursFor(state, activity.hours),
     energy: energyFor(state, activity.energy) + exposure,

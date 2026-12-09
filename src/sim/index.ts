@@ -59,7 +59,13 @@ export {
   chartLoguetown,
   getGrandLineStatus,
   getRegionalPorts,
+  getRegionPassageBlockReason,
 } from "./grand-line";
+export {
+  acquireDrumPose,
+  chartLittleGarden,
+  getParadiseStatus,
+} from "./paradise";
 export {
   getCargoLoad,
   getMarketBlockReason,

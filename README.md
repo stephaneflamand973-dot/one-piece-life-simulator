@@ -25,6 +25,8 @@ Choisissez **Pirate** à la création, puis ouvrez **Activités → Pavillon** p
 
 Dans **Carte → Reverse Mountain**, relevez la route de Loguetown si elle manque. À Loguetown, terminez votre fret et préparez le passage à sens unique vers Grand Line. Le **Log Pose** se règle en six heures de jeu au Cap des Jumeaux, puis permet de rejoindre **Whisky Peak**.
 
+À Whisky Peak, ouvrez **Carte → Routes du Paradis** et relevez le cap de **Little Garden**. Le réglage du Log Pose prend ensuite huit heures de jeu. Aidez les navigateurs de Little Garden pour obtenir un **Eternal Pose** vers **Drum**. Les contrats et les marchés tiennent compte des escales accessibles depuis votre position.
+
 Depuis **Activités**, ouvrez **Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
 
 Après votre première nouvelle escale, ouvrez **Activités → Dons**. Choisissez le Souffle des alizés pour économiser de l’énergie à la prochaine traversée, la Source claire pour récupérer ou la Mémoire des pierres pour progresser en savoir-faire. Vous pouvez changer de don un autre jour de jeu. Les trois dons partagent un usage quotidien.

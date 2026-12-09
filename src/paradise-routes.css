@@ -1,0 +1,17 @@
+.paradise-routes {
+  border-color: #709795;
+  background: #193d47;
+}
+
+.paradise-routes h3 svg {
+  color: #b7dfd6;
+}
+
+.paradise-routes .paradise-route-status {
+  padding: 0.6rem 0.7rem;
+  border-inline-start: 2px solid #a7e1d3;
+  border-radius: 0.3rem;
+  background: #13323d;
+  color: #e5f5ee;
+  scroll-margin-block-start: var(--voyage-scroll-margin, 1rem);
+}

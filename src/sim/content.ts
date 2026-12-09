@@ -28,6 +28,20 @@ export const whiskyPeak: Island = {
     "Une ville portuaire de Cactus Island, au pied de reliefs en forme de cactus. Les nouveaux équipages y échangent leurs premières nouvelles du Paradis.",
 };
 
+export const littleGarden: Island = {
+  id: "little-garden",
+  name: "Little Garden",
+  description:
+    "Une île de jungle où vivent encore des créatures préhistoriques. Les équipages de passage partagent leurs relevés au bord de la mangrove.",
+};
+
+export const drumIsland: Island = {
+  id: "drum-island",
+  name: "Île de Drum",
+  description:
+    "Une île hivernale aux montagnes en forme de tambour. En quittant le quai, le vent froid et la neige ralentissent l’exploration.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",

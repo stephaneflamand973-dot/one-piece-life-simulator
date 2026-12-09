@@ -120,6 +120,8 @@ export interface PiracyState {
 
 export interface GrandLineState {
   logReadyAt: number;
+  littleGardenReadyAt?: number;
+  drumCharted?: true;
 }
 
 export interface GameState {

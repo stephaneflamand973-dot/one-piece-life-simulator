@@ -1,5 +1,11 @@
 import { awardCareerPractice } from "./careers";
-import { loguetown, twinCape, whiskyPeak } from "./content";
+import {
+  drumIsland,
+  littleGarden,
+  loguetown,
+  twinCape,
+  whiskyPeak,
+} from "./content";
 import { energyFor, hoursFor, resourceBlock } from "./costs";
 import { consumeWindGift, getWindGiftDiscount } from "./gifts";
 import type {
@@ -8,9 +14,16 @@ import type {
   GameState,
   Island,
 } from "./model";
+import { hoursUntilLittleGardenReady } from "./paradise";
 import { advanceTurn, portClock, statForecast, statsAfterCost } from "./turn";
 
 export const logPoseCalibrationHours = 6;
+export const grandLinePortIds: readonly string[] = [
+  twinCape.id,
+  whiskyPeak.id,
+  littleGarden.id,
+  drumIsland.id,
+];
 const crossingEffects = { health: -6, morale: 6, reputation: 4 };
 
 interface PassageForecast {
@@ -27,7 +40,20 @@ interface GrandLineStatus {
 }
 
 export function isGrandLinePort(id: string): boolean {
-  return id === twinCape.id || id === whiskyPeak.id;
+  return grandLinePortIds.includes(id);
+}
+
+export function areGrandLineNeighbors(
+  originId: string,
+  destinationId: string,
+): boolean {
+  const originIndex = grandLinePortIds.indexOf(originId);
+  const destinationIndex = grandLinePortIds.indexOf(destinationId);
+  return (
+    originIndex >= 0 &&
+    destinationIndex >= 0 &&
+    Math.abs(originIndex - destinationIndex) === 1
+  );
 }
 
 export function getRegionalPorts(state: GameState): Island[] {
@@ -48,12 +74,29 @@ export function getRegionPassageBlockReason(
   state: GameState,
   destinationId: string,
 ): string | null {
-  if (state.grandLine && !isGrandLinePort(destinationId))
+  const route = state.grandLine;
+  if (!route)
+    return isGrandLinePort(destinationId)
+      ? "Franchissez Reverse Mountain pour entrer sur Grand Line."
+      : null;
+  if (!isGrandLinePort(destinationId))
     return "Le passage de Reverse Mountain est à sens unique. East Blue reste derrière vous.";
-  if (!state.grandLine && isGrandLinePort(destinationId))
-    return "Franchissez Reverse Mountain pour entrer sur Grand Line.";
-  if (destinationId === whiskyPeak.id && hoursUntilLogPoseReady(state) > 0)
+  if (destinationId === state.location) return null;
+  if (!areGrandLineNeighbors(state.location, destinationId))
+    return "Cette escale demande de suivre les liaisons de la carte.";
+  if (state.location === twinCape.id && hoursUntilLogPoseReady(state) > 0)
     return "Le Log Pose se règle encore au Cap des Jumeaux.";
+  if (destinationId === littleGarden.id) {
+    if (
+      state.location === whiskyPeak.id &&
+      route.littleGardenReadyAt === undefined
+    )
+      return "Relevez le cap vers Little Garden à Whisky Peak.";
+    if (hoursUntilLittleGardenReady(state) > 0)
+      return "Le Log Pose se règle encore à Whisky Peak.";
+  }
+  if (destinationId === drumIsland.id && !route.drumCharted)
+    return "Obtenez l’Eternal Pose de Drum à Little Garden.";
   return null;
 }
 

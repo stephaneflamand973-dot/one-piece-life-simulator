@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.11.0
+
+Le 9 décembre 2026, 87 tests Vitest et 72 exécutions Playwright ont réussi. Les nouveaux cas couvrent le relevé de Little Garden, le réglage du Log Pose, les effets de la mission, les liaisons contiguës, la reprise des sauvegardes et le froid de Drum. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build GitHub Pages servi localement a repris une sauvegarde 0.10.0 dans Chromium au profil iPhone SE (320 × 568). La quatrième livraison a été remise à Little Garden. Le réglage du Log Pose et l’Eternal Pose de Drum ont survécu aux rechargements. À Drum, le coût d’exploration a augmenté de quatre points d’énergie et le retour direct à Little Garden est resté disponible. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+`paradise_engine` et `paradise_engine/paradise_unit` ont travaillé sur la progression et les tests moteur. `paradise_ui` a livré le panneau et vérifié le parcours mobile. `paradise_qa` a exercé le parcours navigateur, et `paradise_baseline` a joué les trois livraisons et produit la sauvegarde utilisée pour le test de reprise. La conversation principale a adapté l’affichage des liaisons, ajouté l’effet du froid et vérifié le build de production.
+
 ## Validation de la 0.10.0
 
 Le 9 décembre 2026, 79 tests Vitest et 70 exécutions Playwright ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi. Les nouveaux tests couvrent le relevé de Loguetown, le passage à sens unique, le fret actif, les prévisions de traversée, le réglage du Log Pose, la reprise des sauvegardes et les offres limitées aux routes ouvertes. Les scénarios Playwright ont exercé le parcours civil jusqu’à Whisky Peak et le blocage de la route quand un Pirate transporte encore un fret d’East Blue.

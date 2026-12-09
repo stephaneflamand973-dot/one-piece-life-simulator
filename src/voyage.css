@@ -619,6 +619,10 @@
   color: #e4d2b2;
 }
 
+.voyage-islands .voyage-island-block-reason {
+  color: #f3cfb1;
+}
+
 .voyage-islands .voyage-turn-result {
   border-color: #9c8052;
   background: #243f4b;

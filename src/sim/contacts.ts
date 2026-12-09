@@ -165,6 +165,22 @@ const profiles: Partial<Record<string, ContactProfile>> = {
     help: "Vous aidez Dario à ranger les remèdes livrés au dispensaire.",
     service: "care",
   },
+  "little-garden": {
+    name: "Sorën",
+    role: "Guide de la mangrove",
+    description:
+      "Sorën tient un abri pour les équipages et reporte sur sa carte les traces observées à la lisière de la jungle.",
+    help: "Vous refixez les planches de l’abri avec Sorën avant la prochaine averse.",
+    service: "advice",
+  },
+  "drum-island": {
+    name: "Éline",
+    role: "Soigneuse de Drum",
+    description:
+      "Éline accueille les voyageurs dans un dispensaire chauffé près du débarcadère.",
+    help: "Vous transportez du bois sec jusqu’au dispensaire d’Éline.",
+    service: "care",
+  },
 };
 
 const fallback: ContactProfile = {

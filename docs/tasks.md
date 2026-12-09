@@ -18,6 +18,7 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | DON-01    | Ajouter trois dons accessibles après une nouvelle escale.       | Moteur des dons, navigation, carnet et sauvegarde.                | Vérifier les gains, la limite partagée, le changement de don et les deux routes.                                                                   |
 | PIRATE-01 | Ajouter la carrière Pirate, Loguetown et l’atlas de One Piece.  | Création, équipage, expéditions, prime, patrouille et carte.      | Vérifier les coûts, l’ascension, la Marine, la navigation et la reprise d’une ancienne carte.                                                      |
 | LINE-01   | Ouvrir Reverse Mountain et la première liaison de Grand Line.   | Carte, Log Pose, sauvegarde, fret et marché.                      | Vérifier les coûts, l’annonce de l’aller simple, le fret bloquant, le réglage et l’arrivée à Whisky Peak.                                          |
+| LINE-02   | Ouvrir les liaisons vers Little Garden et Drum.                 | Carte, Log Pose, Eternal Pose, exploration en hiver.              | Vérifier le réglage, la mission, le fret contigu, le froid et la reprise d’une partie 0.10.0.                                                      |
 
 ## Format pour les nouvelles missions
 

@@ -3,6 +3,7 @@ import { contactServiceThreshold, maxContactTrust } from "./contacts";
 import {
   events,
   islands,
+  littleGarden,
   loguetown,
   startingIsland,
   twinCape,
@@ -15,7 +16,12 @@ import {
 } from "./contracts";
 import { duelDefinition, duelRounds } from "./duels";
 import { isGiftId, requiredGiftDiscoveries } from "./gifts";
-import { isGrandLinePort, logPoseCalibrationHours } from "./grand-line";
+import {
+  areGrandLineNeighbors,
+  grandLinePortIds,
+  isGrandLinePort,
+  logPoseCalibrationHours,
+} from "./grand-line";
 import { isMarketGoodId, marketCapacity } from "./market";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import type {
@@ -25,6 +31,7 @@ import type {
   JournalEntry,
   PendingEvent,
 } from "./model";
+import { littleGardenCalibrationHours } from "./paradise";
 import {
   isPirateCareer,
   matchesPirateBounty,
@@ -101,8 +108,7 @@ function stats(value: unknown): boolean {
 const islandIds = new Set([
   startingIsland.id,
   loguetown.id,
-  twinCape.id,
-  whiskyPeak.id,
+  ...grandLinePortIds,
   ...islands.map(({ id }) => id),
 ]);
 
@@ -232,7 +238,9 @@ function contracts(
     !islands.has(destinationId) ||
     destinationId === originId ||
     isGrandLinePort(originId) !== isGrandLinePort(location) ||
-    isGrandLinePort(destinationId) !== isGrandLinePort(location)
+    isGrandLinePort(destinationId) !== isGrandLinePort(location) ||
+    (isGrandLinePort(originId) &&
+      !areGrandLineNeighbors(originId, destinationId))
   ) {
     return false;
   }
@@ -254,7 +262,14 @@ function regionalMap(
   hour: number,
   turn: number,
 ): boolean {
-  const eastBlue = value === undefined ? chart : chart.slice(0, -2);
+  if (value !== undefined && !record(value)) return false;
+  const littleGardenCharted = value?.littleGardenReadyAt !== undefined;
+  const drumCharted = value?.drumCharted === true;
+  const regionalPorts =
+    value === undefined
+      ? 0
+      : 2 + Number(littleGardenCharted) + Number(drumCharted);
+  const eastBlue = chart.slice(0, chart.length - regionalPorts);
   if (
     (eastBlue.length !== 5 && eastBlue.length !== 6) ||
     eastBlue.some(({ id }) => isGrandLinePort(id))
@@ -271,22 +286,48 @@ function regionalMap(
 
   const firstGrandLinePort = visited.findIndex(isGrandLinePort);
   const passageOrigin = visited.indexOf(loguetown.id);
-  return (
-    record(value) &&
-    integer(
+  const minimumTurns =
+    visited.length -
+    1 +
+    Number(eastBlue.length === 6) +
+    Number(littleGardenCharted) +
+    Number(drumCharted);
+  if (
+    !integer(
       value.logReadyAt,
       8 + logPoseCalibrationHours,
       hour + logPoseCalibrationHours,
-    ) &&
-    isGrandLinePort(location) &&
-    chart.at(-2)?.id === twinCape.id &&
-    chart.at(-1)?.id === whiskyPeak.id &&
-    passageOrigin >= 1 &&
-    passageOrigin < firstGrandLinePort &&
-    visited[firstGrandLinePort] === twinCape.id &&
-    visited.slice(firstGrandLinePort).every(isGrandLinePort) &&
-    turn >= visited.length - 1 &&
-    (!visited.includes(whiskyPeak.id) || hour >= value.logReadyAt)
+    ) ||
+    !isGrandLinePort(location) ||
+    !chart
+      .slice(eastBlue.length)
+      .every(({ id }, index) => id === grandLinePortIds[index]) ||
+    passageOrigin < 1 ||
+    passageOrigin >= firstGrandLinePort ||
+    visited[firstGrandLinePort] !== twinCape.id ||
+    !visited
+      .slice(firstGrandLinePort)
+      .every((id, index) => id === grandLinePortIds[index]) ||
+    turn < minimumTurns ||
+    (visited.includes(whiskyPeak.id) && hour < value.logReadyAt)
+  )
+    return false;
+
+  if (!littleGardenCharted) return value.drumCharted === undefined;
+  if (
+    !visited.includes(whiskyPeak.id) ||
+    !integer(
+      value.littleGardenReadyAt,
+      value.logReadyAt + 1 + littleGardenCalibrationHours,
+      hour + littleGardenCalibrationHours,
+    ) ||
+    (visited.includes(littleGarden.id) && hour < value.littleGardenReadyAt)
+  )
+    return false;
+
+  return (
+    value.drumCharted === undefined ||
+    (drumCharted && visited.includes(littleGarden.id))
   );
 }
 
@@ -422,7 +463,7 @@ export function isGameState(value: unknown): value is GameState {
   if (
     !Array.isArray(value.islands) ||
     value.islands.length < 5 ||
-    value.islands.length > 8 ||
+    value.islands.length > 10 ||
     !value.islands.every(island)
   )
     return false;

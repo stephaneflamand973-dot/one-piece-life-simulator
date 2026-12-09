@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.11.0 · 9 décembre 2026
+
+- Deux escales jouables supplémentaires à Grand Line, Little Garden et l’île de Drum.
+- Relevé du cap à Whisky Peak et mission à Little Garden pour obtenir un Eternal Pose vers Drum.
+- Carte, fret et marché limitent les traversées directes aux escales reliées. Le froid de Drum coûte de l’énergie supplémentaire en exploration.
+
 ## 0.10.0 · 9 décembre 2026
 
 - Route de Loguetown accessible à toutes les carrières après une première nouvelle escale.

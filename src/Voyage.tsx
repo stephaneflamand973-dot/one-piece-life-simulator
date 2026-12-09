@@ -3,6 +3,7 @@ import { CareerProgress } from "./CareerProgress";
 import { DawnGifts } from "./DawnGifts";
 import { GrandLinePassage } from "./GrandLinePassage";
 import { OnePieceAtlas } from "./OnePieceAtlas";
+import { ParadiseRoutes } from "./ParadiseRoutes";
 import { PirateCareer } from "./PirateCareer";
 import { PortContacts } from "./PortContacts";
 import { PortContracts } from "./PortContracts";
@@ -42,7 +43,9 @@ import {
   getCareerProgress,
   getEventChoiceForecast,
   getMarketQuotes,
+  getParadiseStatus,
   getRegionalPorts,
+  getRegionPassageBlockReason,
   getTravelCost,
   getTravelForecast,
   isPirateCareer,
@@ -52,6 +55,7 @@ import {
   travel,
 } from "./sim";
 import { getRouteDeliveryStatus } from "./sim/contracts";
+import { twinCape, whiskyPeak } from "./sim/content";
 import type { ActivityId, GameState, Island } from "./sim";
 import "./voyage.css";
 import "./voyage-routes.css";
@@ -303,15 +307,26 @@ export function Voyage({
   const location = state.islands.find((island) => island.id === state.location);
   const regionalPorts = getRegionalPorts(state);
   const destination = regionalPorts.find(
-    (island) => island.id !== state.location,
+    ({ id }) =>
+      id !== state.location && getRegionPassageBlockReason(state, id) === null,
   );
-  const coastalForecast = destination
-    ? getTravelForecast(state, destination.id)
+  const referencePort =
+    destination ?? regionalPorts.find(({ id }) => id !== state.location);
+  const coastalForecast = referencePort
+    ? getTravelForecast(state, referencePort.id)
     : null;
-  const passageBlock = coastalForecast?.blockReason ?? null;
+  const passageBlock = destination
+    ? (coastalForecast?.blockReason ?? null)
+    : null;
   const coastalCost = coastalForecast?.cost ?? getTravelCost(state);
   const windDiscount = coastalForecast?.windDiscount ?? 0;
   const patrolChance = coastalForecast?.patrolChance ?? 0;
+  const paradiseRoutes = getParadiseStatus(state).stage !== "none";
+  const showReverseMountain =
+    !state.grandLine ||
+    state.location === twinCape.id ||
+    (state.location === whiskyPeak.id &&
+      state.grandLine.littleGardenReadyAt === undefined);
   const pirate = isPirateCareer(state.character.career);
   const discoveries = regionalPorts.filter(({ id }) =>
     state.visited.includes(id),
@@ -676,9 +691,14 @@ export function Voyage({
                 {state.grandLine ? "Grand Line · Paradis" : "East Blue"}
               </span>
               <a href="#voyage-atlas-title">Atlas de One Piece</a>
-              <a href="#voyage-grand-line-title">
-                {state.grandLine ? "Log Pose" : "Reverse Mountain"}
-              </a>
+              {showReverseMountain && (
+                <a href="#voyage-grand-line-title">
+                  {state.grandLine ? "Log Pose" : "Reverse Mountain"}
+                </a>
+              )}
+              {paradiseRoutes && (
+                <a href="#voyage-paradise-title">Routes du Paradis</a>
+              )}
             </p>
             <div className="voyage-coastal-cost" id="voyage-coastal-cost">
               <strong>Route côtière</strong>
@@ -713,6 +733,11 @@ export function Voyage({
               {regionalPorts.map((island) => {
                 const current = island.id === state.location;
                 const visited = state.visited.includes(island.id);
+                const routeBlock = getRegionPassageBlockReason(
+                  state,
+                  island.id,
+                );
+                const routeBlockId = `voyage-route-block-${island.id}`;
                 const delivery = island.id === contractTarget;
                 const deliveryStatus = getRouteDeliveryStatus(
                   state,
@@ -780,14 +805,25 @@ export function Voyage({
                             route="par la côte"
                             id={deliveryEstimateId}
                           />
+                          {routeBlock && (
+                            <p
+                              id={routeBlockId}
+                              className="voyage-island-block-reason"
+                            >
+                              {routeBlock}
+                            </p>
+                          )}
                           <button
                             type="button"
-                            disabled={passageBlock !== null}
+                            disabled={
+                              routeBlock !== null || passageBlock !== null
+                            }
                             aria-describedby={[
                               "voyage-coastal-cost",
                               windDiscount > 0 && "voyage-wind-gift",
                               patrolChance > 0 && "voyage-marine-risk",
                               passageBlock && "voyage-passage-block",
+                              routeBlock && routeBlockId,
                               deliveryStatus && deliveryEstimateId,
                             ]
                               .filter(Boolean)
@@ -824,7 +860,10 @@ export function Voyage({
           ) : (
             <p className="voyage-empty">Aucune destination disponible.</p>
           )}
-          <GrandLinePassage state={state} onChange={onChange} />
+          {showReverseMountain && (
+            <GrandLinePassage state={state} onChange={onChange} />
+          )}
+          <ParadiseRoutes state={state} onChange={onChange} />
         </aside>
         <div className="voyage-atlas-panel">
           <OnePieceAtlas />

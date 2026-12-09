@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   getActivityForecast,
+  getActivityCost,
   performActivity,
   startGame,
   travel,
@@ -8,6 +9,7 @@ import {
   type Character,
   type WorldConfig,
 } from ".";
+import { drumIsland } from "./content";
 
 const world: WorldConfig = {
   seed: "atlas-52",
@@ -27,6 +29,16 @@ const character: Character = {
 };
 
 describe("prévision d'activité", () => {
+  it("ajoute le froid de Drum à l’effort d’exploration du climat choisi", () => {
+    const port = startGame(world, character);
+    const winter = { ...port, location: drumIsland.id };
+    expect(getActivityCost(winter, "explore").energy).toBe(
+      getActivityCost(port, "explore").energy + 4,
+    );
+    expect(getActivityCost(winter, "train")).toEqual(
+      getActivityCost(port, "train"),
+    );
+  });
   it("montre la fourchette d'un salaire sans avancer le tirage ni révéler le gain exact", () => {
     const start = startGame(world, { ...character, career: "Marchand" });
     const state = { ...start, stats: { ...start.stats, skill: 45 } };

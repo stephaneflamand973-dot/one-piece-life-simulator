@@ -47,3 +47,7 @@ Le pavillon est une progression optionnelle de la carrière Pirate. Les expédit
 ## ADR-012 · Passage régional et Log Pose
 
 Le relevé de Loguetown ajoute cette escale à la carte existante sans déplacer de port. L’entrée dans Grand Line est possible depuis Loguetown après confirmation. Le passage est à sens unique et exige de libérer le fret, puisque sa destination pourrait rester en East Blue. Au Cap des Jumeaux, le Log Pose se règle d’après l’heure d’arrivée et le calendrier de la partie. Les ports de Grand Line sont ajoutés en fin de carte pour préserver les indices de marché existants. L’horloge du Log Pose et les ports visités sont conservés dans la sauvegarde. La liaison balisée Whisky Peak–Cap permet le commerce des deux côtés du premier tronçon.
+
+## ADR-013 · Escales contiguës dans le Paradis
+
+Le relevé du cap à Whisky Peak ajoute Little Garden à la carte et ouvre sa liaison après huit heures de jeu. Le joueur peut avancer l’horloge par ses activités, y compris repartir vers le Cap. Les routes ouvertes restent mémorisées. L’Eternal Pose de la mission originale à Little Garden rend Drum immédiatement accessible depuis cette escale. Les traversées directes, les offres de fret et les comparaisons de marché utilisent les mêmes liaisons de port à port. Les deux destinations sont ajoutées à la carte au fil du jeu. Leurs champs de sauvegarde sont optionnels pour préserver la partie 0.10.0.

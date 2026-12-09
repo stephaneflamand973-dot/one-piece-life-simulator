@@ -50,6 +50,11 @@ const chapters = [
           "Deux escales jouables du Paradis. Le phare du cap marque le début de Grand Line. Une fois le Log Pose réglé, il guide vers Whisky Peak sur Cactus Island.",
       },
       {
+        name: "Little Garden et Drum",
+        description:
+          "Little Garden conserve une faune préhistorique. Drum est une île hivernale connue pour la médecine. Dans cette aventure, une mission dans la jungle permet d’obtenir un Eternal Pose vers Drum.",
+      },
+      {
         name: "Port-Écume",
         description:
           "Votre port de départ se trouve dans un archipel d’East Blue créé pour le jeu. La graine du monde détermine les autres escales de cet archipel.",
@@ -105,6 +110,11 @@ const chapters = [
         name: "Log Pose",
         description:
           "Ce compas se règle sur les champs magnétiques des îles de Grand Line. Le réglage au Cap des Jumeaux prend six heures de jeu et ouvre la route vers Whisky Peak.",
+      },
+      {
+        name: "Eternal Pose",
+        description:
+          "Ce compas conserve le cap d’une île précise. Une fois obtenu à Little Garden, celui de Drum ouvre la liaison sans attendre un nouveau réglage du Log Pose.",
       },
       {
         name: "Ponéglyphes et One Piece",
