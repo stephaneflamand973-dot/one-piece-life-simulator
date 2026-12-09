@@ -1,6 +1,6 @@
 import { maxCareerPractice } from "./careers";
 import { contactServiceThreshold, maxContactTrust } from "./contacts";
-import { events, islands, startingIsland } from "./content";
+import { events, islands, loguetown, startingIsland } from "./content";
 import {
   contractActionHours,
   contractLimits,
@@ -11,7 +11,20 @@ import { duelDefinition, duelRounds } from "./duels";
 import { isGiftId, requiredGiftDiscoveries } from "./gifts";
 import { isMarketGoodId, marketCapacity } from "./market";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
-import type { GameState, Island, JournalEntry, PendingEvent } from "./model";
+import type {
+  Character,
+  GameState,
+  Island,
+  JournalEntry,
+  PendingEvent,
+} from "./model";
+import {
+  isPirateCareer,
+  matchesPirateBounty,
+  maxPirateBounty,
+  normalizePirateName,
+  pirateNoticeBounty,
+} from "./piracy";
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -52,7 +65,7 @@ function world(value: unknown): boolean {
   );
 }
 
-function character(value: unknown): boolean {
+function character(value: unknown): value is Character {
   return (
     record(value) &&
     text(value.name, 64) &&
@@ -77,7 +90,11 @@ function stats(value: unknown): boolean {
   );
 }
 
-const islandIds = new Set([startingIsland.id, ...islands.map(({ id }) => id)]);
+const islandIds = new Set([
+  startingIsland.id,
+  loguetown.id,
+  ...islands.map(({ id }) => id),
+]);
 
 function island(value: unknown): value is Island {
   return (
@@ -276,6 +293,51 @@ function gift(
   );
 }
 
+function piracy(
+  value: unknown,
+  career: string,
+  visited: readonly string[],
+  day: number,
+  turn: number,
+  pendingEvent: PendingEvent | null,
+): boolean {
+  const marinePatrol = pendingEvent?.id === "marine-patrol";
+  if (value === undefined) return !marinePatrol;
+  if (!isPirateCareer(career) || !record(value)) return false;
+
+  const {
+    crewName,
+    shipName,
+    recruited,
+    bounty,
+    expeditions,
+    lastExpeditionDay,
+  } = value;
+  return (
+    typeof crewName === "string" &&
+    normalizePirateName(crewName) === crewName &&
+    typeof shipName === "string" &&
+    normalizePirateName(shipName) === shipName &&
+    Array.isArray(recruited) &&
+    recruited.length <= visited.length &&
+    new Set(recruited).size === recruited.length &&
+    recruited.every(
+      (id: unknown) => typeof id === "string" && visited.includes(id),
+    ) &&
+    integer(bounty, 0, maxPirateBounty) &&
+    (!marinePatrol || bounty >= pirateNoticeBounty) &&
+    integer(
+      expeditions,
+      0,
+      Math.min(day, turn - visited.length - recruited.length),
+    ) &&
+    matchesPirateBounty(bounty, expeditions) &&
+    (expeditions === 0
+      ? lastExpeditionDay === undefined
+      : integer(lastExpeditionDay, expeditions, day))
+  );
+}
+
 export function isGameState(value: unknown): value is GameState {
   if (
     !record(value) ||
@@ -320,6 +382,14 @@ export function isGameState(value: unknown): value is GameState {
     ) &&
     gift(value.gift, value.visited.length, value.day, value.turn) &&
     portRelations(value.portRelations, value.visited, value.day, value.turn) &&
+    piracy(
+      value.piracy,
+      value.character.career,
+      value.visited,
+      value.day,
+      value.turn,
+      value.pendingEvent,
+    ) &&
     contracts(
       value.contractBook,
       ids,

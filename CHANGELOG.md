@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.9.0 · 9 décembre 2026
+
+- Carrière Pirate, pavillon à nommer, navire, recrutement dans les ports et deux types d’expéditions.
+- Prime en berrys avec paliers de patrouille de la Marine, coût de navigation visible et rencontre sauvegardable.
+- East Blue sur la carte, escale à Loguetown pour les nouvelles parties Pirate et atlas des lieux, factions et pouvoirs de One Piece.
+
 ## 0.8.0 · 8 décembre 2026
 
 - Trois Dons de l’Aube à découvrir après la première nouvelle escale. Le choix reste modifiable au fil des jours de jeu.

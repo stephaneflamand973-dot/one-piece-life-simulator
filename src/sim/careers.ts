@@ -16,7 +16,8 @@ type CareerPractice =
   | "first-visit"
   | "market-sale"
   | "contract-delivery"
-  | "duel-completed";
+  | "duel-completed"
+  | "pirate-expedition";
 
 export interface CareerProgress {
   name: string;
@@ -121,6 +122,19 @@ const paths: Record<string, CareerPath> = {
       master: { energy: 20, morale: 17, reputation: 7 },
     },
   },
+  Pirate: {
+    actions: ["explore", "first-visit", "pirate-expedition"],
+    practice:
+      "Explorez une île, découvrez un port ou menez une expédition sous votre pavillon.",
+    specialty: {
+      name: "Faire parler le pavillon",
+      description:
+        "Vous rassemblez l’équipage et racontez vos exploits aux gens du port. Votre pavillon devient plus reconnaissable.",
+      cost: { hours: 3, energy: 15, coins: 0 },
+      confirmed: { skill: 3, reputation: 6 },
+      master: { skill: 5, reputation: 10 },
+    },
+  },
 };
 
 const customPath: CareerPath = {
@@ -137,6 +151,7 @@ const customPath: CareerPath = {
 };
 
 function careerPath(name: string): CareerPath {
+  if (name.toLocaleLowerCase("fr") === "pirate") return paths.Pirate;
   return Object.hasOwn(paths, name) ? paths[name] : customPath;
 }
 

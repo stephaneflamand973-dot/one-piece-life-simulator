@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CareerProgress } from "./CareerProgress";
 import { DawnGifts } from "./DawnGifts";
+import { OnePieceAtlas } from "./OnePieceAtlas";
+import { PirateCareer } from "./PirateCareer";
 import { PortContacts } from "./PortContacts";
 import { PortContracts } from "./PortContracts";
 import { PortMarket } from "./PortMarket";
@@ -13,6 +15,7 @@ import {
   ChevronDown,
   Clock3,
   Coins,
+  Flag,
   GraduationCap,
   Compass,
   Flame,
@@ -40,6 +43,7 @@ import {
   getMarketQuotes,
   getTravelCost,
   getTravelForecast,
+  isPirateCareer,
   maxJournalEntries,
   performActivity,
   resolveEvent,
@@ -232,6 +236,7 @@ function OffshorePassage({
     weatherLabel,
     blockReason,
     windDiscount,
+    patrolChance,
   } = getTravelForecast(state, island.id, "offshore");
   const forecastId = `voyage-offshore-forecast-${island.id}`;
 
@@ -263,9 +268,13 @@ function OffshorePassage({
         <button
           type="button"
           disabled={blockReason !== null}
-          aria-describedby={
-            windDiscount > 0 ? `${forecastId} voyage-wind-gift` : forecastId
-          }
+          aria-describedby={[
+            forecastId,
+            windDiscount > 0 && "voyage-wind-gift",
+            patrolChance > 0 && "voyage-marine-risk",
+          ]
+            .filter(Boolean)
+            .join(" ")}
           aria-label={`Prendre le large vers ${island.name}`}
           onClick={onTravel}
         >
@@ -299,6 +308,8 @@ export function Voyage({
   const passageBlock = coastalForecast?.blockReason ?? null;
   const coastalCost = coastalForecast?.cost ?? getTravelCost(state);
   const windDiscount = coastalForecast?.windDiscount ?? 0;
+  const patrolChance = coastalForecast?.patrolChance ?? 0;
+  const pirate = isPirateCareer(state.character.career);
   const discoveries = state.visited.length;
   const career = getCareerProgress(state);
   const contractTarget = getActiveContract(state)?.contract.destinationId;
@@ -488,6 +499,15 @@ export function Voyage({
                 Activités
               </h2>
               <div className="voyage-activity-links">
+                {pirate && (
+                  <a
+                    className="voyage-activity-link"
+                    href="#voyage-pirate-title"
+                  >
+                    <Flag size={17} aria-hidden="true" />
+                    Pavillon
+                  </a>
+                )}
                 <a className="voyage-activity-link" href="#voyage-duel-title">
                   <Swords size={17} aria-hidden="true" />
                   Duel
@@ -569,6 +589,7 @@ export function Voyage({
         </section>
 
         <div className="voyage-career-panel">
+          {pirate && <PirateCareer state={state} onChange={onChange} />}
           <CareerProgress state={state} onChange={onChange} />
         </div>
 
@@ -645,6 +666,10 @@ export function Voyage({
             <h2 id="voyage-chart-title" tabIndex={-1}>
               Carte des îles
             </h2>
+            <p className="voyage-chart-region">
+              <span>East Blue</span>
+              <a href="#voyage-atlas-title">Atlas de One Piece</a>
+            </p>
             <div className="voyage-coastal-cost" id="voyage-coastal-cost">
               <strong>Route côtière</strong>
               <Cost {...coastalCost} />
@@ -654,6 +679,12 @@ export function Voyage({
                 <Wind size={14} aria-hidden="true" />
                 Souffle des alizés · {windDiscount} énergie économisée au
                 prochain départ
+              </p>
+            )}
+            {patrolChance > 0 && (
+              <p className="voyage-chart-reason" id="voyage-marine-risk">
+                {formatPercent.format(patrolChance)} de risque de patrouille de
+                la Marine
               </p>
             )}
             <p className="voyage-chart-progress">
@@ -745,6 +776,7 @@ export function Voyage({
                             aria-describedby={[
                               "voyage-coastal-cost",
                               windDiscount > 0 && "voyage-wind-gift",
+                              patrolChance > 0 && "voyage-marine-risk",
                               passageBlock && "voyage-passage-block",
                               deliveryStatus && deliveryEstimateId,
                             ]
@@ -783,6 +815,9 @@ export function Voyage({
             <p className="voyage-empty">Aucune destination disponible.</p>
           )}
         </aside>
+        <div className="voyage-atlas-panel">
+          <OnePieceAtlas />
+        </div>
       </div>
     </section>
   );

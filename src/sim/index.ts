@@ -3,6 +3,7 @@ import {
   climateDetail,
   events,
   islands,
+  loguetown,
   startingIsland,
 } from "./content";
 import { awardCareerPractice } from "./careers";
@@ -21,6 +22,7 @@ import type {
   WorldConfig,
 } from "./model";
 import { getTravelPlan, type TravelRoute } from "./navigation";
+import { getPiratePatrolChance, isPirateCareer } from "./piracy";
 import { hashSeed, randomStep } from "./random";
 import { advanceTurn, changeStats, statForecast, statsAfterCost } from "./turn";
 
@@ -61,6 +63,13 @@ export {
 } from "./market";
 export { maxJournalEntries } from "./model";
 export type { TravelRoute, TravelWeather } from "./navigation";
+export {
+  foundPirateCrew,
+  getPiratePanel,
+  isPirateCareer,
+  performPirateExpedition,
+  recruitPirate,
+} from "./piracy";
 export { isGameState } from "./validation";
 export type {
   ActionCost,
@@ -116,13 +125,21 @@ const careers: Partial<
     description:
       "Commence avec un meilleur moral et le retrouve plus vite en se reposant.",
   },
+  Pirate: {
+    bonus: { coins: 4 },
+    description:
+      "Fondez un équipage, entrez à Loguetown et faites monter votre prime auprès de la Marine.",
+  },
 };
 
 export function describeCareer(name: string) {
-  return careers[name.trim()]?.description;
+  return careers[isPirateCareer(name) ? "Pirate" : name.trim()]?.description;
 }
 
-function generateIslands(world: WorldConfig): {
+function generateIslands(
+  world: WorldConfig,
+  pirate: boolean,
+): {
   entries: Island[];
   seed: number;
 } {
@@ -139,6 +156,7 @@ function generateIslands(world: WorldConfig): {
     entries.push(island);
     seed = roll.next;
   }
+  if (pirate) entries[entries.length - 1] = loguetown;
 
   return {
     entries: entries.map((island) => ({
@@ -150,7 +168,8 @@ function generateIslands(world: WorldConfig): {
 }
 
 export function startGame(world: WorldConfig, character: Character): GameState {
-  const archipelago = generateIslands(world);
+  const pirate = isPirateCareer(character.career);
+  const archipelago = generateIslands(world, pirate);
   const roll = randomStep(archipelago.seed);
   const stats = changeStats(
     {
@@ -161,7 +180,7 @@ export function startGame(world: WorldConfig, character: Character): GameState {
       reputation: character.origin === startingIsland.name ? 11 : 6,
       coins: world.difficulty === "story" ? 70 : 44,
     },
-    careers[character.career]?.bonus ?? {},
+    careers[pirate ? "Pirate" : character.career]?.bonus ?? {},
   );
 
   return {
@@ -230,6 +249,7 @@ export function getTravelForecast(
     blockReason,
     encounterModifier,
   } = getTravelPlan(state, islandId, route);
+  const patrolChance = getPiratePatrolChance(state);
   return {
     cost,
     windDiscount,
@@ -237,7 +257,10 @@ export function getTravelForecast(
       state.stats,
       statsAfterCost(state.stats, cost, effects),
     ),
-    eventChance: travelEventChance(state, encounterModifier),
+    eventChance:
+      patrolChance +
+      (1 - patrolChance) * travelEventChance(state, encounterModifier),
+    patrolChance,
     weather,
     weatherLabel,
     blockReason,
@@ -275,6 +298,18 @@ function encounter(state: GameState, chance: number): GameState {
     : pool;
   const id = available[Math.floor(selection.value * available.length)];
   return { ...state, random: selection.next, pendingEvent: pending(id) };
+}
+
+function travelEncounter(state: GameState, chance: number): GameState {
+  const patrolChance = getPiratePatrolChance(state);
+  if (patrolChance === 0) return encounter(state, chance);
+
+  const check = randomStep(state.random);
+  const next = { ...state, random: check.next };
+  if (check.value < patrolChance) {
+    return { ...next, pendingEvent: pending("marine-patrol") };
+  }
+  return encounter(next, chance);
 }
 
 function activityEffects(
@@ -374,7 +409,7 @@ export function travel(
     location: islandId,
     visited: discovered ? [...state.visited, islandId] : state.visited,
   };
-  return encounter(
+  return travelEncounter(
     advanceTurn(
       discovered ? awardCareerPractice(next, "first-visit") : next,
       cost,

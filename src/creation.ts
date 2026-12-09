@@ -22,6 +22,7 @@ export const characterOptions = {
   pronouns: ["elle", "il", "iel"],
   origin: [
     "Port-Écume",
+    "Loguetown",
     "Archipel des Brumes",
     "Île du Levant",
     "Côte des Récifs",
@@ -34,6 +35,7 @@ export const characterOptions = {
     "Médecin",
     "Duelliste",
     "Cuisinier",
+    "Pirate",
   ],
   temperament: [
     "Curieux",
@@ -88,6 +90,19 @@ export const archetypes = [
       temperament: "Téméraire",
       ambition: "Réunir un équipage",
       appearance: "Tresses cuivrées et veste de quart",
+    },
+  },
+  {
+    label: "Pirate d’East Blue",
+    character: {
+      name: "Esmé Rivage",
+      age: 23,
+      pronouns: "elle",
+      origin: "Port-Écume",
+      career: "Pirate",
+      temperament: "Indépendant",
+      ambition: "Réunir un équipage",
+      appearance: "Manteau de toile et foulard indigo",
     },
   },
 ] satisfies { label: string; character: Character }[];

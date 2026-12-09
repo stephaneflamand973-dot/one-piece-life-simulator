@@ -16,6 +16,7 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | NAV-01    | Mettre en jeu la météo et les itinéraires de traversée.         | Moteur de navigation, carte, prévision de fret et tests.          | Vérifier le temps, la fatigue, la santé, le risque de rencontre et la compatibilité des traversées existantes.                                     |
 | DUEL-01   | Ajouter des duels d’entraînement au port.                       | Rencontres, calendrier, pratique, sauvegarde et interface.        | Vérifier les trois manches, les scores, les récompenses, le retrait et la reprise d’une sauvegarde.                                                |
 | DON-01    | Ajouter trois dons accessibles après une nouvelle escale.       | Moteur des dons, navigation, carnet et sauvegarde.                | Vérifier les gains, la limite partagée, le changement de don et les deux routes.                                                                   |
+| PIRATE-01 | Ajouter la carrière Pirate, Loguetown et l’atlas de One Piece.  | Création, équipage, expéditions, prime, patrouille et carte.      | Vérifier les coûts, l’ascension, la Marine, la navigation et la reprise d’une ancienne carte.                                                      |
 
 ## Format pour les nouvelles missions
 

@@ -40,7 +40,8 @@ export interface JournalEntry {
 }
 
 export type ActivityId = "work" | "train" | "explore" | "rest" | "trade";
-export type EventId = "wreck" | "surveyor" | "festival" | "squall";
+export type EventId =
+  "wreck" | "surveyor" | "festival" | "squall" | "marine-patrol";
 
 interface PendingActivity {
   title: string;
@@ -108,6 +109,15 @@ export interface GiftState {
   usedOnDay?: number;
 }
 
+export interface PiracyState {
+  crewName: string;
+  shipName: string;
+  recruited: string[];
+  bounty: number;
+  expeditions: number;
+  lastExpeditionDay?: number;
+}
+
 export interface GameState {
   world: WorldConfig;
   character: Character;
@@ -127,6 +137,7 @@ export interface GameState {
   portRelations?: Partial<Record<string, PortRelation>>;
   lastDuelDay?: number;
   gift?: GiftState;
+  piracy?: PiracyState;
 }
 
 export interface ActionCost {

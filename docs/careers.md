@@ -21,6 +21,7 @@ Jouez les activités indiquées sous **Pratique reconnue** pour gagner des point
 | Duelliste    | S’entraîner ou jouer les trois manches d’un duel au port.                                          | Disputer une passe d’armes    |
 | Cuisinier    | Acheter des provisions ou se reposer quand la santé, l’énergie ou le moral sont sous leur maximum. | Préparer une table commune    |
 | Autre métier | Travailler.                                                                                        | Partager son savoir-faire     |
+| Pirate       | Explorer, découvrir un port ou mener une expédition pirate.                                        | Faire parler le pavillon      |
 
 Avant d’utiliser la spécialité, consultez la prévision de ses coûts et de ses effets sur votre état actuel. Le rythme du monde influe sur sa durée et la difficulté sur sa dépense d’énergie. Les conditions de disponibilité figurent à côté de la commande. Les activités de **Pratique reconnue** permettent de continuer à gagner des points après le déblocage. Le journal reprend le résultat de la spécialité après exécution.
 

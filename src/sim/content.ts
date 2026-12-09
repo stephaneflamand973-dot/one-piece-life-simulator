@@ -7,6 +7,13 @@ export const startingIsland: Island = {
     "Un port marchand où se croisent pêcheurs, artisans et équipages de passage.",
 };
 
+export const loguetown: Island = {
+  id: "loguetown",
+  name: "Loguetown",
+  description:
+    "Un grand port d’East Blue avant l’entrée de Grand Line. Sa place garde le souvenir de la fin de Gol D. Roger, le Roi des Pirates.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",
@@ -128,6 +135,26 @@ export const events: Record<
   EventId,
   { title: string; text: string; choices: EventChoice[] }
 > = {
+  "marine-patrol": {
+    title: "Patrouille de la Marine",
+    text: "Votre pavillon figure sur un avis de recherche. Au mouillage, la Marine demande à vérifier les registres de votre navire.",
+    choices: [
+      {
+        id: "inspect",
+        label: "Accepter l’inspection",
+        result:
+          "Le contrôle s’achève au quai. Votre équipage retrouve sa liberté de mouvement, et les témoins se souviennent de votre calme.",
+        effects: { morale: -6, reputation: 2 },
+      },
+      {
+        id: "wait",
+        label: "Patienter au mouillage",
+        result:
+          "L’équipage tient le quart pendant que la patrouille vérifie ses avis. Le port rouvre après cette attente.",
+        effects: { energy: -8, reputation: -1 },
+      },
+    ],
+  },
   wreck: {
     title: "La chaloupe renversée",
     text: "Une chaloupe dérive au bord des rochers. Son équipage vous fait signe. Le courant se renforce.",

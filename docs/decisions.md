@@ -39,3 +39,7 @@ Un duel dure trois manches au plus. Les intentions du partenaire sont détermin�
 ## ADR-010 · Dons liés à l’exploration
 
 Port-Écume compte comme première île. Une escale sur une autre île ouvre les dons. Le choix fait avancer l’horloge et peut être renouvelé une fois par jour. Changer de don conserve la date du dernier usage, ce qui empêche de cumuler les bonus le même jour. Le Souffle des alizés modifie le coût réel de la première traversée qui l’utilise, par la côte ou au large. Il se consomme au départ, même si la traversée se termine après minuit. Les dons actifs passent par les mêmes transitions temporelles et la même validation de sauvegarde que les activités.
+
+## ADR-011 · Carrière Pirate et navigation à East Blue
+
+Le pavillon est une progression optionnelle de la carrière Pirate. Les expéditions augmentent une prime qui sert à calculer le risque de patrouille à la prochaine traversée. La prime est séparée des ressources de la bourse. Le moteur vérifie l’équipage, les dates et le montant à l’import. Une rencontre de patrouille utilise le même calendrier que les autres événements. Loguetown occupe une place fixe dans la génération des nouvelles parties Pirate pour les ancrer dans East Blue. Les cartes des parties existantes sont conservées pour préserver les contrats et les escales déjà jouées. [Intégration de l’univers](one-piece-universe.md)

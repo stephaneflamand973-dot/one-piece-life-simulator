@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.9.0
+
+Le 9 décembre 2026, 71 tests Vitest et 66 exécutions Playwright ont réussi. Les nouveaux cas couvrent la fondation, le recrutement, les deux expéditions, la prime, le quota, la Marine, la génération de Loguetown et la validation des noms et des sauvegardes. Playwright a exercé la carrière Pirate, une patrouille sauvegardée et l’accès à l’atlas avec un Cartographe.
+
+Le build GitHub Pages a été joué localement dans Chromium au profil iPhone SE (320 × 568). Une sauvegarde de Pirate 0.8.0 a gardé sa carte, son don et son fret. La partie a recruté au Relais du Souffle, obtenu un trésor et terminé la livraison. Avec la graine Pavillon-5, une nouvelle partie a atteint 250 000 berrys de prime, déclenché une patrouille à Loguetown, repris la rencontre après rechargement et terminé l’inspection. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+Les sous-agents `piracy_engine` et `piracy_engine/piracy_tests` ont travaillé sur les règles et leurs tests. `piracy_ui` a livré le panneau, `piracy_canon` l’atlas, `piracy_qa` les scénarios navigateur et `piracy_legacy` la partie exportée. L’intégration et les vérifications complètes ont été exécutées dans la conversation principale.
+
 ## Validation de la 0.8.0
 
 Le 8 décembre 2026, 63 tests Vitest et 62 exécutions Playwright ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi. Les nouveaux tests couvrent le seuil de découverte, les effets plafonnés, le quota partagé, les sauvegardes et le bonus de traversée déterminé au départ. Les parcours navigateur vérifient le soin, le changement de don, un départ au large avec bonus, puis un départ côtier au coût normal.

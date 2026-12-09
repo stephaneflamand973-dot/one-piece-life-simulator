@@ -189,7 +189,8 @@
     "contacts chart"
     "contracts chart"
     "market chart"
-    "journal chart";
+    "journal chart"
+    "atlas chart";
   grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
   align-items: start;
   gap: 1.25rem;
@@ -204,12 +205,19 @@
 }
 
 .voyage-career-panel {
+  display: grid;
+  gap: 1.25rem;
   grid-area: career;
   min-width: 0;
 }
 
 .voyage-gifts-panel {
   grid-area: gifts;
+  min-width: 0;
+}
+
+.voyage-atlas-panel {
+  grid-area: atlas;
   min-width: 0;
 }
 
@@ -541,6 +549,25 @@
   line-height: 1.2;
 }
 
+.voyage-chart-region {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  margin: 0 0 0.35rem;
+  color: #d3e2e8;
+  font-size: 0.8rem;
+}
+
+.voyage-chart-region a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--voyage-gold);
+  font-weight: 750;
+  text-underline-offset: 0.2em;
+}
+
 .voyage-chart .voyage-cost {
   color: #e4d2b2;
 }
@@ -797,7 +824,7 @@
   }
 
   .voyage-columns {
-    grid-template-areas: "activities" "career" "gifts" "contacts" "contracts" "market" "journal" "chart";
+    grid-template-areas: "activities" "career" "gifts" "contacts" "contracts" "market" "journal" "chart" "atlas";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }

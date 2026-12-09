@@ -141,6 +141,14 @@ const profiles: Partial<Record<string, ContactProfile>> = {
     help: "Vous déroulez les toiles et vérifiez les coutures des voiles avec Yuna.",
     service: "advice",
   },
+  loguetown: {
+    name: "Lise",
+    role: "Voilière de Loguetown",
+    description:
+      "Lise tient un petit atelier de réparation pour les navires qui s’apprêtent à quitter East Blue.",
+    help: "Vous pliez les grandes toiles avec Lise avant la fermeture de l’atelier.",
+    service: "advice",
+  },
 };
 
 const fallback: ContactProfile = {

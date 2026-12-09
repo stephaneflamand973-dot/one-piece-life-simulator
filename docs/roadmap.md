@@ -9,3 +9,5 @@
 | Consolidation                      | Vérifier les performances, l’accessibilité et la compatibilité des sauvegardes.                                    | Des rapports documentent les appareils testés, les migrations et les limites observées.                |
 
 Le [registre des tâches](tasks.md) suit les travaux par responsabilité. Les tâches futures de cette feuille de route restent des propositions jusqu’à leur intégration et leur validation.
+
+L’intégration de One Piece commence à East Blue avec la carrière Pirate, la Marine et Loguetown. Le registre de l’univers suit l’ouverture des autres mers, des factions, des pouvoirs et de la quête au fil des versions. [Registre de l’univers](one-piece-universe.md)
