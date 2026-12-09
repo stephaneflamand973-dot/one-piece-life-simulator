@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 0.13.0 · 9 décembre 2026
+
+- Jaya devient une escale jouable après la première visite d’Alubarna. Le cap se relève à Nanohana, puis la liaison maritime accepte le fret dans les deux sens.
+- Deux enquêtes à Jaya réunissent les indices sur le Knock-Up Stream. Les observations, les témoignages et le dossier restent dans la sauvegarde.
+- Une courtière de Mock Town propose des conseils et les Pirates peuvent recruter une vigie sur place.
+- Les offres de fret préviennent si la caution vous laisse trop peu de pièces pour le départ.
+
 ## 0.12.0 · 9 décembre 2026
 
 - Deux escales à Alabasta. Relevez le cap de Nanohana depuis Drum, puis ouvrez la route terrestre vers Alubarna.

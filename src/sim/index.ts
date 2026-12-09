@@ -63,6 +63,7 @@ export {
 export { getActivityCost, getTravelCost } from "./costs";
 export { getDuelPreview, playDuelRound, startDuel } from "./duels";
 export { attuneGift, getGiftPanel, invokeGift } from "./gifts";
+export { chartJaya, getJayaStatus, studyJaya } from "./jaya";
 export {
   chartLoguetown,
   getGrandLineStatus,

@@ -29,6 +29,8 @@ Dans **Carte → Reverse Mountain**, relevez la route de Loguetown si elle manqu
 
 À Drum, ouvrez **Carte → Routes d’Alabasta** pour relever le cap de **Nanohana**. Au port, choisissez de ravitailler les oasis ou de préparer les relais. Le choix reste valable à l’aller et au retour. Vérifiez le coût, l’heure de départ et l’échéance de votre fret avant de prendre la caravane vers **Alubarna**.
 
+Après votre première visite d’**Alubarna**, retournez à **Nanohana** et ouvrez **Carte → Routes de Jaya**. Relevez le cap, prenez la mer, puis observez les courants et croisez les témoignages à Jaya pour compléter le dossier sur le **Knock-Up Stream**. Les deux indices peuvent être recueillis dans l’ordre de votre choix.
+
 Depuis **Activités**, ouvrez **Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
 
 Après votre première nouvelle escale, ouvrez **Activités → Dons**. Choisissez le Souffle des alizés pour économiser de l’énergie à la prochaine traversée, la Source claire pour récupérer ou la Mémoire des pierres pour progresser en savoir-faire. Vous pouvez changer de don un autre jour de jeu. Les trois dons partagent un usage quotidien.

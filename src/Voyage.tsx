@@ -3,6 +3,7 @@ import { AlabastaRoutes } from "./AlabastaRoutes";
 import { CareerProgress } from "./CareerProgress";
 import { DawnGifts } from "./DawnGifts";
 import { GrandLinePassage } from "./GrandLinePassage";
+import { JayaRoutes } from "./JayaRoutes";
 import { OnePieceAtlas } from "./OnePieceAtlas";
 import { ParadiseRoutes } from "./ParadiseRoutes";
 import { PirateCareer } from "./PirateCareer";
@@ -46,6 +47,7 @@ import {
   getCareerPracticeGain,
   getCareerProgress,
   getEventChoiceForecast,
+  getJayaStatus,
   getMarketQuotes,
   getParadiseStatus,
   getRegionalPorts,
@@ -381,6 +383,7 @@ export function Voyage({
   const patrolChance = coastalForecast?.patrolChance ?? 0;
   const paradiseRoutes = getParadiseStatus(state).stage !== "none";
   const alabastaRoutes = getAlabastaStatus(state).stage !== "none";
+  const jayaRoutes = getJayaStatus(state).stage !== "none";
   const showReverseMountain =
     !state.grandLine ||
     state.location === twinCape.id ||
@@ -761,6 +764,7 @@ export function Voyage({
               {alabastaRoutes && (
                 <a href="#voyage-alabasta-title">Routes d’Alabasta</a>
               )}
+              {jayaRoutes && <a href="#voyage-jaya-title">Routes de Jaya</a>}
             </p>
             {state.location !== alubarna.id && (
               <div className="voyage-coastal-cost" id="voyage-coastal-cost">
@@ -952,6 +956,7 @@ export function Voyage({
           )}
           <ParadiseRoutes state={state} onChange={onChange} />
           <AlabastaRoutes state={state} onChange={onChange} />
+          <JayaRoutes state={state} onChange={onChange} />
         </aside>
         <div className="voyage-atlas-panel">
           <OnePieceAtlas />

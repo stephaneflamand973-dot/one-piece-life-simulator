@@ -60,6 +60,11 @@ const chapters = [
           "Un royaume désertique du Paradis. À partir du port de Nanohana, suivez les caravanes jusqu’à la capitale, Alubarna. Le départ aux heures fraîches épargne la santé de l’équipage.",
       },
       {
+        name: "Jaya et le Knock-Up Stream",
+        description:
+          "Mock Town accueille les équipages de Jaya. Au large, le Knock-Up Stream projette l’eau vers le ciel. Dans le carnet, relevez le cap de Jaya depuis Nanohana après une escale à Alubarna, puis comparez les observations du courant et les témoignages.",
+      },
+      {
         name: "Port-Écume",
         description:
           "Votre port de départ se trouve dans un archipel d’East Blue créé pour le jeu. La graine du monde détermine les autres escales de cet archipel.",

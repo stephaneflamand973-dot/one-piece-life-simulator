@@ -55,3 +55,7 @@ Le relevé du cap à Whisky Peak ajoute Little Garden à la carte et ouvre sa li
 ## ADR-014 · Traversée terrestre et heure de départ
 
 L’ouverture de la route depuis Drum puis le choix des préparatifs à Nanohana ajoutent successivement Nanohana et Alubarna à la carte. La liaison terrestre applique le rythme et la difficulté de la partie. Le supplément de chaleur est évalué à l’heure de départ, de 06 h à 17 h incluses. La prévision, le délai de fret et le calcul des débouchés utilisent les coûts du trajet en caravane. La Marine et le Souffle des alizés restent réservés aux traversées maritimes. Les champs d’Alabasta sont optionnels pour permettre la reprise des parties 0.11.0.
+
+## ADR-015 · Bifurcation depuis Nanohana
+
+La première visite d’Alubarna ouvre une mission de relevé à Nanohana. Jaya rejoint la fin du catalogue pour préserver les cours des marchés existants. La liaison se fait par la mer depuis Nanohana. Alubarna reste desservie par la caravane. Le fret, le marché et la carte utilisent les mêmes liaisons. Deux indices indépendants et sauvegardés peuvent être recueillis dans l’ordre choisi. La récompense du dossier complet est accordée lors de l’obtention du deuxième indice.

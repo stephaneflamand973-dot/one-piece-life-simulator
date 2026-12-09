@@ -170,6 +170,9 @@ export function AlabastaRoutes({
           <p>
             La chaleur du désert affecte les départs de 06 h à 17 h incluses.
           </p>
+          {isReturn && !state.grandLine?.jayaCharted && (
+            <p>De retour à Nanohana, vous pourrez relever le cap vers Jaya.</p>
+          )}
           <a
             className="grand-line-link"
             href={

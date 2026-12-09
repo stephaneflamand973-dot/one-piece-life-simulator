@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.13.0
+
+Le 9 décembre 2026, 99 tests Vitest et 76 exécutions Playwright ont réussi. Les nouveaux cas couvrent la liaison maritime Nanohana–Jaya, le fret depuis Jaya, le coût des actions, les deux ordres d’enquête et la validation des sauvegardes. Les parcours Chromium sur ordinateur et mobile vérifient aussi l’avertissement de caution, le focus et la reprise entre les étapes. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build GitHub Pages servi localement a repris une sauvegarde 0.12.0 dans Chromium au profil iPhone SE (320 × 568). Le Pirate a rejoint Jaya, résolu une rencontre de traversée, recruté Iska et complété le dossier du Knock-Up Stream. Après plusieurs rechargements, il a livré son sixième fret à Nanohana et exporté sa partie. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+`jaya_engine` a livré le moteur et ses tests. `jaya_ui` a créé le panneau. `jaya_qa` a joué les deux ordres d’enquête en Chromium. `jaya_baseline` a exporté et réimporté la partie 0.12.0. `jaya_review` a relu les sauvegardes et les liaisons. La conversation principale a assemblé la carte, isolé le problème de caution et vérifié le build de production.
+
 ## Validation de la 0.12.0
 
 Le 9 décembre 2026, 93 tests Vitest et 74 exécutions Playwright ont réussi. Les nouveaux cas couvrent les deux préparatifs de caravane, les seuils de chaleur, les blocages, les transitions, la compatibilité des sauvegardes et la conservation du Souffle des alizés et de l’état du générateur aléatoire. Playwright couvre le ravitaillement des oasis et la livraison terrestre sur Chromium ordinateur et mobile. TypeScript, Vite, ESLint et Prettier ont également réussi.

@@ -197,6 +197,14 @@ const profiles: Partial<Record<string, ContactProfile>> = {
     help: "Vous comparez les cartes des derniers voyageurs avec Nadir.",
     service: "advice",
   },
+  jaya: {
+    name: "Mara",
+    role: "Courtière de Mock Town",
+    description:
+      "Mara tient le registre des navires entrants et compare les récits de ceux qui ont observé la mer se soulever.",
+    help: "Vous aidez Mara à classer les relevés des derniers équipages.",
+    service: "advice",
+  },
 };
 
 const fallback: ContactProfile = {

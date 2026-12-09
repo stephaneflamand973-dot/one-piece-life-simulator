@@ -5,7 +5,7 @@ Les contrats ajoutent une boucle de transport rémunéré au carnet de voyage. D
 ## Transporter une cargaison
 
 1. Dans **Contrats du port**, examinez la destination, le délai, la caution et la récompense. Vous pouvez prendre une cargaison à la fois.
-2. Acceptez une offre si vous disposez de la caution. La somme est retirée immédiatement de votre bourse. L’acceptation prend une heure de jeu.
+2. Acceptez une offre si vous disposez de la caution. La somme est retirée immédiatement de votre bourse. L’acceptation prend une heure de jeu. L’offre vous indique le montant manquant si le solde restant ne couvre pas le trajet direct.
 3. Sur la carte, consultez l’itinéraire jusqu’à la destination. L’estimation inclut le trajet et l’heure de remise. En mer, gardez une marge pour résoudre une rencontre. Entre Nanohana et Alubarna, vérifiez l’énergie demandée par la caravane à l’heure de départ.
 4. Livrez au port de destination. La livraison prend une heure et doit se terminer à l’échéance ou avant. La caution est alors rendue, la récompense est versée en plus et votre réputation augmente.
 

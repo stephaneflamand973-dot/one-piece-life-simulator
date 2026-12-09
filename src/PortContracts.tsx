@@ -4,9 +4,11 @@ import {
   abandonContract,
   deliverContract,
   getActiveContract,
+  getCaravanForecast,
   getCompletedContracts,
   getContractBlockReason,
   getPortContracts,
+  getTravelCost,
   takeContract,
   type GameState,
   type PortContract,
@@ -296,6 +298,15 @@ export function PortContracts({
             const origin = islandName(contract.originId);
             const destination = islandName(contract.destinationId);
             const reason = getContractBlockReason(state, "accept", contract.id);
+            const fare =
+              getCaravanForecast(state, contract.destinationId)?.cost.coins ??
+              getTravelCost(state).coins;
+            const shortage = contract.deposit + fare - state.stats.coins;
+            const warning =
+              shortage > 0
+                ? `Après la caution, il vous manquera ${shortage === 1 ? "1 pièce" : formatPieces(shortage)} pour partir.`
+                : null;
+            const departureNotice = reason ?? warning;
             return (
               <article
                 className="port-contract-offer"
@@ -308,16 +319,16 @@ export function PortContracts({
                 </div>
                 <ContractRoute origin={origin} destination={destination} />
                 <ContractTerms contract={contract} />
-                {reason && (
+                {departureNotice && (
                   <p className="port-contract-block" id={reasonId}>
-                    {reason}
+                    {departureNotice}
                   </p>
                 )}
                 <button
                   type="button"
                   className="port-contract-main"
                   aria-label={`Accepter le contrat pour ${destination}`}
-                  aria-describedby={reason ? reasonId : undefined}
+                  aria-describedby={departureNotice ? reasonId : undefined}
                   disabled={reason !== null}
                   onClick={() =>
                     perform(takeContract(state, contract.id), "accept")

@@ -119,6 +119,7 @@ export interface PiracyState {
 }
 
 export type AlabastaRoute = "oases" | "relays";
+export type JayaClue = "currents" | "witnesses";
 
 export interface GrandLineState {
   logReadyAt: number;
@@ -126,6 +127,8 @@ export interface GrandLineState {
   drumCharted?: true;
   nanohanaCharted?: true;
   alabastaRoute?: AlabastaRoute;
+  jayaCharted?: true;
+  jayaClues?: Partial<Record<JayaClue, true>>;
 }
 
 export interface GameState {

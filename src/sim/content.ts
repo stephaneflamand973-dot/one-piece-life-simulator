@@ -56,6 +56,13 @@ export const alubarna: Island = {
     "La capitale d’Alabasta s’élève au-dessus du désert. Les caravanes rejoignent ses marchés en suivant les relais de ravitaillement.",
 };
 
+export const jaya: Island = {
+  id: "jaya",
+  name: "Jaya",
+  description:
+    "À Mock Town, les équipages échangent des récits d’îles célestes. Au large, des courants violents soulèvent la mer à des heures difficiles à prévoir.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",

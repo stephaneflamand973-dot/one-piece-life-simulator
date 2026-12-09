@@ -1,0 +1,52 @@
+.jaya-routes {
+  border-color: #749d93;
+  background: linear-gradient(145deg, #22463f, #193744);
+}
+
+.jaya-action,
+.jaya-action-details {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.jaya-action + .jaya-action {
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid #557d78;
+}
+
+.jaya-clues {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  list-style: none;
+  scroll-margin-block-start: var(--voyage-scroll-margin, 1rem);
+}
+
+.jaya-clues li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: #d3e2e8;
+}
+
+.jaya-clues svg {
+  flex: none;
+  margin-block-start: 0.08em;
+}
+
+.jaya-clues [data-acquired="true"] {
+  color: #a7e1d3;
+}
+
+.jaya-report {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.7rem;
+  border-inline-start: 2px solid #a7e1d3;
+  border-radius: 0.3rem;
+  background: #254c48;
+}

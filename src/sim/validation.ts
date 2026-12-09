@@ -1,9 +1,11 @@
 import { maxCareerPractice } from "./careers";
 import { contactServiceThreshold, maxContactTrust } from "./contacts";
 import {
+  alubarna,
   drumIsland,
   events,
   islands,
+  jaya,
   littleGarden,
   loguetown,
   nanohana,
@@ -270,11 +272,29 @@ function regionalMap(
   const nanohanaCharted = value?.nanohanaCharted === true;
   const alabastaPrepared =
     value?.alabastaRoute === "oases" || value?.alabastaRoute === "relays";
+  const jayaCharted = value?.jayaCharted === true;
+  const clues = value?.jayaClues;
+  let jayaStudies = 0;
+  if (clues !== undefined) {
+    if (!jayaCharted || !visited.includes(jaya.id) || !record(clues))
+      return false;
+    const observations = Object.entries(clues);
+    if (
+      observations.length === 0 ||
+      observations.some(
+        ([id, recorded]) =>
+          (id !== "currents" && id !== "witnesses") || recorded !== true,
+      )
+    )
+      return false;
+    jayaStudies = observations.length;
+  }
   const additionalPorts =
     Number(littleGardenCharted) +
     Number(drumCharted) +
     Number(nanohanaCharted) +
-    Number(alabastaPrepared);
+    Number(alabastaPrepared) +
+    Number(jayaCharted);
   const regionalPorts = value === undefined ? 0 : 2 + additionalPorts;
   const eastBlue = chart.slice(0, chart.length - regionalPorts);
   if (
@@ -294,7 +314,11 @@ function regionalMap(
   const firstGrandLinePort = visited.findIndex(isGrandLinePort);
   const passageOrigin = visited.indexOf(loguetown.id);
   const minimumTurns =
-    visited.length - 1 + Number(eastBlue.length === 6) + additionalPorts;
+    visited.length -
+    1 +
+    Number(eastBlue.length === 6) +
+    additionalPorts +
+    jayaStudies;
   if (
     !integer(
       value.logReadyAt,
@@ -336,7 +360,9 @@ function regionalMap(
     (value.nanohanaCharted === undefined ||
       (nanohanaCharted && drumCharted && visited.includes(drumIsland.id))) &&
     (value.alabastaRoute === undefined ||
-      (alabastaPrepared && nanohanaCharted && visited.includes(nanohana.id)))
+      (alabastaPrepared && nanohanaCharted && visited.includes(nanohana.id))) &&
+    (value.jayaCharted === undefined ||
+      (jayaCharted && alabastaPrepared && visited.includes(alubarna.id)))
   );
 }
 

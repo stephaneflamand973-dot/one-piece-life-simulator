@@ -2,6 +2,7 @@ import { awardCareerPractice } from "./careers";
 import {
   alubarna,
   drumIsland,
+  jaya,
   littleGarden,
   loguetown,
   nanohana,
@@ -27,6 +28,7 @@ export const grandLinePortIds: readonly string[] = [
   drumIsland.id,
   nanohana.id,
   alubarna.id,
+  jaya.id,
 ];
 const crossingEffects = { health: -6, morale: 6, reputation: 4 };
 
@@ -51,6 +53,8 @@ export function areGrandLineNeighbors(
   originId: string,
   destinationId: string,
 ): boolean {
+  if (originId === jaya.id) return destinationId === nanohana.id;
+  if (destinationId === jaya.id) return originId === nanohana.id;
   const originIndex = grandLinePortIds.indexOf(originId);
   const destinationIndex = grandLinePortIds.indexOf(destinationId);
   return (
@@ -105,6 +109,8 @@ export function getRegionPassageBlockReason(
     return "Relevez la route vers Nanohana à Drum.";
   if (destinationId === alubarna.id && !route.alabastaRoute)
     return "Préparez la route du désert à Nanohana.";
+  if (destinationId === jaya.id && !route.jayaCharted)
+    return "Relevez le cap vers Jaya à Nanohana après avoir visité Alubarna.";
   return null;
 }
 
