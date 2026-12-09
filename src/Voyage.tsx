@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CareerProgress } from "./CareerProgress";
 import { DawnGifts } from "./DawnGifts";
+import { GrandLinePassage } from "./GrandLinePassage";
 import { OnePieceAtlas } from "./OnePieceAtlas";
 import { PirateCareer } from "./PirateCareer";
 import { PortContacts } from "./PortContacts";
@@ -41,6 +42,7 @@ import {
   getCareerProgress,
   getEventChoiceForecast,
   getMarketQuotes,
+  getRegionalPorts,
   getTravelCost,
   getTravelForecast,
   isPirateCareer,
@@ -299,7 +301,8 @@ export function Voyage({
   const [feedback, setFeedback] = useState<TurnFeedback | null>(null);
   const recentEntry = state.journal[0];
   const location = state.islands.find((island) => island.id === state.location);
-  const destination = state.islands.find(
+  const regionalPorts = getRegionalPorts(state);
+  const destination = regionalPorts.find(
     (island) => island.id !== state.location,
   );
   const coastalForecast = destination
@@ -310,7 +313,9 @@ export function Voyage({
   const windDiscount = coastalForecast?.windDiscount ?? 0;
   const patrolChance = coastalForecast?.patrolChance ?? 0;
   const pirate = isPirateCareer(state.character.career);
-  const discoveries = state.visited.length;
+  const discoveries = regionalPorts.filter(({ id }) =>
+    state.visited.includes(id),
+  ).length;
   const career = getCareerProgress(state);
   const contractTarget = getActiveContract(state)?.contract.destinationId;
   const isDueling = state.pendingEvent?.id === "training-duel";
@@ -667,8 +672,13 @@ export function Voyage({
               Carte des îles
             </h2>
             <p className="voyage-chart-region">
-              <span>East Blue</span>
+              <span>
+                {state.grandLine ? "Grand Line · Paradis" : "East Blue"}
+              </span>
               <a href="#voyage-atlas-title">Atlas de One Piece</a>
+              <a href="#voyage-grand-line-title">
+                {state.grandLine ? "Log Pose" : "Reverse Mountain"}
+              </a>
             </p>
             <div className="voyage-coastal-cost" id="voyage-coastal-cost">
               <strong>Route côtière</strong>
@@ -690,7 +700,7 @@ export function Voyage({
             <p className="voyage-chart-progress">
               {discoveries}{" "}
               {discoveries === 1 ? "île découverte" : "îles découvertes"} sur{" "}
-              {state.islands.length}
+              {regionalPorts.length}
             </p>
             {passageBlock && (
               <p className="voyage-chart-reason" id="voyage-passage-block">
@@ -698,9 +708,9 @@ export function Voyage({
               </p>
             )}
           </div>
-          {state.islands.length ? (
+          {regionalPorts.length ? (
             <ul className="voyage-islands" role="list">
-              {state.islands.map((island) => {
+              {regionalPorts.map((island) => {
                 const current = island.id === state.location;
                 const visited = state.visited.includes(island.id);
                 const delivery = island.id === contractTarget;
@@ -814,6 +824,7 @@ export function Voyage({
           ) : (
             <p className="voyage-empty">Aucune destination disponible.</p>
           )}
+          <GrandLinePassage state={state} onChange={onChange} />
         </aside>
         <div className="voyage-atlas-panel">
           <OnePieceAtlas />

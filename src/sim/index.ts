@@ -10,6 +10,7 @@ import { awardCareerPractice } from "./careers";
 import { getActivityCost, hoursFor, resourceBlock } from "./costs";
 import { getDuelPreview, isDuelEvent, playDuelRound } from "./duels";
 import { consumeWindGift } from "./gifts";
+import { crossReverseMountain as enterGrandLine } from "./grand-line";
 import type {
   ActivityForecast,
   ActivityId,
@@ -54,6 +55,11 @@ export {
 export { getActivityCost, getTravelCost } from "./costs";
 export { getDuelPreview, playDuelRound, startDuel } from "./duels";
 export { attuneGift, getGiftPanel, invokeGift } from "./gifts";
+export {
+  chartLoguetown,
+  getGrandLineStatus,
+  getRegionalPorts,
+} from "./grand-line";
 export {
   getCargoLoad,
   getMarketBlockReason,
@@ -310,6 +316,13 @@ function travelEncounter(state: GameState, chance: number): GameState {
     return { ...next, pendingEvent: pending("marine-patrol") };
   }
   return encounter(next, chance);
+}
+
+export function crossReverseMountain(state: GameState): GameState {
+  const arrived = enterGrandLine(state);
+  return arrived === state
+    ? state
+    : travelEncounter(arrived, travelEventChance(state, 0));
 }
 
 function activityEffects(

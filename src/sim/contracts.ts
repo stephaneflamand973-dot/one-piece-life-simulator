@@ -1,8 +1,11 @@
 import { awardCareerPractice } from "./careers";
 import { getTravelCost } from "./costs";
+import { getRegionalPorts, getRegionPassageBlockReason } from "./grand-line";
 import type { ActivePortContract, GameState, PortContract } from "./model";
 import { hashSeed, randomStep } from "./random";
-import { advanceTurn } from "./turn";
+import { advanceTurn, portClock } from "./turn";
+
+export { portClock } from "./turn";
 
 const offerRotationHours = 48;
 export const contractActionHours = 1;
@@ -22,10 +25,6 @@ export const contractLimits = {
   coins: [22, 35],
   reputation: [3, 6],
 } as const;
-
-export function portClock(day: number, hour: number): number {
-  return (day - 1) * 24 + hour;
-}
 
 export function portContractId(
   originId: string,
@@ -60,7 +59,10 @@ export function getPortContracts(state: GameState): PortContract[] {
     return Math.floor(roll.value * size);
   }
 
-  const destinations = state.islands.filter((island) => island.id !== originId);
+  const destinations = getRegionalPorts(state).filter(
+    ({ id }) =>
+      id !== originId && getRegionPassageBlockReason(state, id) === null,
+  );
   const goods = [...cargoes];
   const passage = getTravelCost(state);
 

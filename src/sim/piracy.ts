@@ -60,6 +60,8 @@ const portRecruits: Readonly<Record<string, PirateMember>> = {
   "pinacle-verre": { name: "Lison", role: "Cartographe" },
   "relais-souffle": { name: "Nahla", role: "Voilière" },
   loguetown: { name: "Ivo", role: "Timonnier" },
+  "twin-cape": { name: "Noa", role: "Éclaireuse" },
+  "whisky-peak": { name: "Azel", role: "Intendante" },
 };
 
 const formatBounty = new Intl.NumberFormat("fr");

@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.10.0
+
+Le 9 décembre 2026, 79 tests Vitest et 70 exécutions Playwright ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi. Les nouveaux tests couvrent le relevé de Loguetown, le passage à sens unique, le fret actif, les prévisions de traversée, le réglage du Log Pose, la reprise des sauvegardes et les offres limitées aux routes ouvertes. Les scénarios Playwright ont exercé le parcours civil jusqu’à Whisky Peak et le blocage de la route quand un Pirate transporte encore un fret d’East Blue.
+
+Le build GitHub Pages servi localement dans Chromium au profil iPhone SE (320 × 568) a repris un équipage Pirate 0.9.0 avec une prime d’un million. Le passage s’est terminé au Cap des Jumeaux. Le calibrage a survécu au rechargement, puis un nouveau fret a été livré à Whisky Peak. Le retour balisé au Cap était disponible. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+`grand_line_engine` et `grand_line_engine/grand_line_unit` ont travaillé sur la transition et ses tests. `grand_line_ui` a livré le panneau et son contrôle tactile, `grand_line_trade` a intégré le fret et les marchés, `grand_line_qa` a exercé les parcours Playwright et `grand_line_baseline` a exporté la partie Pirate 0.9.0. La conversation principale a assemblé les modules et vérifié la migration sur le build de production.
+
 ## Validation de la 0.9.0
 
 Le 9 décembre 2026, 71 tests Vitest et 66 exécutions Playwright ont réussi. Les nouveaux cas couvrent la fondation, le recrutement, les deux expéditions, la prime, le quota, la Marine, la génération de Loguetown et la validation des noms et des sauvegardes. Playwright a exercé la carrière Pirate, une patrouille sauvegardée et l’accès à l’atlas avec un Cartographe.

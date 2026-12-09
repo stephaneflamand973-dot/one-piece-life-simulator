@@ -1,0 +1,192 @@
+import { awardCareerPractice } from "./careers";
+import { loguetown, twinCape, whiskyPeak } from "./content";
+import { energyFor, hoursFor, resourceBlock } from "./costs";
+import { consumeWindGift, getWindGiftDiscount } from "./gifts";
+import type {
+  ActionCost,
+  ActivityForecastEffect,
+  GameState,
+  Island,
+} from "./model";
+import { advanceTurn, portClock, statForecast, statsAfterCost } from "./turn";
+
+export const logPoseCalibrationHours = 6;
+const crossingEffects = { health: -6, morale: 6, reputation: 4 };
+
+interface PassageForecast {
+  cost: ActionCost;
+  blockReason: string | null;
+}
+
+interface GrandLineStatus {
+  region: "east-blue" | "grand-line";
+  stage: "chart" | "to-loguetown" | "cross" | "calibrating" | "ready";
+  chart: PassageForecast | null;
+  crossing: (PassageForecast & { effects: ActivityForecastEffect[] }) | null;
+  logPose: { hoursRemaining: number } | null;
+}
+
+export function isGrandLinePort(id: string): boolean {
+  return id === twinCape.id || id === whiskyPeak.id;
+}
+
+export function getRegionalPorts(state: GameState): Island[] {
+  return state.islands.filter(
+    ({ id }) => isGrandLinePort(id) === Boolean(state.grandLine),
+  );
+}
+
+function hoursUntilLogPoseReady(state: GameState): number {
+  if (!state.grandLine) return 0;
+  return Math.max(
+    0,
+    state.grandLine.logReadyAt - portClock(state.day, state.hour),
+  );
+}
+
+export function getRegionPassageBlockReason(
+  state: GameState,
+  destinationId: string,
+): string | null {
+  if (state.grandLine && !isGrandLinePort(destinationId))
+    return "Le passage de Reverse Mountain est à sens unique. East Blue reste derrière vous.";
+  if (!state.grandLine && isGrandLinePort(destinationId))
+    return "Franchissez Reverse Mountain pour entrer sur Grand Line.";
+  if (destinationId === whiskyPeak.id && hoursUntilLogPoseReady(state) > 0)
+    return "Le Log Pose se règle encore au Cap des Jumeaux.";
+  return null;
+}
+
+function hasLoguetown(state: GameState): boolean {
+  return state.islands.some(({ id }) => id === loguetown.id);
+}
+
+function chartPlan(state: GameState): PassageForecast {
+  const cost = { hours: hoursFor(state, 1), coins: 0, energy: 0 };
+  if (hasLoguetown(state))
+    return {
+      cost,
+      blockReason: "La route de Loguetown figure déjà sur la carte.",
+    };
+  if (state.pendingEvent)
+    return { cost, blockReason: "Terminez la rencontre en cours." };
+  if (state.visited.length < 2)
+    return {
+      cost,
+      blockReason: "Découvrez deux îles pour relever la route de Loguetown.",
+    };
+  return { cost, blockReason: null };
+}
+
+function crossingBlock(
+  state: GameState,
+  cost: ActionCost,
+  logReadyAt: number,
+): string | null {
+  if (state.grandLine || state.location !== loguetown.id)
+    return "Le passage vers Reverse Mountain part de Loguetown.";
+  if (state.pendingEvent) return "Terminez la rencontre en cours.";
+  if (state.contractBook?.active)
+    return "Livrez ou abandonnez le fret en cours avant de quitter East Blue.";
+  if (state.stats.health < 12)
+    return "Santé trop faible pour franchir Reverse Mountain. Prenez du repos.";
+  if (!Number.isSafeInteger(logReadyAt))
+    return "L’horloge ne permet plus de prévoir ce passage.";
+  return resourceBlock(state, cost);
+}
+
+function crossingPlan(state: GameState) {
+  const windDiscount = getWindGiftDiscount(state);
+  const cost = {
+    hours: hoursFor(state, 8),
+    energy: energyFor(state, 28) - windDiscount,
+    coins: 15,
+  };
+  const logReadyAt =
+    portClock(state.day, state.hour) + cost.hours + logPoseCalibrationHours;
+  return {
+    cost,
+    blockReason: crossingBlock(state, cost, logReadyAt),
+    effects: statForecast(
+      state.stats,
+      statsAfterCost(state.stats, cost, crossingEffects),
+    ),
+    windDiscount,
+    logReadyAt,
+  };
+}
+
+export function getGrandLineStatus(state: GameState): GrandLineStatus {
+  if (state.grandLine) {
+    const hoursRemaining = hoursUntilLogPoseReady(state);
+    return {
+      region: "grand-line",
+      stage: hoursRemaining > 0 ? "calibrating" : "ready",
+      chart: null,
+      crossing: null,
+      logPose: { hoursRemaining },
+    };
+  }
+  if (!hasLoguetown(state))
+    return {
+      region: "east-blue",
+      stage: "chart",
+      chart: chartPlan(state),
+      crossing: null,
+      logPose: null,
+    };
+  if (state.location === loguetown.id) {
+    const { cost, blockReason, effects } = crossingPlan(state);
+    return {
+      region: "east-blue",
+      stage: "cross",
+      chart: null,
+      crossing: { cost, blockReason, effects },
+      logPose: null,
+    };
+  }
+  return {
+    region: "east-blue",
+    stage: "to-loguetown",
+    chart: null,
+    crossing: null,
+    logPose: null,
+  };
+}
+
+export function chartLoguetown(state: GameState): GameState {
+  const { cost, blockReason } = chartPlan(state);
+  if (blockReason) return state;
+  return advanceTurn(
+    { ...state, islands: [...state.islands, loguetown] },
+    cost,
+    {},
+    "Route de Loguetown relevée",
+    "Les cartes du port vous indiquent une route vers Loguetown, dernière escale avant Reverse Mountain.",
+  );
+}
+
+export function crossReverseMountain(state: GameState): GameState {
+  const { cost, blockReason, windDiscount, logReadyAt } = crossingPlan(state);
+  if (blockReason) return state;
+  const departure = windDiscount > 0 ? consumeWindGift(state) : state;
+  const arrival = awardCareerPractice(
+    {
+      ...departure,
+      location: twinCape.id,
+      islands: [...departure.islands, twinCape, whiskyPeak],
+      visited: [...departure.visited, twinCape.id],
+      grandLine: { logReadyAt },
+    },
+    "first-visit",
+  );
+  const windNote =
+    windDiscount > 0 ? " Le Souffle des alizés allège la traversée." : "";
+  return advanceTurn(
+    arrival,
+    cost,
+    crossingEffects,
+    "Passage de Reverse Mountain",
+    `Les courants de Reverse Mountain vous emportent vers le Cap des Jumeaux. Au phare, vous obtenez un Log Pose qui commence à se régler.${windNote}`,
+  );
+}

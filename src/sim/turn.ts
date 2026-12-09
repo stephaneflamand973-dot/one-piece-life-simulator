@@ -6,6 +6,10 @@ import type {
   Stats,
 } from "./model";
 
+export function portClock(day: number, hour: number): number {
+  return (day - 1) * 24 + hour;
+}
+
 export function changeStats(stats: Stats, effects: Partial<Stats>): Stats {
   const next = { ...stats };
   for (const key of Object.keys(statNames) as (keyof Stats)[]) {

@@ -1,6 +1,6 @@
 # ONE PIECE — LIFE SIMULATOR
 
-Sandbox RPG maritime en français pour navigateur. Créez un personnage et tracez votre route dans East Blue, une mer de One Piece. Port-Écume, les équipages et les expéditions du jeu prolongent cet univers avec des lieux et des histoires originaux.
+Sandbox RPG maritime en français pour navigateur. Créez un personnage et tracez votre route dans East Blue puis Grand Line, deux régions de One Piece. Port-Écume, les équipages et les expéditions du jeu prolongent cet univers avec des lieux et des histoires originaux.
 
 ## Jouer
 
@@ -22,6 +22,8 @@ Ouvrez **Marché du port** pour acheter et revendre des marchandises. Comparez l
 Depuis **Activités**, ouvrez **Carrière**. Les actions liées à votre métier font avancer votre pratique. Le rang Confirmé débloque une spécialité dont le jeu affiche le temps, le coût et les effets avant exécution. [Guide des carrières](docs/careers.md)
 
 Choisissez **Pirate** à la création, puis ouvrez **Activités → Pavillon** pour nommer votre équipage et votre navire. Recrutez dans les ports et choisissez entre chercher un trésor et défier un équipage rival. Ces expéditions font monter votre prime de la Marine. Loguetown figure sur la carte des nouvelles parties Pirate, et l’**Atlas de One Piece** est accessible depuis la carte de toute partie. [Intégration de l’univers](docs/one-piece-universe.md)
+
+Dans **Carte → Reverse Mountain**, relevez la route de Loguetown si elle manque. À Loguetown, terminez votre fret et préparez le passage à sens unique vers Grand Line. Le **Log Pose** se règle en six heures de jeu au Cap des Jumeaux, puis permet de rejoindre **Whisky Peak**.
 
 Depuis **Activités**, ouvrez **Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
 

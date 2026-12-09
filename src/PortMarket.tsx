@@ -18,6 +18,10 @@ import {
   type MarketGoodId,
   type MarketQuote,
 } from "./sim";
+import {
+  getRegionalPorts,
+  getRegionPassageBlockReason,
+} from "./sim/grand-line";
 import "./port-market.css";
 
 type MarketAction = "buy" | "sell";
@@ -47,9 +51,13 @@ function MarketRouteComparison({
   const crossing = getTravelCost(state);
   const carried = quantity !== null && quantity <= quote.quantity;
   const baseline = carried ? quote.sell : quote.buy;
-  const routes = state.islands
+  const routes = getRegionalPorts(state)
     .flatMap((island) => {
-      if (island.id === state.location) return [];
+      if (
+        island.id === state.location ||
+        getRegionPassageBlockReason(state, island.id) !== null
+      )
+        return [];
       const remote = getMarketQuotes(state, island.id).find(
         ({ id }) => id === quote.id,
       );

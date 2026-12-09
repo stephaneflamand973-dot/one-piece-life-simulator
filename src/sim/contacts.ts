@@ -149,6 +149,22 @@ const profiles: Partial<Record<string, ContactProfile>> = {
     help: "Vous pliez les grandes toiles avec Lise avant la fermeture de l’atelier.",
     service: "advice",
   },
+  "twin-cape": {
+    name: "Mina",
+    role: "Intendante du phare",
+    description:
+      "Mina prépare les provisions pour les équipages qui attendent que leur Log Pose se règle.",
+    help: "Vous aidez Mina à porter les paniers depuis le débarcadère.",
+    service: "meal",
+  },
+  "whisky-peak": {
+    name: "Dario",
+    role: "Herboriste de Cactus Island",
+    description:
+      "Dario tient un dispensaire près du marché, à l’abri des vents du Paradis.",
+    help: "Vous aidez Dario à ranger les remèdes livrés au dispensaire.",
+    service: "care",
+  },
 };
 
 const fallback: ContactProfile = {

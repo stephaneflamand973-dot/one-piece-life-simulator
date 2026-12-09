@@ -118,6 +118,10 @@ export interface PiracyState {
   lastExpeditionDay?: number;
 }
 
+export interface GrandLineState {
+  logReadyAt: number;
+}
+
 export interface GameState {
   world: WorldConfig;
   character: Character;
@@ -138,6 +142,7 @@ export interface GameState {
   lastDuelDay?: number;
   gift?: GiftState;
   piracy?: PiracyState;
+  grandLine?: GrandLineState;
 }
 
 export interface ActionCost {

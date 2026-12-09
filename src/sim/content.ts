@@ -14,6 +14,20 @@ export const loguetown: Island = {
     "Un grand port d’East Blue avant l’entrée de Grand Line. Sa place garde le souvenir de la fin de Gol D. Roger, le Roi des Pirates.",
 };
 
+export const twinCape: Island = {
+  id: "twin-cape",
+  name: "Cap des Jumeaux",
+  description:
+    "Au pied de Reverse Mountain, le phare marque le début des routes de Grand Line. Les équipages y laissent leur Log Pose prendre le cap.",
+};
+
+export const whiskyPeak: Island = {
+  id: "whisky-peak",
+  name: "Whisky Peak",
+  description:
+    "Une ville portuaire de Cactus Island, au pied de reliefs en forme de cactus. Les nouveaux équipages y échangent leurs premières nouvelles du Paradis.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",

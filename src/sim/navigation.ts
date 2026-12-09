@@ -1,5 +1,6 @@
 import { getTravelCost, hoursFor, resourceBlock } from "./costs";
 import { getWindGiftDiscount } from "./gifts";
+import { getRegionPassageBlockReason } from "./grand-line";
 import type {
   ActionCost,
   GameState,
@@ -66,7 +67,9 @@ function blockReason(
     return "Prenez d'abord une décision sur l'événement en cours.";
   if (state.stats.health < 12)
     return "Santé trop faible pour voyager. Prenez du repos.";
-  return resourceBlock(state, cost);
+  return (
+    getRegionPassageBlockReason(state, island.id) ?? resourceBlock(state, cost)
+  );
 }
 
 export function getTravelPlan(

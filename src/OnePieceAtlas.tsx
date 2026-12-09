@@ -28,6 +28,11 @@ const chapters = [
         description:
           "Les courants de Reverse Mountain mènent au Paradis, la première moitié de Grand Line. Au-delà de Red Line s’étend le Nouveau Monde.",
       },
+      {
+        name: "Reverse Mountain",
+        description:
+          "Les courants convergent vers un canal de Red Line. Dans le carnet, relevez sa route via Loguetown pour rejoindre le Cap des Jumeaux. Le passage est à sens unique.",
+      },
     ],
   },
   {
@@ -37,7 +42,12 @@ const chapters = [
       {
         name: "Loguetown",
         description:
-          "Une ville d’East Blue liée à Gol D. Roger, sur la route qui mène vers Grand Line. Elle figure sur la carte des nouvelles parties Pirate.",
+          "Une ville d’East Blue liée à Gol D. Roger, sur la route qui mène vers Grand Line. Elle figure sur la carte des nouvelles parties Pirate. Les autres équipages peuvent relever sa route après une première nouvelle escale.",
+      },
+      {
+        name: "Cap des Jumeaux et Whisky Peak",
+        description:
+          "Deux escales jouables du Paradis. Le phare du cap marque le début de Grand Line. Une fois le Log Pose réglé, il guide vers Whisky Peak sur Cactus Island.",
       },
       {
         name: "Port-Écume",
@@ -94,7 +104,7 @@ const chapters = [
       {
         name: "Log Pose",
         description:
-          "Ce compas se règle sur les champs magnétiques des îles de Grand Line et aide à trouver la prochaine escale.",
+          "Ce compas se règle sur les champs magnétiques des îles de Grand Line. Le réglage au Cap des Jumeaux prend six heures de jeu et ouvre la route vers Whisky Peak.",
       },
       {
         name: "Ponéglyphes et One Piece",

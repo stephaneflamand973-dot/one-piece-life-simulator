@@ -43,3 +43,7 @@ Port-Écume compte comme première île. Une escale sur une autre île ouvre les
 ## ADR-011 · Carrière Pirate et navigation à East Blue
 
 Le pavillon est une progression optionnelle de la carrière Pirate. Les expéditions augmentent une prime qui sert à calculer le risque de patrouille à la prochaine traversée. La prime est séparée des ressources de la bourse. Le moteur vérifie l’équipage, les dates et le montant à l’import. Une rencontre de patrouille utilise le même calendrier que les autres événements. Loguetown occupe une place fixe dans la génération des nouvelles parties Pirate pour les ancrer dans East Blue. Les cartes des parties existantes sont conservées pour préserver les contrats et les escales déjà jouées. [Intégration de l’univers](one-piece-universe.md)
+
+## ADR-012 · Passage régional et Log Pose
+
+Le relevé de Loguetown ajoute cette escale à la carte existante sans déplacer de port. L’entrée dans Grand Line est possible depuis Loguetown après confirmation. Le passage est à sens unique et exige de libérer le fret, puisque sa destination pourrait rester en East Blue. Au Cap des Jumeaux, le Log Pose se règle d’après l’heure d’arrivée et le calendrier de la partie. Les ports de Grand Line sont ajoutés en fin de carte pour préserver les indices de marché existants. L’horloge du Log Pose et les ports visités sont conservés dans la sauvegarde. La liaison balisée Whisky Peak–Cap permet le commerce des deux côtés du premier tronçon.

@@ -1,0 +1,133 @@
+.grand-line-passage {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  margin-block: 0.85rem;
+  padding: clamp(0.65rem, 3vw, 0.95rem);
+  border: 1px solid #6c837f;
+  border-radius: 0.7rem;
+  background: #193744;
+  color: #f6f0e2;
+  overflow-wrap: anywhere;
+}
+
+.grand-line-passage h3,
+.grand-line-passage h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  scroll-margin-block-start: var(--voyage-scroll-margin, 1rem);
+}
+
+.grand-line-passage h3 svg,
+.grand-line-passage h4 svg {
+  flex: none;
+  color: #eed29b;
+}
+
+.grand-line-passage .grand-line-log-pose {
+  font-size: 0.88rem;
+}
+
+.grand-line-passage p {
+  margin: 0;
+  color: #d3e2e8;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.grand-line-passage .grand-line-values,
+.grand-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+}
+
+.grand-line-values span,
+.grand-line-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.grand-line-values svg,
+.grand-line-link svg {
+  flex: none;
+}
+
+.grand-line-passage .grand-line-values {
+  color: #eed9b0;
+}
+
+.grand-line-passage .grand-line-effects {
+  margin-block-start: 0.25rem;
+  color: #a7e1d3;
+}
+
+.grand-line-effects [data-loss="true"],
+.grand-line-passage .grand-line-reason {
+  color: #ffd2be;
+}
+
+.grand-line-passage .grand-line-reason {
+  margin-block-start: 0.35rem;
+}
+
+.grand-line-button,
+.grand-line-link {
+  justify-self: start;
+  max-width: 100%;
+  min-height: 44px;
+  color: #ffe2aa;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 720;
+  line-height: 1.35;
+  text-align: left;
+  scroll-margin-block-start: var(--voyage-scroll-margin, 1rem);
+}
+
+.grand-line-button {
+  padding: 0.42rem 0.65rem;
+  border: 1px solid #a48b62;
+  border-radius: 0.5rem;
+  background: #244b59;
+  cursor: pointer;
+}
+
+.grand-line-button:disabled {
+  border-color: #7a8b94;
+  background: #233f4b;
+  color: #d0dde0;
+  cursor: not-allowed;
+}
+
+.grand-line-button:enabled:hover {
+  background: #315e6e;
+}
+
+.grand-line-link {
+  text-underline-offset: 0.2em;
+}
+
+.grand-line-confirmation {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border: 1px solid #a48b62;
+  border-radius: 0.55rem;
+  background: #15303f;
+}
+
+.grand-line-button.grand-line-confirm {
+  border-color: #ffe2aa;
+  background: #ffe2aa;
+  color: #142f3e;
+}
+
+.grand-line-button.grand-line-confirm:hover {
+  background: #ffebc5;
+}

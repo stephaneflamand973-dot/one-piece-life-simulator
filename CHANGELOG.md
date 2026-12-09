@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.10.0 · 9 décembre 2026
+
+- Route de Loguetown accessible à toutes les carrières après une première nouvelle escale.
+- Passage à sens unique de Reverse Mountain et premiers ports jouables de Grand Line, le Cap des Jumeaux et Whisky Peak.
+- Log Pose réglé en six heures de jeu. Cartes, offres de fret et comparaisons de marché suivent la région et les routes ouvertes.
+
 ## 0.9.0 · 9 décembre 2026
 
 - Carrière Pirate, pavillon à nommer, navire, recrutement dans les ports et deux types d’expéditions.

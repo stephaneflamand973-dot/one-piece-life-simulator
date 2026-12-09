@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getRouteDeliveryStatus } from "./contracts";
+import { crossReverseMountain } from "./grand-line";
 import {
   abandonContract,
   deliverContract,
@@ -158,6 +159,30 @@ describe("contrats de fret", () => {
     expect(getRouteDeliveryStatus(beforeDeadline, offer.destinationId, 5)).toBe(
       "late",
     );
+  });
+
+  it("propose seulement le fret de Grand Line après le réglage du Log Pose", () => {
+    const pirate = startGame(world, { ...character, career: "Pirate" });
+    const loguetown = settle(travel(pirate, "loguetown"));
+    const cape = crossReverseMountain(loguetown);
+    expect(cape.location).toBe("twin-cape");
+    expect(getPortContracts(cape)).toEqual([]);
+
+    const ready = performActivity(cape, "rest");
+    const offers = getPortContracts(ready);
+    expect(offers).toHaveLength(1);
+    expect(offers[0]).toMatchObject({
+      originId: "twin-cape",
+      destinationId: "whisky-peak",
+    });
+
+    const accepted = takeContract(ready, offers[0].id);
+    expect(isGameState(accepted)).toBe(true);
+    const arrived = settle(travel(accepted, "whisky-peak"));
+    const delivered = deliverContract(arrived);
+    expect(getCompletedContracts(delivered)).toBe(1);
+    expect(getPortContracts(delivered)).toHaveLength(1);
+    expect(getPortContracts(delivered)[0].destinationId).toBe("twin-cape");
   });
 
   it("bloque une offre hors budget et attend une décision avant la paperasse", () => {

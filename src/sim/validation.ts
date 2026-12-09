@@ -1,14 +1,21 @@
 import { maxCareerPractice } from "./careers";
 import { contactServiceThreshold, maxContactTrust } from "./contacts";
-import { events, islands, loguetown, startingIsland } from "./content";
+import {
+  events,
+  islands,
+  loguetown,
+  startingIsland,
+  twinCape,
+  whiskyPeak,
+} from "./content";
 import {
   contractActionHours,
   contractLimits,
-  portClock,
   portContractId,
 } from "./contracts";
 import { duelDefinition, duelRounds } from "./duels";
 import { isGiftId, requiredGiftDiscoveries } from "./gifts";
+import { isGrandLinePort, logPoseCalibrationHours } from "./grand-line";
 import { isMarketGoodId, marketCapacity } from "./market";
 import { maxCoins, maxJournalEntries, statNames } from "./model";
 import type {
@@ -25,6 +32,7 @@ import {
   normalizePirateName,
   pirateNoticeBounty,
 } from "./piracy";
+import { portClock } from "./turn";
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -93,6 +101,8 @@ function stats(value: unknown): boolean {
 const islandIds = new Set([
   startingIsland.id,
   loguetown.id,
+  twinCape.id,
+  whiskyPeak.id,
   ...islands.map(({ id }) => id),
 ]);
 
@@ -197,6 +207,7 @@ function contracts(
   value: unknown,
   islands: ReadonlySet<string>,
   visited: readonly string[],
+  location: string,
   turn: number,
   hour: number,
 ): boolean {
@@ -219,7 +230,9 @@ function contracts(
     !visited.includes(originId) ||
     typeof destinationId !== "string" ||
     !islands.has(destinationId) ||
-    destinationId === originId
+    destinationId === originId ||
+    isGrandLinePort(originId) !== isGrandLinePort(location) ||
+    isGrandLinePort(destinationId) !== isGrandLinePort(location)
   ) {
     return false;
   }
@@ -230,6 +243,50 @@ function contracts(
     signedAt <= hour &&
     contract.id ===
       portContractId(originId, destinationId, signedAt - contractActionHours)
+  );
+}
+
+function regionalMap(
+  value: unknown,
+  chart: readonly Island[],
+  visited: readonly string[],
+  location: string,
+  hour: number,
+  turn: number,
+): boolean {
+  const eastBlue = value === undefined ? chart : chart.slice(0, -2);
+  if (
+    (eastBlue.length !== 5 && eastBlue.length !== 6) ||
+    eastBlue.some(({ id }) => isGrandLinePort(id))
+  )
+    return false;
+  if (
+    eastBlue.length === 6 &&
+    (eastBlue.at(-1)?.id !== loguetown.id ||
+      visited.length < 2 ||
+      turn < visited.length)
+  )
+    return false;
+  if (value === undefined) return true;
+
+  const firstGrandLinePort = visited.findIndex(isGrandLinePort);
+  const passageOrigin = visited.indexOf(loguetown.id);
+  return (
+    record(value) &&
+    integer(
+      value.logReadyAt,
+      8 + logPoseCalibrationHours,
+      hour + logPoseCalibrationHours,
+    ) &&
+    isGrandLinePort(location) &&
+    chart.at(-2)?.id === twinCape.id &&
+    chart.at(-1)?.id === whiskyPeak.id &&
+    passageOrigin >= 1 &&
+    passageOrigin < firstGrandLinePort &&
+    visited[firstGrandLinePort] === twinCape.id &&
+    visited.slice(firstGrandLinePort).every(isGrandLinePort) &&
+    turn >= visited.length - 1 &&
+    (!visited.includes(whiskyPeak.id) || hour >= value.logReadyAt)
   );
 }
 
@@ -364,13 +421,19 @@ export function isGameState(value: unknown): value is GameState {
 
   if (
     !Array.isArray(value.islands) ||
-    value.islands.length !== 5 ||
+    value.islands.length < 5 ||
+    value.islands.length > 8 ||
     !value.islands.every(island)
   )
     return false;
   const ids = new Set(value.islands.map(({ id }) => id));
-  if (ids.size !== 5 || value.islands[0].id !== startingIsland.id) return false;
+  if (
+    ids.size !== value.islands.length ||
+    value.islands[0].id !== startingIsland.id
+  )
+    return false;
 
+  const hour = portClock(value.day, value.hour);
   return (
     typeof value.location === "string" &&
     Array.isArray(value.visited) &&
@@ -379,6 +442,14 @@ export function isGameState(value: unknown): value is GameState {
     new Set(value.visited).size === value.visited.length &&
     value.visited.every(
       (id: unknown) => typeof id === "string" && ids.has(id),
+    ) &&
+    regionalMap(
+      value.grandLine,
+      value.islands,
+      value.visited,
+      value.location,
+      hour,
+      value.turn,
     ) &&
     gift(value.gift, value.visited.length, value.day, value.turn) &&
     portRelations(value.portRelations, value.visited, value.day, value.turn) &&
@@ -394,8 +465,9 @@ export function isGameState(value: unknown): value is GameState {
       value.contractBook,
       ids,
       value.visited,
+      value.location,
       value.turn,
-      portClock(value.day, value.hour),
+      hour,
     )
   );
 }
