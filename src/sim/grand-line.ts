@@ -1,8 +1,10 @@
 import { awardCareerPractice } from "./careers";
 import {
+  alubarna,
   drumIsland,
   littleGarden,
   loguetown,
+  nanohana,
   twinCape,
   whiskyPeak,
 } from "./content";
@@ -23,6 +25,8 @@ export const grandLinePortIds: readonly string[] = [
   whiskyPeak.id,
   littleGarden.id,
   drumIsland.id,
+  nanohana.id,
+  alubarna.id,
 ];
 const crossingEffects = { health: -6, morale: 6, reputation: 4 };
 
@@ -97,6 +101,10 @@ export function getRegionPassageBlockReason(
   }
   if (destinationId === drumIsland.id && !route.drumCharted)
     return "Obtenez l’Eternal Pose de Drum à Little Garden.";
+  if (destinationId === nanohana.id && !route.nanohanaCharted)
+    return "Relevez la route vers Nanohana à Drum.";
+  if (destinationId === alubarna.id && !route.alabastaRoute)
+    return "Préparez la route du désert à Nanohana.";
   return null;
 }
 

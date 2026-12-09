@@ -3,6 +3,7 @@ import {
   ArrowDownToLine,
   ArrowUpFromLine,
   MapPin,
+  Route,
   Scale,
   Ship,
 } from "lucide-react";
@@ -18,6 +19,7 @@ import {
   type MarketGoodId,
   type MarketQuote,
 } from "./sim";
+import { getCaravanForecast } from "./sim/alabasta";
 import {
   getRegionalPorts,
   getRegionPassageBlockReason,
@@ -48,9 +50,13 @@ function MarketRouteComparison({
   quantity: number | null;
   buyReason: string | null;
 }) {
-  const crossing = getTravelCost(state);
+  const seaPassage = getTravelCost(state);
   const carried = quantity !== null && quantity <= quote.quantity;
   const baseline = carried ? quote.sell : quote.buy;
+  const caravanDeparture =
+    !carried && quantity !== null && !buyReason
+      ? tradeMarket(state, "buy", quote.id, quantity)
+      : state;
   const routes = getRegionalPorts(state)
     .flatMap((island) => {
       if (
@@ -62,14 +68,18 @@ function MarketRouteComparison({
         ({ id }) => id === quote.id,
       );
       if (!remote) return [];
+      const caravan = getCaravanForecast(caravanDeparture, island.id);
+      const passage = caravan?.cost ?? seaPassage;
       return [
         {
           island,
+          caravan,
+          passage,
           sell: remote.sell,
           margin:
             quantity === null
               ? null
-              : (remote.sell - baseline) * quantity - crossing.coins,
+              : (remote.sell - baseline) * quantity - passage.coins,
         },
       ];
     })
@@ -80,12 +90,19 @@ function MarketRouteComparison({
   if (routes.length === 0) return null;
 
   const best = routes[0];
+  const mixedRoutes = routes.some(
+    (route) => Boolean(route.caravan) !== Boolean(best.caravan),
+  );
+  const PassageIcon = best.caravan ? Route : Ship;
   const positiveMargin =
     best.margin !== null && best.margin > 0 ? best.margin : null;
-  const passageReason = travelBlockReason(state, best.island.id);
+  const passageReason = best.caravan
+    ? best.caravan.blockReason
+    : travelBlockReason(state, best.island.id);
   let departureReason = carried ? passageReason : buyReason || passageReason;
-  if (!departureReason && !carried && quantity !== null) {
-    const shortage = quote.buy * quantity + crossing.coins - state.stats.coins;
+  if (!best.caravan && !departureReason && !carried && quantity !== null) {
+    const shortage =
+      quote.buy * quantity + best.passage.coins - state.stats.coins;
     if (shortage > 0) {
       departureReason = `Prévoyez ${formatPieces(shortage)} de plus pour acheter et partir.`;
     }
@@ -102,13 +119,15 @@ function MarketRouteComparison({
           ? "Gain par rapport à une vente ici, après le prix d’un aller simple."
           : "La marge compte l’achat ici et un aller simple avant événements."}
       </p>
-      <p className="port-market-crossing">
-        <Ship size={15} aria-hidden="true" />
-        <span>
-          Traversée · {crossing.hours} h · {crossing.energy} énergie ·{" "}
-          {formatPieces(crossing.coins)}
-        </span>
-      </p>
+      {!mixedRoutes && (
+        <p className="port-market-crossing">
+          <PassageIcon size={15} aria-hidden="true" />
+          <span>
+            {best.caravan ? "Caravane" : "Traversée"} · {best.passage.hours} h ·{" "}
+            {best.passage.energy} énergie · {formatPieces(best.passage.coins)}
+          </span>
+        </p>
+      )}
       {positiveMargin !== null && (
         <div className="port-market-recommendation">
           <strong>
@@ -135,11 +154,12 @@ function MarketRouteComparison({
           <tr>
             <th scope="col">Port</th>
             <th scope="col">Vente à l’unité</th>
-            <th scope="col">Marge après traversée</th>
+            <th scope="col">Marge après trajet</th>
+            {mixedRoutes && <th scope="col">Trajet</th>}
           </tr>
         </thead>
         <tbody>
-          {routes.map(({ island, sell, margin }) => (
+          {routes.map(({ island, caravan, passage, sell, margin }) => (
             <tr key={island.id}>
               <th scope="row">{island.name}</th>
               <td>{formatPieces(sell)}</td>
@@ -154,6 +174,12 @@ function MarketRouteComparison({
               >
                 {margin === null ? "—" : `${formatDelta.format(margin)} pièces`}
               </td>
+              {mixedRoutes && (
+                <td>
+                  {caravan ? "Caravane" : "Traversée"} · {passage.hours} h<br />
+                  {formatPieces(passage.coins)}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

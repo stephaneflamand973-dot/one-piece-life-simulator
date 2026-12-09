@@ -19,6 +19,7 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | PIRATE-01 | Ajouter la carrière Pirate, Loguetown et l’atlas de One Piece.  | Création, équipage, expéditions, prime, patrouille et carte.      | Vérifier les coûts, l’ascension, la Marine, la navigation et la reprise d’une ancienne carte.                                                      |
 | LINE-01   | Ouvrir Reverse Mountain et la première liaison de Grand Line.   | Carte, Log Pose, sauvegarde, fret et marché.                      | Vérifier les coûts, l’annonce de l’aller simple, le fret bloquant, le réglage et l’arrivée à Whisky Peak.                                          |
 | LINE-02   | Ouvrir les liaisons vers Little Garden et Drum.                 | Carte, Log Pose, Eternal Pose, exploration en hiver.              | Vérifier le réglage, la mission, le fret contigu, le froid et la reprise d’une partie 0.10.0.                                                      |
+| LINE-03   | Ouvrir Nanohana et la route terrestre d’Alubarna.               | Carte, caravane, chaleur, contacts, fret, marché et sauvegarde.   | Vérifier les deux préparatifs, les coûts avant et après le départ, les délais de fret et la reprise d’une partie 0.11.0.                           |
 
 ## Format pour les nouvelles missions
 

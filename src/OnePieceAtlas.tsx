@@ -55,6 +55,11 @@ const chapters = [
           "Little Garden conserve une faune préhistorique. Drum est une île hivernale connue pour la médecine. Dans cette aventure, une mission dans la jungle permet d’obtenir un Eternal Pose vers Drum.",
       },
       {
+        name: "Alabasta",
+        description:
+          "Un royaume désertique du Paradis. À partir du port de Nanohana, suivez les caravanes jusqu’à la capitale, Alubarna. Le départ aux heures fraîches épargne la santé de l’équipage.",
+      },
+      {
         name: "Port-Écume",
         description:
           "Votre port de départ se trouve dans un archipel d’East Blue créé pour le jeu. La graine du monde détermine les autres escales de cet archipel.",

@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.12.0 · 9 décembre 2026
+
+- Deux escales à Alabasta. Relevez le cap de Nanohana depuis Drum, puis ouvrez la route terrestre vers Alubarna.
+- Deux préparatifs de caravane. Ravitailler les oasis réduit la fatigue. Préparer les relais raccourcit le trajet. La chaleur dépend de l’heure de départ.
+- Contrats et comparaisons de marché adaptés au fret terrestre. La route et le choix des préparatifs sont conservés dans la sauvegarde.
+
 ## 0.11.0 · 9 décembre 2026
 
 - Deux escales jouables supplémentaires à Grand Line, Little Garden et l’île de Drum.

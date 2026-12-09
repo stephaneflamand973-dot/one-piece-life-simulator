@@ -16,6 +16,8 @@ Pour un achat envisagé, la prévision multiplie l’écart entre le prix de ven
 
 Le jeu indique le meilleur débouché et vérifie que la bourse et l’énergie permettent le trajet. Le prix d’un retour, d’un détour et les effets d’une rencontre restent à compter séparément.
 
+À Alabasta, le marché utilise les frais de la caravane sur la liaison Nanohana–Alubarna. Si le lot reste à acheter, la prévision tient compte de l’heure de transaction avant d’évaluer la chaleur du départ.
+
 Consulter les cours et modifier la quantité laissent la bourse, la cale et l’heure intactes. La prévision s’appuie sur les tarifs affichés. Pour établir le résultat réel, relevez les pièces payées et reçues ainsi que les conséquences éventuelles des rencontres.
 
 ## Continuer une partie

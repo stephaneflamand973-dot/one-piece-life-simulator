@@ -1,4 +1,5 @@
 import { getTravelCost, hoursFor, resourceBlock } from "./costs";
+import { isCaravanLeg } from "./alabasta";
 import { getWindGiftDiscount } from "./gifts";
 import { getRegionPassageBlockReason } from "./grand-line";
 import type {
@@ -63,6 +64,8 @@ function blockReason(
 ) {
   if (!island) return "Cette île ne figure pas sur la carte.";
   if (state.location === island.id) return "Vous êtes déjà sur cette île.";
+  if (isCaravanLeg(state.location, island.id))
+    return "Rejoignez cette escale en caravane.";
   if (state.pendingEvent)
     return "Prenez d'abord une décision sur l'événement en cours.";
   if (state.stats.health < 12)

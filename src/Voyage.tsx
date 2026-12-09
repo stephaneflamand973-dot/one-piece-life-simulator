@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AlabastaRoutes } from "./AlabastaRoutes";
 import { CareerProgress } from "./CareerProgress";
 import { DawnGifts } from "./DawnGifts";
 import { GrandLinePassage } from "./GrandLinePassage";
@@ -36,6 +37,9 @@ import {
 } from "lucide-react";
 import {
   activityBlockReason,
+  caravanTravel,
+  getAlabastaStatus,
+  getCaravanForecast,
   getActivityCost,
   getActivityForecast,
   getActiveContract,
@@ -55,7 +59,7 @@ import {
   travel,
 } from "./sim";
 import { getRouteDeliveryStatus } from "./sim/contracts";
-import { twinCape, whiskyPeak } from "./sim/content";
+import { alubarna, twinCape, whiskyPeak } from "./sim/content";
 import type { ActivityId, GameState, Island } from "./sim";
 import "./voyage.css";
 import "./voyage-routes.css";
@@ -209,17 +213,67 @@ function DeliveryEstimate({
   id,
 }: {
   status: ReturnType<typeof getRouteDeliveryStatus>;
-  route: "par la côte" | "au large";
+  route: "par la côte" | "au large" | "en caravane";
   id?: string;
 }) {
   if (!status) return null;
 
+  const landRoute = route === "en caravane";
   return (
     <p className="voyage-delivery-estimate" data-status={status} id={id}>
       {status === "possible"
-        ? `Remise possible ${route} sans événement.`
-        : `Trop tard ${route}, même sans événement.`}
+        ? `Remise possible ${route}${landRoute ? "." : " sans événement."}`
+        : `Trop tard ${route}${landRoute ? "." : ", même sans événement."}`}
     </p>
+  );
+}
+
+function CaravanPassage({
+  state,
+  island,
+  forecast,
+  onTravel,
+}: {
+  state: GameState;
+  island: Island;
+  forecast: NonNullable<ReturnType<typeof getCaravanForecast>>;
+  onTravel: () => void;
+}) {
+  const { cost, hot, effects, blockReason } = forecast;
+  const forecastId = `voyage-caravan-forecast-${island.id}`;
+
+  return (
+    <div className="voyage-caravan">
+      <div id={forecastId} className="voyage-caravan-forecast">
+        <p data-hot={hot}>
+          {hot
+            ? "Chaleur du désert · +6 énergie au coût"
+            : "Départ aux heures fraîches"}
+        </p>
+        <Cost {...cost} />
+        <ForecastEffects
+          effects={effects.filter(
+            ({ stat }) => stat !== "energy" && stat !== "coins",
+          )}
+        />
+        <DeliveryEstimate
+          status={getRouteDeliveryStatus(state, island.id, cost.hours)}
+          route="en caravane"
+        />
+        {blockReason && (
+          <p className="voyage-island-block-reason">{blockReason}</p>
+        )}
+      </div>
+      <button
+        type="button"
+        disabled={blockReason !== null}
+        aria-describedby={forecastId}
+        aria-label={`Prendre la caravane vers ${island.name}`}
+        onClick={onTravel}
+      >
+        Prendre la caravane <ArrowRight size={15} aria-hidden="true" />
+      </button>
+    </div>
   );
 }
 
@@ -306,12 +360,16 @@ export function Voyage({
   const recentEntry = state.journal[0];
   const location = state.islands.find((island) => island.id === state.location);
   const regionalPorts = getRegionalPorts(state);
-  const destination = regionalPorts.find(
+  const seaPorts = regionalPorts.filter(
     ({ id }) =>
-      id !== state.location && getRegionPassageBlockReason(state, id) === null,
+      id !== state.location &&
+      id !== alubarna.id &&
+      state.location !== alubarna.id,
   );
-  const referencePort =
-    destination ?? regionalPorts.find(({ id }) => id !== state.location);
+  const destination = seaPorts.find(
+    ({ id }) => getRegionPassageBlockReason(state, id) === null,
+  );
+  const referencePort = destination ?? seaPorts[0];
   const coastalForecast = referencePort
     ? getTravelForecast(state, referencePort.id)
     : null;
@@ -322,6 +380,7 @@ export function Voyage({
   const windDiscount = coastalForecast?.windDiscount ?? 0;
   const patrolChance = coastalForecast?.patrolChance ?? 0;
   const paradiseRoutes = getParadiseStatus(state).stage !== "none";
+  const alabastaRoutes = getAlabastaStatus(state).stage !== "none";
   const showReverseMountain =
     !state.grandLine ||
     state.location === twinCape.id ||
@@ -699,11 +758,16 @@ export function Voyage({
               {paradiseRoutes && (
                 <a href="#voyage-paradise-title">Routes du Paradis</a>
               )}
+              {alabastaRoutes && (
+                <a href="#voyage-alabasta-title">Routes d’Alabasta</a>
+              )}
             </p>
-            <div className="voyage-coastal-cost" id="voyage-coastal-cost">
-              <strong>Route côtière</strong>
-              <Cost {...coastalCost} />
-            </div>
+            {state.location !== alubarna.id && (
+              <div className="voyage-coastal-cost" id="voyage-coastal-cost">
+                <strong>Route côtière</strong>
+                <Cost {...coastalCost} />
+              </div>
+            )}
             {windDiscount > 0 && (
               <p className="voyage-wind-gift" id="voyage-wind-gift">
                 <Wind size={14} aria-hidden="true" />
@@ -739,11 +803,10 @@ export function Voyage({
                 );
                 const routeBlockId = `voyage-route-block-${island.id}`;
                 const delivery = island.id === contractTarget;
-                const deliveryStatus = getRouteDeliveryStatus(
-                  state,
-                  island.id,
-                  coastalCost.hours,
-                );
+                const caravan = getCaravanForecast(state, island.id);
+                const deliveryStatus = routeBlock
+                  ? null
+                  : getRouteDeliveryStatus(state, island.id, coastalCost.hours);
                 const deliveryEstimateId = `voyage-coastal-delivery-${island.id}`;
                 const specialty = getMarketQuotes(state, island.id).sort(
                   (first, second) => first.buy - second.buy,
@@ -795,6 +858,23 @@ export function Voyage({
                             visibleFeedback.position.id === island.id &&
                             turnResult}
                         </>
+                      ) : caravan ? (
+                        <>
+                          {visited && (
+                            <span className="voyage-port">Déjà visitée</span>
+                          )}
+                          <CaravanPassage
+                            state={state}
+                            island={island}
+                            forecast={caravan}
+                            onTravel={() =>
+                              applyTurn(caravanTravel(state, island.id), {
+                                kind: "arrival",
+                                id: island.id,
+                              })
+                            }
+                          />
+                        </>
                       ) : (
                         <>
                           {visited && (
@@ -819,7 +899,8 @@ export function Voyage({
                               routeBlock !== null || passageBlock !== null
                             }
                             aria-describedby={[
-                              "voyage-coastal-cost",
+                              state.location !== alubarna.id &&
+                                "voyage-coastal-cost",
                               windDiscount > 0 && "voyage-wind-gift",
                               patrolChance > 0 && "voyage-marine-risk",
                               passageBlock && "voyage-passage-block",
@@ -838,18 +919,24 @@ export function Voyage({
                           >
                             Naviguer <ArrowRight size={15} aria-hidden="true" />
                           </button>
-                          <OffshorePassage
-                            key={state.location}
-                            state={state}
-                            island={island}
-                            coastalHours={coastalCost.hours}
-                            onTravel={() =>
-                              applyTurn(travel(state, island.id, "offshore"), {
-                                kind: "arrival",
-                                id: island.id,
-                              })
-                            }
-                          />
+                          {state.location !== alubarna.id &&
+                            island.id !== alubarna.id && (
+                              <OffshorePassage
+                                key={state.location}
+                                state={state}
+                                island={island}
+                                coastalHours={coastalCost.hours}
+                                onTravel={() =>
+                                  applyTurn(
+                                    travel(state, island.id, "offshore"),
+                                    {
+                                      kind: "arrival",
+                                      id: island.id,
+                                    },
+                                  )
+                                }
+                              />
+                            )}
                         </>
                       )}
                     </div>
@@ -864,6 +951,7 @@ export function Voyage({
             <GrandLinePassage state={state} onChange={onChange} />
           )}
           <ParadiseRoutes state={state} onChange={onChange} />
+          <AlabastaRoutes state={state} onChange={onChange} />
         </aside>
         <div className="voyage-atlas-panel">
           <OnePieceAtlas />

@@ -114,3 +114,33 @@
 .voyage-islands button {
   scroll-margin-top: var(--voyage-scroll-margin);
 }
+
+.voyage-caravan {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  padding: 0.6rem;
+  border: 1px solid #81705b;
+  border-radius: 0.55rem;
+  background: #193644;
+}
+
+.voyage-caravan-forecast {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.voyage-islands .voyage-caravan-forecast p {
+  margin: 0;
+}
+
+.voyage-islands .voyage-caravan-forecast [data-hot="true"],
+.voyage-caravan-forecast .voyage-loss {
+  color: #ffd2be;
+}
+
+.voyage-islands .voyage-caravan-forecast [data-hot="false"],
+.voyage-caravan-forecast .voyage-gain {
+  color: #a7e1d3;
+}

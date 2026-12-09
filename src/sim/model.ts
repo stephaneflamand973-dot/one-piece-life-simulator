@@ -118,10 +118,14 @@ export interface PiracyState {
   lastExpeditionDay?: number;
 }
 
+export type AlabastaRoute = "oases" | "relays";
+
 export interface GrandLineState {
   logReadyAt: number;
   littleGardenReadyAt?: number;
   drumCharted?: true;
+  nanohanaCharted?: true;
+  alabastaRoute?: AlabastaRoute;
 }
 
 export interface GameState {

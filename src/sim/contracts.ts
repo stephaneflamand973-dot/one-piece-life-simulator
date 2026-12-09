@@ -1,3 +1,4 @@
+import { getCaravanForecast } from "./alabasta";
 import { awardCareerPractice } from "./careers";
 import { getTravelCost } from "./costs";
 import { getRegionalPorts, getRegionPassageBlockReason } from "./grand-line";
@@ -20,7 +21,7 @@ const cargoes = [
 ];
 
 export const contractLimits = {
-  hours: [22, 33],
+  hours: [22, 36],
   deposit: [4, 8],
   coins: [22, 35],
   reputation: [3, 6],
@@ -64,11 +65,13 @@ export function getPortContracts(state: GameState): PortContract[] {
       id !== originId && getRegionPassageBlockReason(state, id) === null,
   );
   const goods = [...cargoes];
-  const passage = getTravelCost(state);
+  const seaPassage = getTravelCost(state);
 
   return Array.from({ length: Math.min(2, destinations.length) }, () => {
     const [destination] = destinations.splice(draw(destinations.length), 1);
     const [cargo] = goods.splice(draw(goods.length), 1);
+    const passage =
+      getCaravanForecast(state, destination.id)?.cost ?? seaPassage;
     return {
       id: portContractId(originId, destination.id, hour),
       cargo,

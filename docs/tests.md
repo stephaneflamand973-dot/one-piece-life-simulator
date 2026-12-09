@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.12.0
+
+Le 9 décembre 2026, 93 tests Vitest et 74 exécutions Playwright ont réussi. Les nouveaux cas couvrent les deux préparatifs de caravane, les seuils de chaleur, les blocages, les transitions, la compatibilité des sauvegardes et la conservation du Souffle des alizés et de l’état du générateur aléatoire. Playwright couvre le ravitaillement des oasis et la livraison terrestre sur Chromium ordinateur et mobile. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build GitHub Pages servi localement a repris une sauvegarde 0.11.0 dans Chromium au profil iPhone SE (320 × 568). Le Pirate a conservé sa prime et ses quatre livraisons. Il a préparé les relais, livré un cinquième fret à Alubarna, puis est revenu à Nanohana. Les durées, les frais du marché et les effets avant et après chaque départ ont été comparés. Un achat qui décale le départ d’une heure applique la température de la nouvelle heure. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+Les sous-agents natifs ont livré les règles et leurs tests unitaires, le panneau des routes, l’intégration économique, le scénario Playwright et une sauvegarde de référence exportée depuis la 0.11.0. La conversation principale a assemblé la carte, le parcours en caravane et la vérification du build de production.
+
 ## Validation de la 0.11.0
 
 Le 9 décembre 2026, 87 tests Vitest et 72 exécutions Playwright ont réussi. Les nouveaux cas couvrent le relevé de Little Garden, le réglage du Log Pose, les effets de la mission, les liaisons contiguës, la reprise des sauvegardes et le froid de Drum. TypeScript, Vite, ESLint et Prettier ont également réussi.

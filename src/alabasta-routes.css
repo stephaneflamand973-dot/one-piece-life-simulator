@@ -1,0 +1,38 @@
+.alabasta-routes {
+  border-color: #9f8961;
+  background: linear-gradient(145deg, #313d40, #263a42);
+}
+
+.alabasta-action,
+.alabasta-action-details {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.alabasta-action + .alabasta-action {
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid #6d6856;
+}
+
+.alabasta-routes .alabasta-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: #ffe2aa;
+  font-weight: 720;
+}
+
+.alabasta-benefit svg {
+  flex: none;
+  margin-block-start: 0.12em;
+}
+
+.alabasta-routes .alabasta-route-status {
+  padding: 0.6rem 0.7rem;
+  border-inline-start: 2px solid #f3cd87;
+  border-radius: 0.3rem;
+  background: #39484a;
+  color: #fff1d2;
+  scroll-margin-block-start: var(--voyage-scroll-margin, 1rem);
+}

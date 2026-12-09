@@ -181,6 +181,22 @@ const profiles: Partial<Record<string, ContactProfile>> = {
     help: "Vous transportez du bois sec jusqu’au dispensaire d’Éline.",
     service: "care",
   },
+  nanohana: {
+    name: "Sahra",
+    role: "Intendante des caravanes",
+    description:
+      "Sahra remplit ses jarres avant d’accueillir les voyageurs à l’entrée du marché.",
+    help: "Vous aidez Sahra à ranger l’eau destinée au prochain convoi.",
+    service: "meal",
+  },
+  alubarna: {
+    name: "Nadir",
+    role: "Copiste d’Alubarna",
+    description:
+      "Nadir compile des itinéraires et tient à jour les noms des relais du désert.",
+    help: "Vous comparez les cartes des derniers voyageurs avec Nadir.",
+    service: "advice",
+  },
 };
 
 const fallback: ContactProfile = {

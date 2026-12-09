@@ -1,10 +1,12 @@
 import { maxCareerPractice } from "./careers";
 import { contactServiceThreshold, maxContactTrust } from "./contacts";
 import {
+  drumIsland,
   events,
   islands,
   littleGarden,
   loguetown,
+  nanohana,
   startingIsland,
   twinCape,
   whiskyPeak,
@@ -265,10 +267,15 @@ function regionalMap(
   if (value !== undefined && !record(value)) return false;
   const littleGardenCharted = value?.littleGardenReadyAt !== undefined;
   const drumCharted = value?.drumCharted === true;
-  const regionalPorts =
-    value === undefined
-      ? 0
-      : 2 + Number(littleGardenCharted) + Number(drumCharted);
+  const nanohanaCharted = value?.nanohanaCharted === true;
+  const alabastaPrepared =
+    value?.alabastaRoute === "oases" || value?.alabastaRoute === "relays";
+  const additionalPorts =
+    Number(littleGardenCharted) +
+    Number(drumCharted) +
+    Number(nanohanaCharted) +
+    Number(alabastaPrepared);
+  const regionalPorts = value === undefined ? 0 : 2 + additionalPorts;
   const eastBlue = chart.slice(0, chart.length - regionalPorts);
   if (
     (eastBlue.length !== 5 && eastBlue.length !== 6) ||
@@ -287,11 +294,7 @@ function regionalMap(
   const firstGrandLinePort = visited.findIndex(isGrandLinePort);
   const passageOrigin = visited.indexOf(loguetown.id);
   const minimumTurns =
-    visited.length -
-    1 +
-    Number(eastBlue.length === 6) +
-    Number(littleGardenCharted) +
-    Number(drumCharted);
+    visited.length - 1 + Number(eastBlue.length === 6) + additionalPorts;
   if (
     !integer(
       value.logReadyAt,
@@ -313,21 +316,27 @@ function regionalMap(
   )
     return false;
 
-  if (!littleGardenCharted) return value.drumCharted === undefined;
   if (
-    !visited.includes(whiskyPeak.id) ||
-    !integer(
-      value.littleGardenReadyAt,
-      value.logReadyAt + 1 + littleGardenCalibrationHours,
-      hour + littleGardenCalibrationHours,
-    ) ||
-    (visited.includes(littleGarden.id) && hour < value.littleGardenReadyAt)
+    littleGardenCharted &&
+    (!visited.includes(whiskyPeak.id) ||
+      !integer(
+        value.littleGardenReadyAt,
+        value.logReadyAt + 1 + littleGardenCalibrationHours,
+        hour + littleGardenCalibrationHours,
+      ) ||
+      (visited.includes(littleGarden.id) && hour < value.littleGardenReadyAt))
   )
     return false;
 
   return (
-    value.drumCharted === undefined ||
-    (drumCharted && visited.includes(littleGarden.id))
+    (value.drumCharted === undefined ||
+      (drumCharted &&
+        littleGardenCharted &&
+        visited.includes(littleGarden.id))) &&
+    (value.nanohanaCharted === undefined ||
+      (nanohanaCharted && drumCharted && visited.includes(drumIsland.id))) &&
+    (value.alabastaRoute === undefined ||
+      (alabastaPrepared && nanohanaCharted && visited.includes(nanohana.id)))
   );
 }
 
@@ -463,7 +472,7 @@ export function isGameState(value: unknown): value is GameState {
   if (
     !Array.isArray(value.islands) ||
     value.islands.length < 5 ||
-    value.islands.length > 10 ||
+    value.islands.length > 6 + grandLinePortIds.length ||
     !value.islands.every(island)
   )
     return false;

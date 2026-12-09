@@ -42,6 +42,20 @@ export const drumIsland: Island = {
     "Une île hivernale aux montagnes en forme de tambour. En quittant le quai, le vent froid et la neige ralentissent l’exploration.",
 };
 
+export const nanohana: Island = {
+  id: "nanohana",
+  name: "Nanohana",
+  description:
+    "Le port d’Alabasta s’ouvre sur les routes du désert. Au marché, les équipages se ravitaillent avant de rejoindre les caravanes.",
+};
+
+export const alubarna: Island = {
+  id: "alubarna",
+  name: "Alubarna",
+  description:
+    "La capitale d’Alabasta s’élève au-dessus du désert. Les caravanes rejoignent ses marchés en suivant les relais de ravitaillement.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",

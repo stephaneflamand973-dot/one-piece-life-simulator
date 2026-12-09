@@ -51,3 +51,7 @@ Le relevé de Loguetown ajoute cette escale à la carte existante sans déplacer
 ## ADR-013 · Escales contiguës dans le Paradis
 
 Le relevé du cap à Whisky Peak ajoute Little Garden à la carte et ouvre sa liaison après huit heures de jeu. Le joueur peut avancer l’horloge par ses activités, y compris repartir vers le Cap. Les routes ouvertes restent mémorisées. L’Eternal Pose de la mission originale à Little Garden rend Drum immédiatement accessible depuis cette escale. Les traversées directes, les offres de fret et les comparaisons de marché utilisent les mêmes liaisons de port à port. Les deux destinations sont ajoutées à la carte au fil du jeu. Leurs champs de sauvegarde sont optionnels pour préserver la partie 0.10.0.
+
+## ADR-014 · Traversée terrestre et heure de départ
+
+L’ouverture de la route depuis Drum puis le choix des préparatifs à Nanohana ajoutent successivement Nanohana et Alubarna à la carte. La liaison terrestre applique le rythme et la difficulté de la partie. Le supplément de chaleur est évalué à l’heure de départ, de 06 h à 17 h incluses. La prévision, le délai de fret et le calcul des débouchés utilisent les coûts du trajet en caravane. La Marine et le Souffle des alizés restent réservés aux traversées maritimes. Les champs d’Alabasta sont optionnels pour permettre la reprise des parties 0.11.0.
