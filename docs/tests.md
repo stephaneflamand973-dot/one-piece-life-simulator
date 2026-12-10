@@ -1,5 +1,15 @@
 # Rapport de tests
 
+## Validation de la 0.14.0
+
+Le 10 décembre 2026, 105 tests Vitest ont réussi. Les tests du passage céleste couvrent l’attente, les fenêtres de départ, les coûts, le blocage par un fret actif, le relevé à Skypiea et le retour. La suite complète a réussi ses 78 exécutions Playwright. Six vérifications ciblées ont ensuite rejoué la navigation, la fin d’un duel et le retour à une rencontre depuis la carte sur Chromium ordinateur et mobile. Elles incluent deux cas ajoutés pour le retour à une rencontre. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build de production servi localement a repris une sauvegarde 0.13.0 sur Chromium avec un profil iPhone SE émulé à 320 × 568. Le Pirate a préparé la traversée, attendu le courant et vérifié le blocage par un contrat actif. Il a rejoint Skypiea, recruté Éole, conservé son relevé après rechargement, redescendu à Jaya et réimporté sa sauvegarde dans un profil vierge.
+
+Les parcours compilés à 390 × 844 et 1440 × 950 ont vérifié les cinq vues, les commandes d’au moins 44 px, le focus, le retour navigateur et la sous-vue retrouvée après rechargement. Safari sur iPhone physique reste à vérifier. [Registre des playtests](playtests.md)
+
+`skypiea_engine` et `sky_sim_tests` ont travaillé sur les règles et leurs tests. `skypiea_ui` et `skypiea_qa` ont livré l’interface du passage et ses scénarios. `voyage_layout`, `creation_ux` et `voyage_map` ont refondu le carnet, la création et la carte. `voyage_qa_routes`, `voyage_qa_core` et `voyage_qa_portcrew` ont adapté les parcours existants, vérifié la navigation et reproduit la perte du bilan de duel après changement de vue.
+
 ## Validation de la 0.13.0
 
 Le 9 décembre 2026, 99 tests Vitest et 76 exécutions Playwright ont réussi. Les nouveaux cas couvrent la liaison maritime Nanohana–Jaya, le fret depuis Jaya, le coût des actions, les deux ordres d’enquête et la validation des sauvegardes. Les parcours Chromium sur ordinateur et mobile vérifient aussi l’avertissement de caution, le focus et la reprise entre les étapes. TypeScript, Vite, ESLint et Prettier ont également réussi.

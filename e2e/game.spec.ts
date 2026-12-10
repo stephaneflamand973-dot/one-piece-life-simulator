@@ -1,5 +1,12 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Page } from "@playwright/test";
+import {
+  expect,
+  test,
+  type Browser,
+  type Page,
+  type TestInfo,
+} from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 const fields = [
   "Nom",
@@ -82,6 +89,25 @@ async function expectViewportWidth(page: Page) {
     .toBe(true);
 }
 
+function newPlayerPage(browser: Browser, testInfo: TestInfo) {
+  const {
+    baseURL,
+    viewport,
+    isMobile,
+    hasTouch,
+    userAgent,
+    deviceScaleFactor,
+  } = testInfo.project.use;
+  return browser.newPage({
+    baseURL,
+    viewport,
+    isMobile,
+    hasTouch,
+    userAgent,
+    deviceScaleFactor,
+  });
+}
+
 test("personnalise le personnage, limite un tirage à un champ et reproduit le tirage verrouillé", async ({
   page,
   browser,
@@ -114,22 +140,7 @@ test("personnalise le personnage, limite un tirage à un champ et reproduit le t
   }
 
   const generated = await totalWithLockedName(page);
-  const {
-    baseURL,
-    viewport,
-    isMobile,
-    hasTouch,
-    userAgent,
-    deviceScaleFactor,
-  } = testInfo.project.use;
-  const replay = await browser.newPage({
-    baseURL,
-    viewport,
-    isMobile,
-    hasTouch,
-    userAgent,
-    deviceScaleFactor,
-  });
+  const replay = await newPlayerPage(browser, testInfo);
   await enterCharacterCreation(replay);
   await tryCreationModes(replay);
   await replay.getByRole("button", { name: "Tirer Âge", exact: true }).click();
@@ -139,16 +150,19 @@ test("personnalise le personnage, limite un tirage à un champ et reproduit le t
 
 test("joue une activité puis recharge et importe sa progression", async ({
   page,
+  browser,
 }, testInfo) => {
   const longName = "Naya".repeat(18);
   const enteredName = await setSail(page, true, longName);
   expect(enteredName.length).toBeGreaterThanOrEqual(64);
 
   const voyage = page.getByRole("heading", { name: "Carnet de voyage" });
-  const energy = page
-    .locator("dt")
-    .filter({ hasText: /^Énergie$/ })
-    .locator("xpath=following-sibling::dd[1]");
+  const energyReadout = (target: Page) =>
+    target
+      .locator("dt")
+      .filter({ hasText: /^Énergie$/ })
+      .locator("xpath=following-sibling::dd[1]");
+  const energy = energyReadout(page);
   const clock = page.locator(".voyage-clock");
   const journal = page.getByRole("region", { name: "Journal de bord" });
   await expect(voyage).toBeVisible();
@@ -161,6 +175,7 @@ test("joue une activité puis recharge et importe sa progression", async ({
   await expect(energy).not.toHaveText(startingEnergy);
   await expect(clock).not.toHaveText(startingTime);
   await expect(clock).toContainText("14 h");
+  await openVoyage(page, "Journal");
   await expect(
     journal.getByText("Journée de travail", { exact: true }),
   ).toBeVisible();
@@ -190,26 +205,35 @@ test("joue une activité puis recharge et importe sa progression", async ({
     },
   });
 
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await expect(page.getByLabel("Graine du monde")).toBeVisible();
-  await saves.click();
-  const importInput = page.getByLabel("Importer une sauvegarde");
-  await importInput.setInputFiles({
-    name: "incompatible.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify({ version: 999, state: {} })),
-  });
-  await expect(
-    page.getByText(/version de sauvegarde est incompatible/i),
-  ).toBeVisible();
-  await importInput.setInputFiles(savePath);
-  await expect(voyage).toBeVisible();
-  await expect(energy).toHaveText(afterWork);
+  const resumed = await newPlayerPage(browser, testInfo);
+  try {
+    await resumed.goto("/");
+    await expect(resumed.getByLabel("Graine du monde")).toBeVisible();
+    await resumed
+      .getByRole("button", { name: "Sauvegardes", exact: true })
+      .click();
+    const importInput = resumed.getByLabel("Importer une sauvegarde");
+    await importInput.setInputFiles({
+      name: "incompatible.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ version: 999, state: {} })),
+    });
+    await expect(
+      resumed.getByText(/version de sauvegarde est incompatible/i),
+    ).toBeVisible();
+    await importInput.setInputFiles(savePath);
+    await expect(
+      resumed.getByRole("heading", { name: "Carnet de voyage" }),
+    ).toBeVisible();
+    await expect(energyReadout(resumed)).toHaveText(afterWork);
+  } finally {
+    await resumed.close();
+  }
 });
 
 test("résout un événement avant de pouvoir changer d’île", async ({ page }) => {
   await setSail(page);
+  await openVoyage(page, "Carte");
   const map = page.getByRole("complementary", { name: "Carte des îles" });
   const destination = map
     .getByRole("button", { name: /^Naviguer vers / })
@@ -219,24 +243,29 @@ test("résout un événement avant de pouvoir changer d’île", async ({ page }
   )?.replace("Naviguer vers ", "");
   expect(destinationName).toBeTruthy();
 
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Explorer", exact: true }).click();
   const encounter = page.getByRole("region", {
     name: /La chaloupe renversée|La carte déchirée|Les feux du solstice|Le grain de travers/,
   });
   await expect(encounter).toBeVisible();
+  await openVoyage(page, "Carte");
   await expect(destination).toBeDisabled();
   const eventTitle = await encounter.getByRole("heading").innerText();
   await encounter.getByRole("button").first().click();
   await expect(encounter).toBeHidden();
 
   const journal = page.getByRole("region", { name: "Journal de bord" });
+  await openVoyage(page, "Journal");
   await expect(journal.getByText(eventTitle, { exact: true })).toBeVisible();
+  await openVoyage(page, "Carte");
   await expect(destination).toBeEnabled();
   await destination.click();
   const newPort = map.getByRole("listitem").filter({
     has: page.getByRole("heading", { name: destinationName, exact: true }),
   });
   await expect(newPort.getByText("Escale actuelle")).toBeVisible();
+  await openVoyage(page, "Journal");
   await expect(
     journal.getByText(`Traversée vers ${destinationName}`, { exact: true }),
   ).toBeVisible();

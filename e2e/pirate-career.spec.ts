@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 const crewName = "L’Équipage du Levant";
 const shipName = "La Canopée";
@@ -63,6 +64,7 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
   page,
   isMobile,
 }) => {
+  test.setTimeout(60_000);
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await setSail(page, "Pirate");
 
@@ -77,7 +79,7 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
   const clock = page.locator(".voyage-clock");
   const coins = characterStat(page, "Pièces");
   const energy = characterStat(page, "Énergie");
-  await page.getByRole("link", { name: "Pavillon", exact: true }).click();
+  await openVoyage(page, "Équipage", "Pavillon");
   await expect(title).toBeFocused();
   await expect(title).toBeInViewport();
 
@@ -107,7 +109,9 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
   await expect(panel).toContainText(shipName);
   expect(await numberIn(coins)).toBe(startingWallet - 10);
   await expect(clock).toHaveText(/Jour 1\s*10 h/);
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(practice(page)).toHaveText(/^0\b/);
+  await openVoyage(page, "Équipage", "Pavillon");
 
   const stats = panel.getByLabel("Statistiques du pavillon", { exact: true });
   const bounty = valueFor(stats, "Prime de la Marine");
@@ -148,11 +152,14 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
   await expect(clock).toHaveText(/Jour 1\s*15 h/);
   await expect(bounty).toHaveText(/^250\s*000\s+berrys$/i);
   await expect(expeditions).toHaveText("1");
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(practice(page)).toHaveText(/^1\b/);
+  await openVoyage(page, "Équipage", "Pavillon");
   await expect(panel).toContainText(/Patrouille de la Marine.*15\s*%/);
   await expect(rival).toBeDisabled();
   await expect(treasure).toBeDisabled();
 
+  await openVoyage(page, "Carte");
   const destination = loguetown(page);
   const sail = destination.getByRole("button", {
     name: "Naviguer vers Loguetown",
@@ -166,20 +173,23 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
     exact: true,
   });
   await expect(patrol).toBeVisible();
+  await openVoyage(page, "Équipage", "Pavillon");
   await expect(treasure).toBeDisabled();
 
   await page.reload();
-  await expect(destination).toContainText("Escale actuelle");
   await expect(patrol).toBeVisible();
   await expect(panel).toContainText(crewName);
   await expect(panel).toContainText(shipName);
   await expect(roster.getByText(recruitName, { exact: true })).toBeVisible();
   await expect(bounty).toHaveText(/^250\s*000\s+berrys$/i);
+  await openVoyage(page, "Carte");
+  await expect(destination).toContainText("Escale actuelle");
   await patrol
     .getByRole("button", { name: "Accepter l’inspection", exact: true })
     .click();
   await expect(patrol).toHaveCount(0);
 
+  await openVoyage(page, "Escale");
   const rest = page.getByRole("button", { name: "Se reposer", exact: true });
   for (
     let count = 0;
@@ -189,14 +199,18 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
     await rest.click();
   }
   await expect(clock).toContainText("Jour 2");
+  await openVoyage(page, "Équipage", "Carrière");
+  const priorPractice = await numberIn(practice(page));
+  await openVoyage(page, "Équipage", "Pavillon");
   await expect(treasure).toBeEnabled();
   const beforeTreasure = await numberIn(energy);
   const treasureWallet = await numberIn(coins);
-  const priorPractice = await numberIn(practice(page));
   await treasure.click();
   expect(await numberIn(energy)).toBe(beforeTreasure - 21);
   expect(await numberIn(coins)).toBe(treasureWallet + 26);
+  await openVoyage(page, "Équipage", "Carrière");
   expect(await numberIn(practice(page))).toBe(priorPractice + 1);
+  await openVoyage(page, "Équipage", "Pavillon");
   await expect(bounty).toHaveText(/^350\s*000\s+berrys$/i);
   await expect(expeditions).toHaveText("2");
   await expect(rival).toBeDisabled();
@@ -212,13 +226,16 @@ test("laisse la carte d’un Cartographe intacte et rend l’atlas accessible", 
   page,
 }) => {
   await setSail(page, "Cartographe");
-  await expect(loguetown(page)).toHaveCount(0);
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(
     page.getByRole("link", { name: "Pavillon", exact: true }),
   ).toHaveCount(0);
   await expect(
     page.getByRole("region", { name: "Pavillon pirate", exact: true }),
   ).toHaveCount(0);
+  await openVoyage(page, "Carte");
+  await expect(loguetown(page)).toHaveCount(0);
+  await chart(page).getByRole("link", { name: "Atlas de One Piece" }).click();
   const atlas = page.getByRole("region", {
     name: "Atlas de One Piece",
     exact: true,

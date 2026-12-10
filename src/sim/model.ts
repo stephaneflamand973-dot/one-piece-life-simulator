@@ -129,6 +129,8 @@ export interface GrandLineState {
   alabastaRoute?: AlabastaRoute;
   jayaCharted?: true;
   jayaClues?: Partial<Record<JayaClue, true>>;
+  skyPrepared?: true;
+  skySurveyed?: true;
 }
 
 export interface GameState {

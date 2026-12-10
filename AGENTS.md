@@ -14,6 +14,12 @@ Demander une autorisation explicite avant toute dépense supplémentaire, public
 
 ## Développement
 
+### Règle d’or UI/UX
+
+La fluidité du jeu passe avant l’ajout d’une fonctionnalité. Avant de coder, définis où le joueur la trouvera, quel choix il fera, quelles informations il lui faut avant d’agir et comment il reprendra son parcours après l’action. Utilise les vues du carnet et leurs sous-rubriques existantes chaque fois qu’elles correspondent au besoin. Affiche d’abord la prochaine décision utile et rends les détails secondaires accessibles à la demande.
+
+Pour chaque livraison, joue le parcours depuis l’interface et vérifie aussi un parcours voisin. Contrôle un écran mobile étroit et un affichage ordinateur, les zones tactiles, le clavier, le focus, les motifs de blocage et le retour après rechargement. Documente la vérification et corrige toute difficulté de navigation reproduite dans le périmètre de la fonctionnalité avant de la déclarer terminée.
+
 Le jeu est un sandbox RPG original pour navigateur, jouable sur ordinateur et smartphone. Garder la simulation TypeScript indépendante de React et des API du navigateur. Définir les règles, transitions et données du moteur de façon testable et prévoir une graine ou une horloge contrôlable lorsque ces entrées influencent la simulation.
 
 Garder le frontend autonome. La persistance locale doit permettre l’export et l’import de sauvegardes versionnées, avec validation avant remplacement de l’état. Le démarrage et le jeu de base doivent fonctionner sans serveur distant, service payant ou API externe obligatoire.

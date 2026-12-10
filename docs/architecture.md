@@ -30,6 +30,14 @@ Le moteur reçoit l’état courant et une action. Il renvoie l’état résulta
 
 Le stockage est un adaptateur du frontend. L’export contient l’état nécessaire à la reprise de la simulation. La validation à la lecture protège les composants contre une structure inconnue ou des valeurs hors contrat. Les incompatibilités de format doivent être signalées avant remplacement de la partie courante.
 
+## Navigation dans le carnet
+
+`Voyage.tsx` assemble les vues Escale, Carte, Port, Équipage et Journal. `useVoyageView.ts` sélectionne la vue et sa sous-rubrique à partir de l’ancre de l’URL, ouvre le titre ciblé et y place le focus. Les panneaux restent montés pour conserver les choix d’interface lors des changements de vue. La navigation, le retour navigateur et le rechargement utilisent la même logique. La sauvegarde JSON conserve la progression du jeu.
+
+`VoyageMap.tsx` présente le lieu actuel, les départs directs et les autres escales à partir des règles de déplacement du moteur. Les routes spéciales ouvrent leur panneau depuis la carte. Le carnet garde les rencontres accessibles depuis les autres vues et affiche les ressources essentielles près de la barre de navigation quand le récapitulatif quitte l’écran.
+
+Une nouvelle fonctionnalité s’intègre au parcours décrit dans la règle d’or UI/UX. Sa décision, ses coûts, ses blocages et sa reprise doivent être vérifiés au clavier et sur un écran mobile étroit. [Règle d’or UI/UX](../AGENTS.md#règle-dor-uiux)
+
 ## Outils et intégration
 
 La distribution est statique et construite avec Vite sous Node.js 24 LTS. React gère les écrans et les entrées. TypeScript valide leurs contrats avec le moteur. ESLint et Prettier couvrent le code et son format. Vitest exerce les transitions et Playwright les parcours sur ordinateur et mobile émulé.

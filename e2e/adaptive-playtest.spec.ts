@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 test("une marchande prudente découvre l’archipel en s’adaptant aux blocages", async ({
   page,
@@ -14,6 +15,7 @@ test("une marchande prudente découvre l’archipel en s’adaptant aux blocages
   await page.getByLabel("Carrière", { exact: true }).fill("Marchand");
   await page.getByRole("button", { name: "Suivant", exact: true }).click();
   await page.getByRole("button", { name: "Prendre le large" }).click();
+  await openVoyage(page, "Carte");
 
   const chart = page.getByRole("complementary", { name: "Carte des îles" });
   const discovered = chart.getByText("5 îles découvertes sur 5", {
@@ -60,6 +62,7 @@ test("une marchande prudente découvre l’archipel en s’adaptant aux blocages
             .locator("#voyage-passage-block")
             .filter({ hasText: /Pièces insuffisantes/ })
             .isVisible();
+          await openVoyage(page, "Escale");
           if (needsCoins && (await work.isEnabled())) {
             decisions.push("Travailler pour financer la traversée");
             await work.click();
@@ -67,6 +70,7 @@ test("une marchande prudente découvre l’archipel en s’adaptant aux blocages
             decisions.push("Se reposer pour reprendre la mer");
             await rest.click();
           }
+          await openVoyage(page, "Carte");
         }
       }
     }
@@ -108,7 +112,9 @@ test("retrouve le journal plafonné après plusieurs jours de jeu", async ({
     { exact: true },
   );
 
+  await openVoyage(page, "Journal");
   await expect(notice).toBeHidden();
+  await openVoyage(page, "Escale");
   for (let turn = 0; turn < 61; turn += 1) {
     if (await encounter.isVisible())
       await encounter.getByRole("button").last().click();
@@ -116,6 +122,7 @@ test("retrouve le journal plafonné après plusieurs jours de jeu", async ({
     else await rest.click();
   }
 
+  await openVoyage(page, "Journal");
   await expect(entries).toHaveCount(60);
   await expect(notice).toBeVisible();
   const newest = await entries.first().innerText();

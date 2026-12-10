@@ -13,15 +13,17 @@ npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
 
 Ouvrez `http://localhost:3000` sur la machine qui exécute la commande. Pour lancer la version de production depuis les sources, exécutez `npm run build` puis `npm run preview -- --port 3000 --strictPort`. Le dossier `dist/` peut être servi par tout serveur de fichiers HTTP statiques. Le jeu et ses polices fonctionnent à partir des fichiers livrés, sans API externe.
 
-Depuis le carnet, ouvrez **Contrats du port** pour prendre une cargaison. Comparez les offres, réservez de quoi payer la traversée et livrez avant l’échéance pour toucher la récompense et récupérer la caution. [Fonctionnement des contrats](docs/contracts.md)
+Le carnet propose cinq vues. **Escale** regroupe les actions du quotidien. **Carte** montre les départs et les routes spéciales. **Port** rassemble les services locaux. **Équipage** suit votre progression et **Journal** conserve les événements.
+
+Ouvrez **Port → Contrats** pour prendre une cargaison. Comparez les offres, réservez de quoi payer la traversée et livrez avant l’échéance pour toucher la récompense et récupérer la caution. [Fonctionnement des contrats](docs/contracts.md)
 
 Dans la **Carte**, ouvrez **Passage au large** sous une île pour voir la météo et comparer les coûts. Le large fait gagner du temps et demande plus d’énergie. La houle et les rafales peuvent aussi entamer la santé. Pour un fret en cours, la carte indique si chaque route donne le temps de remettre la cargaison sans imprévu.
 
-Ouvrez **Marché du port** pour acheter et revendre des marchandises. Comparez les prix et les frais de traversée, puis choisissez la quantité à embarquer dans la cale. [Fonctionnement du marché](docs/markets.md)
+Ouvrez **Port → Marché** pour acheter et revendre des marchandises. Comparez les prix et les frais de traversée, puis choisissez la quantité à embarquer dans la cale. [Fonctionnement du marché](docs/markets.md)
 
-Depuis **Activités**, ouvrez **Carrière**. Les actions liées à votre métier font avancer votre pratique. Le rang Confirmé débloque une spécialité dont le jeu affiche le temps, le coût et les effets avant exécution. [Guide des carrières](docs/careers.md)
+Ouvrez **Équipage → Carrière**. Les actions liées à votre métier font avancer votre pratique. Le rang Confirmé débloque une spécialité dont le jeu affiche le temps, le coût et les effets avant exécution. [Guide des carrières](docs/careers.md)
 
-Choisissez **Pirate** à la création, puis ouvrez **Activités → Pavillon** pour nommer votre équipage et votre navire. Recrutez dans les ports et choisissez entre chercher un trésor et défier un équipage rival. Ces expéditions font monter votre prime de la Marine. Loguetown figure sur la carte des nouvelles parties Pirate, et l’**Atlas de One Piece** est accessible depuis la carte de toute partie. [Intégration de l’univers](docs/one-piece-universe.md)
+Choisissez **Pirate** à la création, puis ouvrez **Équipage → Pavillon** pour nommer votre équipage et votre navire. Recrutez dans les ports et choisissez entre chercher un trésor et défier un équipage rival. Ces expéditions font monter votre prime de la Marine. Loguetown figure sur la carte des nouvelles parties Pirate, et l’**Atlas de One Piece** est accessible depuis la carte de toute partie. [Intégration de l’univers](docs/one-piece-universe.md)
 
 Dans **Carte → Reverse Mountain**, relevez la route de Loguetown si elle manque. À Loguetown, terminez votre fret et préparez le passage à sens unique vers Grand Line. Le **Log Pose** se règle en six heures de jeu au Cap des Jumeaux, puis permet de rejoindre **Whisky Peak**.
 
@@ -31,11 +33,13 @@ Dans **Carte → Reverse Mountain**, relevez la route de Loguetown si elle manqu
 
 Après votre première visite d’**Alubarna**, retournez à **Nanohana** et ouvrez **Carte → Routes de Jaya**. Relevez le cap, prenez la mer, puis observez les courants et croisez les témoignages à Jaya pour compléter le dossier sur le **Knock-Up Stream**. Les deux indices peuvent être recueillis dans l’ordre de votre choix.
 
-Depuis **Activités**, ouvrez **Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
+Une fois le dossier complet, ouvrez **Carte → Routes célestes** à Jaya. Préparez la traversée et libérez tout fret en cours. Le **Knock-Up Stream** est accessible de **06 h à 11 h** et de **18 h à 23 h** incluses. Vous pouvez attendre le prochain créneau avec une action. À **Skypiea**, relevez la mer de nuages ou redescendez vers Jaya depuis le même panneau.
 
-Après votre première nouvelle escale, ouvrez **Activités → Dons**. Choisissez le Souffle des alizés pour économiser de l’énergie à la prochaine traversée, la Source claire pour récupérer ou la Mémoire des pierres pour progresser en savoir-faire. Vous pouvez changer de don un autre jour de jeu. Les trois dons partagent un usage quotidien.
+Ouvrez **Équipage → Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
 
-Ouvrez **Contacts** pour rencontrer la personne qui peut vous aider au port. Donnez-lui un coup de main sur deux jours de jeu pour accéder à son service. Chaque île garde sa propre relation.
+Après votre première nouvelle escale, ouvrez **Équipage → Dons**. Choisissez le Souffle des alizés pour économiser de l’énergie à la prochaine traversée, la Source claire pour récupérer ou la Mémoire des pierres pour progresser en savoir-faire. Vous pouvez changer de don un autre jour de jeu. Les trois dons partagent un usage quotidien.
+
+Ouvrez **Port → Contacts** pour rencontrer la personne qui peut vous aider au port. Donnez-lui un coup de main sur deux jours de jeu pour accéder à son service. Chaque île garde sa propre relation.
 
 Utilisez **Sauvegardes** pour exporter votre partie en JSON ou la réimporter. La reprise automatique utilise le stockage du navigateur sur l’adresse du jeu. Avant de changer de navigateur, d’appareil ou de port, exportez la partie.
 

@@ -13,6 +13,7 @@ import {
   type GameState,
   type PortContract,
 } from "./sim";
+import { skypiea } from "./sim/content";
 import "./port-contracts.css";
 
 const formatNumber = new Intl.NumberFormat("fr");
@@ -343,7 +344,9 @@ export function PortContracts({
         </div>
       ) : (
         <p className="port-contract-note">
-          Aucun contrat disponible dans ce port.
+          {state.location === skypiea.id
+            ? "Les contrats maritimes sont proposés à Jaya."
+            : "Aucun contrat disponible dans ce port."}
         </p>
       )}
     </section>

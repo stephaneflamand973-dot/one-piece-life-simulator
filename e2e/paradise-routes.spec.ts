@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { recover } from "./grand-line-journey";
+import { openVoyage } from "./voyage-navigation";
 
 const cape = "Cap des Jumeaux";
 const whiskyPeak = "Whisky Peak";
@@ -32,6 +34,7 @@ async function settleEncounter(page: Page) {
 }
 
 async function sailCoast(page: Page, destination: string) {
+  await openVoyage(page, "Carte");
   await coastalDeparture(page, destination).click();
   await expect(islandCard(page, destination)).toContainText("Escale actuelle");
   await settleEncounter(page);
@@ -53,8 +56,10 @@ async function reachWhiskyPeak(page: Page) {
     .getByRole("button", { name: "Relever la route de Loguetown", exact: true })
     .click();
   await sailCoast(page, "Loguetown");
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Travailler", exact: true }).click();
   await settleEncounter(page);
+  await openVoyage(page, "Carte");
   await chart(page)
     .getByRole("button", { name: "Franchir Reverse Mountain", exact: true })
     .click();
@@ -63,7 +68,7 @@ async function reachWhiskyPeak(page: Page) {
     .click();
   await expect(islandCard(page, cape)).toContainText("Escale actuelle");
   await settleEncounter(page);
-  await page.getByRole("button", { name: "Se reposer", exact: true }).click();
+  await recover(page);
   await sailCoast(page, whiskyPeak);
 }
 
@@ -108,7 +113,6 @@ test("ouvre les liaisons du Paradis, livre à Little Garden puis rejoint Drum av
     name: `Accepter le contrat pour ${littleGarden}`,
     exact: true,
   });
-  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
   const chartRoute = routes.getByRole("button", {
     name: "Relever le cap vers Little Garden",
     exact: true,
@@ -129,18 +133,23 @@ test("ouvre les liaisons du Paradis, livre à Little Garden puis rejoint Drum av
   expect(await readClock(page)).toBe(beforeChart + 1);
   await expect(routes).toContainText(/Encore 8 h de jeu avant Little Garden/);
   await expect(coastalDeparture(page, littleGarden)).toBeDisabled();
+  await openVoyage(page, "Port", "Contrats");
   await expect(littleGardenOffer).toHaveCount(0);
 
+  await openVoyage(page, "Carte");
   await page.reload();
   await expect(islandCard(page, whiskyPeak)).toContainText("Escale actuelle");
   await expect(routes).toContainText(/Encore 8 h de jeu avant Little Garden/);
   await expect(coastalDeparture(page, littleGarden)).toBeDisabled();
-  await rest.click();
+  await recover(page);
+  await openVoyage(page, "Carte");
   await expect(routes).toContainText(/Encore 2 h de jeu avant Little Garden/);
   await expect(coastalDeparture(page, littleGarden)).toBeDisabled();
-  await rest.click();
+  await recover(page);
+  await openVoyage(page, "Carte");
   await expect(routes).toContainText("Log Pose réglé sur Little Garden.");
   await expect(coastalDeparture(page, littleGarden)).toBeEnabled();
+  await openVoyage(page, "Port", "Contrats");
   await expect(offers).toHaveCount(2);
   await expect(
     contracts.getByRole("button", {
@@ -150,10 +159,12 @@ test("ouvre les liaisons du Paradis, livre à Little Garden puis rejoint Drum av
   ).toBeVisible();
   await littleGardenOffer.click();
   await sailCoast(page, littleGarden);
+  await openVoyage(page, "Port", "Contrats");
   await contracts
     .getByRole("button", { name: "Livrer la cargaison", exact: true })
     .click();
   await expect(contracts).toContainText(/Livraisons terminées\s*1/);
+  await openVoyage(page, "Carte");
   await expect(coastalDeparture(page, cape)).toBeDisabled();
 
   const mission = routes.getByRole("button", {
@@ -177,10 +188,12 @@ test("ouvre les liaisons du Paradis, livre à Little Garden puis rejoint Drum av
   expect(await readStat(page, "Compétence")).toBe(skillBefore + 2);
   await expect(coastalDeparture(page, drum)).toBeEnabled();
   await sailCoast(page, drum);
+  await openVoyage(page, "Port", "Contrats");
   await expect(offers).toHaveCount(1);
   await expect(offers.first()).toHaveAccessibleName(
     `Accepter le contrat pour ${littleGarden}`,
   );
+  await openVoyage(page, "Carte");
   await expect(coastalDeparture(page, littleGarden)).toBeEnabled();
   await expect(coastalDeparture(page, whiskyPeak)).toBeDisabled();
   await expect(coastalDeparture(page, cape)).toBeDisabled();

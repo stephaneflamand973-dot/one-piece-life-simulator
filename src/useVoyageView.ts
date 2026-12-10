@@ -1,0 +1,133 @@
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
+import type { VoyageView } from "./VoyageNavigation";
+
+export const portViews = [
+  { id: "port-contacts-title", label: "Contacts" },
+  { id: "voyage-contracts-title", label: "Contrats" },
+  { id: "voyage-market-title", label: "Marché" },
+] as const;
+
+export const crewViews = [
+  { id: "voyage-career-title", label: "Carrière" },
+  { id: "voyage-pirate-title", label: "Pavillon" },
+  { id: "voyage-gifts-title", label: "Dons" },
+  { id: "voyage-duel-title", label: "Duel" },
+] as const;
+
+function findView(id: string): VoyageView | null {
+  if (id === "voyage-activities-title") return "stop";
+  if (id === "voyage-journal-title") return "journal";
+  if (id === "voyage-port-title" || portViews.some((panel) => panel.id === id))
+    return "port";
+  if (id === "voyage-crew-title" || crewViews.some((panel) => panel.id === id))
+    return "crew";
+  if (
+    id.startsWith("voyage-island-") ||
+    [
+      "voyage-chart-title",
+      "voyage-departures-title",
+      "voyage-atlas-title",
+      "voyage-grand-line-title",
+      "voyage-paradise-title",
+      "voyage-alabasta-title",
+      "voyage-jaya-title",
+      "voyage-sky-title",
+    ].includes(id)
+  )
+    return "map";
+  return null;
+}
+
+function revealTitle(id: string) {
+  const heading = document.getElementById(id);
+  if (!heading) return;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: "start" });
+}
+
+function duelTarget(id: string, isDueling: boolean) {
+  return isDueling && (!id || id === "voyage-crew-title")
+    ? "voyage-duel-title"
+    : id;
+}
+
+export function useVoyageView(isDueling: boolean, pirate: boolean) {
+  const [target, setTarget] = useState(() =>
+    duelTarget(window.location.hash.slice(1), isDueling),
+  );
+  const requestedFocus = useRef(Boolean(findView(target)));
+  const active = findView(target) ?? (isDueling ? "crew" : "stop");
+  const port = portViews.find(({ id }) => id === target)?.id ?? portViews[0].id;
+  const crewTarget =
+    crewViews.find(({ id }) => id === target)?.id ??
+    (isDueling ? "voyage-duel-title" : crewViews[0].id);
+  const crew =
+    !pirate && crewTarget === "voyage-pirate-title"
+      ? crewViews[0].id
+      : crewTarget;
+
+  useEffect(() => {
+    function syncLocation() {
+      const id = duelTarget(window.location.hash.slice(1), isDueling);
+      if (id && !findView(id)) return;
+      requestedFocus.current = true;
+      setTarget(id);
+    }
+    window.addEventListener("hashchange", syncLocation);
+    return () => window.removeEventListener("hashchange", syncLocation);
+  }, [isDueling]);
+
+  useLayoutEffect(() => {
+    if (!requestedFocus.current) return;
+    requestedFocus.current = false;
+    if (
+      target === "voyage-duel-title" &&
+      duelTarget(window.location.hash.slice(1), isDueling) === target &&
+      window.location.hash !== `#${target}`
+    ) {
+      window.history.replaceState(null, "", `#${target}`);
+    }
+    if (findView(target))
+      revealTitle(!pirate && target === "voyage-pirate-title" ? crew : target);
+    else if (!target)
+      revealTitle(isDueling ? "voyage-duel-title" : "voyage-activities-title");
+  }, [target, isDueling, crew, pirate]);
+
+  function navigate(event: MouseEvent<HTMLElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    if (!(event.target instanceof Element)) return;
+    const href = event.target.closest("a[href^='#']")?.getAttribute("href");
+    if (!href) return;
+    const id = duelTarget(href.slice(1), isDueling);
+    if (id === "voyage-encounter-title") {
+      event.preventDefault();
+      revealTitle(id);
+      return;
+    }
+    if (!findView(id)) return;
+    event.preventDefault();
+    if (id === target) {
+      revealTitle(id);
+      return;
+    }
+    window.history.pushState(null, "", `#${id}`);
+    requestedFocus.current = true;
+    setTarget(id);
+  }
+
+  return { active, port, crew, navigate };
+}

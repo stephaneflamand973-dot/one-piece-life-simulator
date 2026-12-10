@@ -10,21 +10,24 @@ import {
   nanohana,
   offer,
   reachDrum,
+  recover,
   readClock,
   readStat,
-  rest,
   sailCoast,
+  takeFreight,
 } from "./grand-line-journey";
+import { openVoyage } from "./voyage-navigation";
 
 async function restUntil(page: Page, canLeave: (hour: number) => boolean) {
   for (let count = 0; count < 4; count += 1) {
     if (canLeave((await readClock(page)) % 24)) return;
-    await rest(page).click();
+    await recover(page);
   }
   throw new Error("Créneau de départ introuvable après les repos.");
 }
 
 async function checkPurchaseForecast(page: Page) {
+  await openVoyage(page, "Port", "Marché");
   const market = page.getByRole("region", {
     name: "Marché du port",
     exact: true,
@@ -48,9 +51,13 @@ async function checkPurchaseForecast(page: Page) {
   await expect(market).toContainText(
     new RegExp(`Caravane · 8 h · ${departureEnergy} énergie · 12 pièces`),
   );
+  await openVoyage(page, "Carte");
   await expect(coast).toContainText(new RegExp(`${currentEnergy} énergie`));
+  await openVoyage(page, "Port", "Marché");
+  await market.getByLabel("Marchandise", { exact: true }).selectOption("tea");
   await buy.click();
   expect((await readClock(page)) % 24).toBe(hour + 1);
+  await openVoyage(page, "Carte");
   await expect(coast).toContainText(new RegExp(`${departureEnergy} énergie`));
 }
 
@@ -82,11 +89,12 @@ test("ouvre Alabasta, livre par caravane et vérifie l’effet de la chaleur", a
   await page.reload();
   await expect(islandCard(page, drum)).toContainText("Escale actuelle");
   await expect(routes.getByRole("link", { name: /Nanohana/ })).toBeVisible();
-  await rest(page).click();
-  await offer(page, nanohana).click();
+  await recover(page);
+  await takeFreight(page, nanohana);
   await sailCoast(page, nanohana);
   await deliver(page, 2);
 
+  await openVoyage(page, "Carte");
   await expect(islandCard(page, alubarna)).toHaveCount(0);
   const oases = routes.getByRole("button", {
     name: "Ravitailler les oasis",
@@ -119,10 +127,12 @@ test("ouvre Alabasta, livre par caravane et vérifie l’effet de la chaleur", a
     name: "Dons de l’Aube",
     exact: true,
   });
+  await openVoyage(page, "Équipage", "Dons");
   await gifts
     .getByRole("button", { name: "Choisir Souffle des alizés", exact: true })
     .click();
   await restUntil(page, (hour) => hour >= 6 && hour <= 11);
+  await openVoyage(page, "Carte");
   const hotDeparture = caravan(page, alubarna);
   await expect(hotDeparture).toBeEnabled();
   const alubarnaCard = islandCard(page, alubarna);
@@ -143,18 +153,23 @@ test("ouvre Alabasta, livre par caravane et vérifie l’effet de la chaleur", a
   expect(await readStat(page, "Pièces")).toBe(hotCoins - 12);
   await expect(islandCard(page, alubarna)).toContainText("Escale actuelle");
   await expect(page.locator(".voyage-encounter")).toHaveCount(0);
+  await openVoyage(page, "Équipage", "Dons");
   await expect(gifts).toContainText("Don disponible aujourd’hui");
 
+  await openVoyage(page, "Carte");
   await page.reload();
   await expect(islandCard(page, alubarna)).toContainText("Escale actuelle");
   await expect(caravan(page, nanohana)).toBeEnabled();
   await checkPurchaseForecast(page);
   const inlandOffer = offer(page, nanohana);
+  await openVoyage(page, "Port", "Contrats");
   await expect(
     contracts(page).getByRole("button", { name: /^Accepter le contrat pour / }),
   ).toHaveCount(1);
   await restUntil(page, (hour) => hour >= 23 || hour < 5);
+  await openVoyage(page, "Port", "Contrats");
   await inlandOffer.click();
+  await openVoyage(page, "Carte");
   const coastCard = islandCard(page, nanohana);
   await expect(coastCard).toContainText(/Départ aux heures fraîches/i);
   const beforeFresh = await readClock(page);
@@ -166,7 +181,8 @@ test("ouvre Alabasta, livre par caravane et vérifie l’effet de la chaleur", a
   expect(await readStat(page, "Santé")).toBe(freshHealth);
   await deliver(page, 3);
   await page.reload();
-  await expect(islandCard(page, nanohana)).toContainText("Escale actuelle");
   await expect(contracts(page)).toContainText(/Livraisons terminées\s*3/);
+  await openVoyage(page, "Carte");
+  await expect(islandCard(page, nanohana)).toContainText("Escale actuelle");
   await expect(relays).toHaveCount(0);
 });

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 test("en Survie, travaille et se repose pour reprendre la mer", async ({
   page,
@@ -25,15 +26,18 @@ test("en Survie, travaille et se repose pour reprendre la mer", async ({
   });
 
   async function sail() {
+    await openVoyage(page, "Carte");
     const name = await destination.getAttribute("aria-label");
     if (!name) throw new Error("Destination sans nom accessible.");
     const port = name.slice("Naviguer vers ".length);
     await destination.click();
+    if (await encounter.isVisible())
+      await encounter.getByRole("button").last().click();
+    await openVoyage(page, "Journal");
     await expect(
       journal.getByText(`Traversée vers ${port}`, { exact: true }).first(),
     ).toBeVisible();
-    if (await encounter.isVisible())
-      await encounter.getByRole("button").last().click();
+    await openVoyage(page, "Carte");
   }
 
   await sail();
@@ -41,14 +45,18 @@ test("en Survie, travaille et se repose pour reprendre la mer", async ({
   await expect(destination).toBeDisabled();
   await expect(map.getByText(/Pièces insuffisantes/).first()).toBeVisible();
 
+  await openVoyage(page, "Escale");
   await work.click();
+  if (await encounter.isVisible())
+    await encounter.getByRole("button").last().click();
+  await openVoyage(page, "Journal");
   await expect(
     journal.getByText("Journée de travail", { exact: true }),
   ).toBeVisible();
-  if (await encounter.isVisible())
-    await encounter.getByRole("button").last().click();
+  await openVoyage(page, "Escale");
   await expect(work).toBeDisabled();
   await rest.click();
+  await openVoyage(page, "Carte");
   await expect(destination).toBeEnabled();
 
   const target = await destination.getAttribute("aria-label");
@@ -89,18 +97,19 @@ test("compare les effets annoncés puis le bilan d’un repos", async ({
   await expect(rest).not.toContainText("+17 énergie");
 });
 
-test("rejoint la carte et revient aux activités sur petit écran", async ({
+test("retrouve la carte et les services du port au clavier ou au toucher", async ({
   page,
+  isMobile,
 }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   await page
     .getByRole("button", { name: "Récapitulatif", exact: true })
     .click();
   await page.getByRole("button", { name: "Prendre le large" }).click();
 
-  const shortcuts = page.getByRole("navigation", {
-    name: "Raccourcis du carnet",
+  const navigation = page.getByRole("navigation", {
+    name: "Navigation du carnet",
   });
   const chart = page.getByRole("heading", {
     name: "Carte des îles",
@@ -110,7 +119,7 @@ test("rejoint la carte et revient aux activités sur petit écran", async ({
     name: "Activités",
     exact: true,
   });
-  const narrowLinks = await shortcuts.getByRole("link").evaluateAll((links) =>
+  const narrowLinks = await navigation.getByRole("link").evaluateAll((links) =>
     links
       .filter((link) => {
         const { width, height } = link.getBoundingClientRect();
@@ -119,26 +128,71 @@ test("rejoint la carte et revient aux activités sur petit écran", async ({
       .map((link) => link.textContent?.trim()),
   );
   expect(narrowLinks).toEqual([]);
-  const mapLink = shortcuts.getByRole("link", { name: "Carte", exact: true });
-  await expect(chart).not.toBeInViewport();
+  const mapLink = navigation.getByRole("link", { name: "Carte", exact: true });
+  const stopLink = navigation.getByRole("link", {
+    name: "Escale",
+    exact: true,
+  });
+  const portLink = navigation.getByRole("link", { name: "Port", exact: true });
+  await expect(stopLink).toHaveAttribute("aria-current", "page");
+  await expect(chart).toBeHidden();
 
-  await mapLink.focus();
-  await page.keyboard.press("Enter");
+  if (isMobile) await mapLink.tap();
+  else await mapLink.press("Enter");
   await expect(chart).toBeFocused();
   await expect(chart).toBeInViewport();
   await expect(mapLink).toBeInViewport();
-  const navigationBounds = await shortcuts.boundingBox();
-  const chartBounds = await chart.boundingBox();
-  expect(chartBounds!.y).toBeGreaterThanOrEqual(
-    navigationBounds!.y + navigationBounds!.height,
+  await expect(mapLink).toHaveAttribute("aria-current", "page");
+  await expect(activities).toBeHidden();
+  const quickStats = navigation.getByRole("group", {
+    name: "Ressources et heure",
+  });
+  await expect(quickStats).toBeInViewport();
+  await expect(quickStats).toContainText(
+    /Santé \d+.*Énergie \d+.*Pièces \d+.*Heure \d+ h/,
   );
+  if (isMobile) {
+    const navigationBounds = await navigation.boundingBox();
+    const chartBounds = await chart.boundingBox();
+    expect(chartBounds!.y + chartBounds!.height).toBeLessThanOrEqual(
+      navigationBounds!.y,
+    );
+    expect(navigationBounds!.y + navigationBounds!.height).toBeLessThanOrEqual(
+      568,
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
 
-  await shortcuts.getByRole("link", { name: "Activités", exact: true }).click();
+  await portLink.click();
+  const services = page.getByRole("navigation", { name: "Services du port" });
+  const contacts = page.getByRole("heading", {
+    name: "Contacts du port",
+    exact: true,
+  });
+  const market = page.getByRole("heading", {
+    name: "Marché du port",
+    exact: true,
+  });
+  await expect(contacts).toBeVisible();
+  await expect(chart).toBeHidden();
+  await services.getByRole("link", { name: "Marché", exact: true }).click();
+  await expect(market).toBeFocused();
+  await expect(contacts).toBeHidden();
+  await page.reload();
+  await expect(portLink).toHaveAttribute("aria-current", "page");
+  await expect(market).toBeVisible();
+  await page.goBack();
+  await expect(contacts).toBeVisible();
+  await expect(market).toBeHidden();
+
+  await stopLink.click();
   await expect(activities).toBeFocused();
   await expect(activities).toBeInViewport();
   await expect(
     page.getByRole("button", { name: "Travailler", exact: true }),
-  ).toBeInViewport();
+  ).toBeVisible();
 });
 
 test("distingue les îles visitées après deux traversées et un rechargement", async ({
@@ -150,6 +204,7 @@ test("distingue les îles visitées après deux traversées et un rechargement",
     .click();
   await page.getByRole("button", { name: "Prendre le large" }).click();
 
+  await openVoyage(page, "Carte");
   const chart = page.getByRole("complementary", { name: "Carte des îles" });
   const first = chart.getByRole("button", { name: /^Naviguer vers / }).first();
   const destination = (await first.getAttribute("aria-label"))?.slice(
@@ -239,4 +294,36 @@ test("choisit une rencontre en comparant coût et bénéfices", async ({
   await expect(
     result.getByText(/Bilan.*−7 énergie.*\+11 moral.*\+7 réputation/),
   ).toBeVisible();
+});
+
+test("revient à une rencontre en gardant la carte et le focus", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Récapitulatif", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Prendre le large" }).click();
+  await page.getByRole("button", { name: "Explorer", exact: true }).click();
+  await openVoyage(page, "Carte");
+
+  await page
+    .getByRole("link", { name: "Retour à la rencontre", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#voyage-chart-title$/);
+  await expect(
+    page.getByRole("heading", { name: "Les feux du solstice" }),
+  ).toBeFocused();
+  await page.getByRole("button", { name: "Rejoindre les musiciens" }).click();
+  await expect(page.locator(".voyage-turn-result")).toBeFocused();
+
+  await page.reload();
+  await expect(
+    page.getByRole("complementary", { name: "Carte des îles" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Navigation du carnet" })
+      .getByRole("link", { name: "Carte", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
 });

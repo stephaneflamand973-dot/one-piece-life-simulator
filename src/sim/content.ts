@@ -63,6 +63,13 @@ export const jaya: Island = {
     "À Mock Town, les équipages échangent des récits d’îles célestes. Au large, des courants violents soulèvent la mer à des heures difficiles à prévoir.",
 };
 
+export const skypiea: Island = {
+  id: "skypiea",
+  name: "Skypiea",
+  description:
+    "L’île des Anges borde la mer de nuages. À l’arrivée, des balises flottantes guident les équipages vers la plage.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",

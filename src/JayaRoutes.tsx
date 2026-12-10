@@ -201,6 +201,10 @@ export function JayaRoutes({
             de Jaya. Cette colonne d’eau peut soulever un navire vers la mer du
             ciel.
           </p>
+          <a className="grand-line-link" href="#voyage-sky-title">
+            Voir les préparatifs du passage{" "}
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
       )}
     </section>

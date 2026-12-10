@@ -6,6 +6,7 @@ import {
   littleGarden,
   loguetown,
   nanohana,
+  skypiea,
   twinCape,
   whiskyPeak,
 } from "./content";
@@ -29,6 +30,7 @@ export const grandLinePortIds: readonly string[] = [
   nanohana.id,
   alubarna.id,
   jaya.id,
+  skypiea.id,
 ];
 const crossingEffects = { health: -6, morale: 6, reputation: 4 };
 
@@ -53,6 +55,7 @@ export function areGrandLineNeighbors(
   originId: string,
   destinationId: string,
 ): boolean {
+  if (originId === skypiea.id || destinationId === skypiea.id) return false;
   if (originId === jaya.id) return destinationId === nanohana.id;
   if (destinationId === jaya.id) return originId === nanohana.id;
   const originIndex = grandLinePortIds.indexOf(originId);
@@ -90,6 +93,10 @@ export function getRegionPassageBlockReason(
   if (!isGrandLinePort(destinationId))
     return "Le passage de Reverse Mountain est à sens unique. East Blue reste derrière vous.";
   if (destinationId === state.location) return null;
+  if (state.location === skypiea.id)
+    return "Redescendez vers Jaya via les Routes célestes.";
+  if (destinationId === skypiea.id)
+    return "Le passage vers Skypiea se prépare à Jaya, dans les Routes célestes.";
   if (!areGrandLineNeighbors(state.location, destinationId))
     return "Cette escale demande de suivre les liaisons de la carte.";
   if (state.location === twinCape.id && hoursUntilLogPoseReady(state) > 0)

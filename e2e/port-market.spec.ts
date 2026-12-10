@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 async function startVoyage(page: Page, merchant = false) {
   await page.goto("/");
@@ -13,6 +14,7 @@ async function startVoyage(page: Page, merchant = false) {
   await page
     .getByRole("button", { name: "Prendre le large", exact: true })
     .click();
+  await openVoyage(page, "Port", "Marché");
 }
 
 function market(page: Page) {
@@ -94,10 +96,12 @@ test("charge trois unités, reprend sa cale et revend à un port plus rémunéra
     .trim()
     .match(/^Voir (.+) sur la carte$/)?.[1];
   if (!destination) throw new Error("Conseil de revente sans destination.");
+  await openVoyage(page, "Carte");
   const map = page.getByRole("complementary", { name: "Carte des îles" });
   const fare = await readAmount(
     map.locator("#voyage-coastal-cost").getByText(/^\d+ pièces$/),
   );
+  await openVoyage(page, "Port", "Marché");
   const destinationQuote = panel
     .getByRole("table", { name: "Cours des autres ports" })
     .getByRole("row")
@@ -152,6 +156,7 @@ test("charge trois unités, reprend sa cale et revend à un port plus rémunéra
   ).toBeVisible();
   await resolveEncounter(page);
 
+  await openVoyage(page, "Port", "Marché");
   const destinationQuotes = await readQuotes(panel);
   const destinationGood = destinationQuotes.find(
     (quote) => quote.good === good.good,
@@ -168,6 +173,7 @@ test("charge trois unités, reprend sa cale et revend à un port plus rémunéra
   await expect(destinationGood.cargo).toHaveText("0");
   await expect(sell).toBeDisabled();
 
+  await openVoyage(page, "Journal");
   const journal = page.getByRole("list", { name: "Historique des événements" });
   await expect(
     journal.getByText("Achat au marché", { exact: true }),

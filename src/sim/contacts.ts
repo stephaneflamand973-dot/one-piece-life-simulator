@@ -205,6 +205,14 @@ const profiles: Partial<Record<string, ContactProfile>> = {
     help: "Vous aidez Mara à classer les relevés des derniers équipages.",
     service: "advice",
   },
+  skypiea: {
+    name: "Luma",
+    role: "Artisane de l’île des Anges",
+    description:
+      "Luma entretient les abris des voyageurs et explique comment lire les chemins dans la mer de nuages.",
+    help: "Vous aidez Luma à dégager les repères laissés par la dernière averse de nuages.",
+    service: "care",
+  },
 };
 
 const fallback: ContactProfile = {

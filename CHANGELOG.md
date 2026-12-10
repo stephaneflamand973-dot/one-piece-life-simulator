@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 0.14.0 · 10 décembre 2026
+
+- Carnet réorganisé en cinq vues. Barre de navigation au bas de l’écran sur mobile, à gauche sur ordinateur. Les services du port et les options d’équipage disposent de leurs propres sous-rubriques.
+- Carte ordonnée par lieu actuel, départs directs et autres escales. Création simplifiée avec une progression lisible et ses commandes principales à portée du pouce.
+
+- Skypiea devient jouable depuis Jaya après le dossier du Knock-Up Stream. Préparez le navire et choisissez un créneau de départ.
+- À l’île des Anges, relevez la mer de nuages, rencontrez Luma ou recrutez Éole. La descente vers Jaya reste possible sans frais en pièces.
+- La préparation et le relevé restent dans la sauvegarde. La carte et le fret utilisent les liaisons propres à chaque mode de voyage.
+
 ## 0.13.0 · 9 décembre 2026
 
 - Jaya devient une escale jouable après la première visite d’Alubarna. Le cap se relève à Nanohana, puis la liaison maritime accepte le fret dans les deux sens.

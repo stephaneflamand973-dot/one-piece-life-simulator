@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 async function startVoyage(page: Page, fast = false) {
   await page.goto("/");
@@ -38,6 +39,7 @@ async function readOfferAmount(offer: Locator, label: string) {
 }
 
 async function selectOffer(page: Page) {
+  await openVoyage(page, "Port", "Contrats");
   const contracts = contractsPanel(page);
   const accept = contracts
     .getByRole("button", { name: /^Accepter le contrat pour / })
@@ -107,6 +109,7 @@ test("livre un contrat repris après rechargement et touche la récompense une s
     currentIsland.getByRole("heading", { name: destination, exact: true }),
   ).toBeVisible();
   await resolveEncounter(page);
+  await openVoyage(page, "Port", "Contrats");
   await expect(deliver).toBeEnabled();
 
   const beforeDelivery = await readWallet(page);
@@ -119,6 +122,7 @@ test("livre un contrat repris après rechargement et touche la récompense une s
     exact: true,
   });
   await expect(completed).toBeVisible();
+  await openVoyage(page, "Journal");
   const journalEntry = page
     .getByRole("list", { name: "Historique des événements" })
     .getByRole("listitem")
@@ -130,9 +134,10 @@ test("livre un contrat repris après rechargement et touche la récompense une s
   await expect(wallet(page)).toHaveText(
     String(beforeDelivery + reward + deposit),
   );
+  await expect(journalEntry).toHaveCount(1);
+  await openVoyage(page, "Port", "Contrats");
   await expect(deliver).toHaveCount(0);
   await expect(completed).toBeVisible();
-  await expect(journalEntry).toHaveCount(1);
 });
 
 test("laisse passer l’échéance et abandonne sans récupérer la caution", async ({
@@ -145,7 +150,9 @@ test("laisse passer l’échéance et abandonne sans récupérer la caution", as
   const expired = contracts.getByText("Délai expiré", { exact: true });
   for (let turn = 0; turn < 10; turn += 1) {
     if (await expired.isVisible()) break;
+    await openVoyage(page, "Escale");
     await rest.click();
+    await openVoyage(page, "Port", "Contrats");
   }
   await expect(expired).toBeVisible();
   const deliver = contracts.getByRole("button", {

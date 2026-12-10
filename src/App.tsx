@@ -80,6 +80,13 @@ export function App() {
     )
       return;
     const next = startGame(world, character);
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search,
+      );
+    }
     if (save(next)) clearSetupDraft();
     showVoyage(next);
   }

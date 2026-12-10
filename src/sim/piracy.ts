@@ -67,6 +67,7 @@ const portRecruits: Readonly<Record<string, PirateMember>> = {
   nanohana: { name: "Safi", role: "Cambusière" },
   alubarna: { name: "Amin", role: "Cartographe" },
   jaya: { name: "Iska", role: "Vigie" },
+  skypiea: { name: "Éole", role: "Navigatrice du ciel" },
 };
 
 const formatBounty = new Intl.NumberFormat("fr");

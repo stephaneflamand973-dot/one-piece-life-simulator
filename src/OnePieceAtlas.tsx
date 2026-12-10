@@ -65,6 +65,11 @@ const chapters = [
           "Mock Town accueille les équipages de Jaya. Au large, le Knock-Up Stream projette l’eau vers le ciel. Dans le carnet, relevez le cap de Jaya depuis Nanohana après une escale à Alubarna, puis comparez les observations du courant et les témoignages.",
       },
       {
+        name: "Skypiea et l’île des Anges",
+        description:
+          "Skypiea se trouve dans les mers du ciel. Dans le carnet, l’île des Anges accueille les voyageurs partis de Jaya par le Knock-Up Stream. Un relevé de la mer de nuages permet de repérer les courants de retour.",
+      },
+      {
         name: "Port-Écume",
         description:
           "Votre port de départ se trouve dans un archipel d’East Blue créé pour le jeu. La graine du monde détermine les autres escales de cet archipel.",

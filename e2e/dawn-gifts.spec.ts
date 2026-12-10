@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 const firstPort = "Relais du Souffle";
 const startingPort = "Port-Écume";
@@ -37,6 +38,7 @@ function islandCard(page: Page, island: string) {
 }
 
 async function sailCoast(page: Page, island: string) {
+  await openVoyage(page, "Carte");
   const card = islandCard(page, island);
   await card
     .getByRole("button", { name: `Naviguer vers ${island}`, exact: true })
@@ -96,7 +98,7 @@ test("débloque un don de soin et conserve le quota en changeant de don", async 
     exact: true,
   });
 
-  await page.getByRole("link", { name: "Dons", exact: true }).click();
+  await openVoyage(page, "Équipage", "Dons");
   await expect(
     panel.getByRole("heading", { name: "Dons de l’Aube", exact: true }),
   ).toBeFocused();
@@ -106,6 +108,7 @@ test("débloque un don de soin et conserve le quota en changeant de don", async 
 
   await sailCoast(page, firstPort);
   await resolveEncounter(page);
+  await openVoyage(page, "Équipage", "Dons");
   await expect(spring).toBeEnabled();
   const beforeChoice = await readClock(page);
   if (isMobile) {
@@ -139,23 +142,27 @@ test("débloque un don de soin et conserve le quota en changeant de don", async 
   await expect(stat(page, "Énergie")).toHaveText(String(energy + 10));
   await expect(invoke).toBeDisabled();
   await expect(
-    journal(page).getByText("Puiser à la source", { exact: true }),
-  ).toHaveCount(1);
-  await expect(
     panel.getByText("Don utilisé aujourd’hui", { exact: true }),
   ).toBeVisible();
+  await openVoyage(page, "Journal");
+  await expect(
+    journal(page).getByText("Puiser à la source", { exact: true }),
+  ).toHaveCount(1);
 
+  await openVoyage(page, "Équipage", "Dons");
   await page.reload();
   await expect(invoke).toBeDisabled();
   await expect(
     panel.getByText("Don utilisé aujourd’hui", { exact: true }),
   ).toBeVisible();
+  await openVoyage(page, "Escale");
   const rest = page.getByRole("button", { name: "Se reposer", exact: true });
   for (let turn = 0; turn < 4 && (await readClock(page)).day === 1; turn += 1)
     await rest.click();
   expect((await readClock(page)).day).toBe(2);
   await page.getByRole("button", { name: "S’entraîner", exact: true }).click();
   await resolveEncounter(page);
+  await openVoyage(page, "Équipage", "Dons");
   await invoke.click();
   await expect(echo).toBeEnabled();
   await echo.click();
@@ -186,10 +193,12 @@ test("applique le souffle à la première traversée puis rend le coût normal",
   const offshoreCost = details.locator(".voyage-cost");
   const originalOffshore = await energyCost(offshoreCost);
 
+  await openVoyage(page, "Équipage", "Dons");
   await chooseGift(page, "Souffle des alizés").click();
   await expect(
     gifts(page).getByText("Don disponible aujourd’hui", { exact: true }),
   ).toBeVisible();
+  await openVoyage(page, "Carte");
   expect(await energyCost(coastalCost)).toBe(originalCoast - 8);
   expect(await energyCost(offshoreCost)).toBe(originalOffshore - 8);
   const beforeOffshore = await readStat(page, "Énergie");
@@ -204,6 +213,7 @@ test("applique le souffle à la première traversée puis rend le coût normal",
     String(beforeOffshore - originalOffshore + 8),
   );
   expect(await energyCost(coastalCost)).toBe(originalCoast);
+  await openVoyage(page, "Journal");
   const journalEntry = journal(page)
     .getByRole("listitem")
     .filter({ hasText: `Traversée vers ${startingPort}` });
@@ -211,6 +221,7 @@ test("applique le souffle à la première traversée puis rend le coût normal",
 
   await page.reload();
   await resolveEncounter(page);
+  await openVoyage(page, "Équipage", "Dons");
   await expect(
     gifts(page).getByText("Don utilisé aujourd’hui", { exact: true }),
   ).toBeVisible();

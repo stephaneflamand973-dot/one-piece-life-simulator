@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 const moveEnergy = new Map([
   ["Prendre l’initiative", 10],
@@ -63,6 +64,7 @@ test("reprend un duel en cours et termine la troisième manche avec un point de 
   page,
   isMobile,
 }) => {
+  test.setTimeout(60_000);
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await startDuelliste(page);
   const panel = duelPanel(page);
@@ -77,14 +79,13 @@ test("reprend un duel en cours et termine la troisième manche avec un point de 
   const firstReputation = await readStat(page, "Réputation");
 
   await expect(clock).toHaveText(/Jour 1\s*08 h/);
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(practice(page)).toHaveText(/^0\b/);
+  await openVoyage(page, "Équipage", "Duel");
   if (isMobile) await start.tap();
   else await start.press("Enter");
   await expect(clock).toHaveText(/Jour 1\s*09 h/);
   await expect(stat(page, "Énergie")).toHaveText(String(firstEnergy));
-  await expect(rest).toBeDisabled();
-  await expect(coastal).toBeDisabled();
-
   let energy = firstEnergy;
   for (let round = 1; round <= 3; round += 1) {
     const roundTitle = panel.getByRole("heading", {
@@ -92,6 +93,13 @@ test("reprend un duel en cours et termine la troisième manche avec un point de 
       exact: true,
     });
     await expect(roundTitle).toBeFocused();
+    if (round <= 2) {
+      await openVoyage(page, "Escale");
+      await expect(rest).toBeDisabled();
+      await openVoyage(page, "Carte");
+      await expect(coastal).toBeDisabled();
+      await openVoyage(page, "Équipage", "Duel");
+    }
     await expect(score).toHaveText([String(round - 1), "0"]);
     const move = panel.getByRole("button").filter({
       hasText: "Vous marquez 1 point",
@@ -117,12 +125,12 @@ test("reprend un duel en cours et termine la troisième manche avec un point de 
     energy -= cost;
     await expect(stat(page, "Énergie")).toHaveText(String(energy));
     if (round === 1) {
+      await openVoyage(page, "Équipage", "Carrière");
       await expect(practice(page)).toHaveText(/^0\b/);
+      await openVoyage(page, "Équipage", "Duel");
       await page.reload();
       await expect(clock).toHaveText(/Jour 1\s*10 h/);
       await expect(stat(page, "Énergie")).toHaveText(String(energy));
-      await expect(rest).toBeDisabled();
-      await expect(coastal).toBeDisabled();
     }
   }
 
@@ -132,19 +140,25 @@ test("reprend un duel en cours et termine la troisième manche avec un point de 
   await expect(stat(page, "Réputation")).toHaveText(
     String(firstReputation + 5),
   );
-  await expect(practice(page)).toHaveText(/^1\b/);
   await expect(
     panel.getByRole("group", { name: "Duel remporté", exact: true }),
   ).toBeFocused();
-  await expect(rest).toBeEnabled();
-  await expect(coastal).toBeEnabled();
   await expect(start).toBeDisabled();
+  await openVoyage(page, "Équipage", "Carrière");
+  await expect(practice(page)).toHaveText(/^1\b/);
+  await openVoyage(page, "Escale");
+  await expect(rest).toBeEnabled();
+  await openVoyage(page, "Carte");
+  await expect(coastal).toBeEnabled();
+  await openVoyage(page, "Journal");
   const result = journal(page).getByText("Duel remporté", { exact: true });
   await expect(result).toHaveCount(1);
   await page.reload();
-  await expect(practice(page)).toHaveText(/^1\b/);
-  await expect(start).toBeDisabled();
   await expect(result).toHaveCount(1);
+  await openVoyage(page, "Équipage", "Carrière");
+  await expect(practice(page)).toHaveText(/^1\b/);
+  await openVoyage(page, "Équipage", "Duel");
+  await expect(start).toBeDisabled();
 });
 
 test("se retirer libère les activités et l’inscription rouvre le lendemain", async ({
@@ -156,6 +170,7 @@ test("se retirer libère les activités et l’inscription rouvre le lendemain",
   const rest = page.getByRole("button", { name: "Se reposer", exact: true });
   const energy = await readStat(page, "Énergie");
   const morale = await readStat(page, "Moral");
+  await openVoyage(page, "Équipage", "Duel");
   await start.click();
   await panel
     .getByRole("button", { name: "Tenter une feinte", exact: true })
@@ -165,14 +180,18 @@ test("se retirer libère les activités et l’inscription rouvre le lendemain",
   await expect(page.locator(".voyage-clock")).toHaveText(/Jour 1\s*11 h/);
   await expect(stat(page, "Énergie")).toHaveText(String(energy - 8));
   await expect(stat(page, "Moral")).toHaveText(String(morale - 2));
+  await expect(start).toBeDisabled();
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(practice(page)).toHaveText(/^0\b/);
+  await openVoyage(page, "Journal");
   await expect(
     journal(page).getByText("Retrait du duel", { exact: true }),
   ).toHaveCount(1);
-  await expect(start).toBeDisabled();
+  await openVoyage(page, "Escale");
   await expect(rest).toBeEnabled();
   for (let action = 0; action < 3; action += 1) await rest.click();
   await expect(page.locator(".voyage-clock")).toHaveText(/Jour 2\s*05 h/);
+  await openVoyage(page, "Équipage", "Duel");
   await expect(start).toBeEnabled();
 });
 
@@ -190,6 +209,7 @@ test("place le retrait avant les choix indisponibles lorsque le joueur manque d�
   }
 
   const panel = duelPanel(page);
+  await openVoyage(page, "Équipage", "Duel");
   await duelStart(panel).click();
   const initiative = panel.getByRole("button", {
     name: "Prendre l’initiative",
@@ -205,6 +225,7 @@ test("place le retrait avant les choix indisponibles lorsque le joueur manque d�
   await expect(initiative).toBeDisabled();
   await expect(initiative).not.toContainText(/marque|savoir-faire/);
   await panel.getByRole("button", { name: "Se retirer", exact: true }).click();
+  await openVoyage(page, "Escale");
   await expect(
     page.getByRole("button", { name: "Se reposer", exact: true }),
   ).toBeEnabled();

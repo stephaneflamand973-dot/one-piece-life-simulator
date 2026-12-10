@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 async function startVoyage(page: Page, seed: string, harsh = false) {
   await page.goto("/");
@@ -47,10 +48,7 @@ test("compare la côte et le large, navigue dans les rafales puis reprend au por
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await startVoyage(page, "AUBE-271", true);
 
-  await page
-    .getByRole("navigation", { name: "Raccourcis du carnet" })
-    .getByRole("link", { name: "Carte", exact: true })
-    .click();
+  await openVoyage(page, "Carte");
   await expect(
     chart(page).getByRole("heading", { name: "Carte des îles" }),
   ).toBeFocused();
@@ -106,6 +104,7 @@ test("compare la côte et le large, navigue dans les rafales puis reprend au por
   await expect(stat(page, "Santé")).toHaveText(String(health - 8));
   await expect(stat(page, "Énergie")).toHaveText(String(energy - 33));
   await expect(stat(page, "Pièces")).toHaveText(String(coins - 15));
+  await openVoyage(page, "Journal");
   const journal = page.getByRole("list", { name: "Historique des événements" });
   const crossing = journal
     .getByRole("listitem")
@@ -113,10 +112,12 @@ test("compare la côte et le large, navigue dans les rafales puis reprend au por
   await expect(crossing).toContainText(/Passage au large/i);
   await expect(crossing).toContainText(/rafales/i);
 
+  await openVoyage(page, "Carte");
   await page.reload();
   await expect(card).toContainText("Escale actuelle");
   await expect(clock).toHaveText(/Jour 1\s*13 h/);
   await expect(stat(page, "Santé")).toHaveText(String(health - 8));
+  await openVoyage(page, "Journal");
   await expect(crossing).toHaveCount(1);
 });
 
@@ -126,20 +127,24 @@ test("livre par le large lorsque la côte ne permet plus une remise à temps", a
   await startVoyage(page, "Escale-314");
   const island = "Relais du Souffle";
   const contracts = page.getByRole("region", { name: "Contrats du port" });
+  await openVoyage(page, "Port", "Contrats");
   await contracts
     .getByRole("button", {
       name: `Accepter le contrat pour ${island}`,
       exact: true,
     })
     .click();
+  await openVoyage(page, "Escale");
   const rest = page.getByRole("button", { name: "Se reposer", exact: true });
   for (let turn = 0; turn < 4; turn += 1) await rest.click();
+  await openVoyage(page, "Port", "Contrats");
   const active = contracts.getByRole("article");
   const remaining = active
     .getByText("Temps restant", { exact: true })
     .locator("xpath=following-sibling::dd[1]");
   await expect(remaining).toHaveText("5 h");
 
+  await openVoyage(page, "Carte");
   const card = islandCard(page, island);
   await expect(
     card.getByText("Trop tard par la côte, même sans événement."),
@@ -155,6 +160,7 @@ test("livre par le large lorsque la côte ne permet plus une remise à temps", a
     })
     .click();
   await expect(card).toContainText("Escale actuelle");
+  await openVoyage(page, "Port", "Contrats");
   await expect(remaining).toHaveText("2 h");
   await contracts
     .getByRole("button", { name: "Livrer la cargaison", exact: true })

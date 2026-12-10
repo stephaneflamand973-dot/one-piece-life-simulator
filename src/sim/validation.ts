@@ -9,6 +9,7 @@ import {
   littleGarden,
   loguetown,
   nanohana,
+  skypiea,
   startingIsland,
   twinCape,
   whiskyPeak,
@@ -225,6 +226,7 @@ function contracts(
   if (!record(value) || !integer(value.completed, 0, Math.floor(turn / 2)))
     return false;
   if (value.active === null) return true;
+  if (location === skypiea.id) return false;
   if (value.completed * 2 >= turn || !record(value.active)) return false;
 
   const { contract, dueAt } = value.active;
@@ -273,6 +275,9 @@ function regionalMap(
   const alabastaPrepared =
     value?.alabastaRoute === "oases" || value?.alabastaRoute === "relays";
   const jayaCharted = value?.jayaCharted === true;
+  const skyPrepared = value?.skyPrepared === true;
+  const skySurveyed = value?.skySurveyed === true;
+  const skyDiscovered = visited.includes(skypiea.id);
   const clues = value?.jayaClues;
   let jayaStudies = 0;
   if (clues !== undefined) {
@@ -289,13 +294,20 @@ function regionalMap(
       return false;
     jayaStudies = observations.length;
   }
+  if (
+    (value?.skyPrepared !== undefined && (!skyPrepared || jayaStudies !== 2)) ||
+    (skyDiscovered && !skyPrepared) ||
+    (value?.skySurveyed !== undefined && (!skySurveyed || !skyDiscovered))
+  )
+    return false;
   const additionalPorts =
     Number(littleGardenCharted) +
     Number(drumCharted) +
     Number(nanohanaCharted) +
     Number(alabastaPrepared) +
     Number(jayaCharted);
-  const regionalPorts = value === undefined ? 0 : 2 + additionalPorts;
+  const regionalPorts =
+    value === undefined ? 0 : 2 + additionalPorts + Number(skyDiscovered);
   const eastBlue = chart.slice(0, chart.length - regionalPorts);
   if (
     (eastBlue.length !== 5 && eastBlue.length !== 6) ||
@@ -318,7 +330,9 @@ function regionalMap(
     1 +
     Number(eastBlue.length === 6) +
     additionalPorts +
-    jayaStudies;
+    jayaStudies +
+    Number(skyPrepared) +
+    Number(skySurveyed);
   if (
     !integer(
       value.logReadyAt,

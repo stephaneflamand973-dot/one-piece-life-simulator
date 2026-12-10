@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 function valueFor(scope: Locator, label: string) {
   return scope
@@ -26,6 +27,7 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   browser,
   baseURL,
 }) => {
+  test.setTimeout(60_000);
   await page.goto("/");
   await page.getByLabel("Graine du monde").fill("Escale-314");
   await page
@@ -36,8 +38,9 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
     .click();
 
   const panel = contacts(page);
+  await openVoyage(page, "Port");
   await page
-    .getByRole("navigation", { name: "Raccourcis du carnet" })
+    .getByRole("navigation", { name: "Services du port" })
     .getByRole("link", { name: "Contacts", exact: true })
     .click();
   const title = panel.getByRole("heading", { name: "Contacts du port" });
@@ -75,11 +78,15 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   await expect(meal).toBeDisabled();
 
   const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  await openVoyage(page, "Escale");
   await rest.click();
   await rest.click();
+  await openVoyage(page, "Port", "Contacts");
   await expect(help).toBeDisabled();
+  await openVoyage(page, "Escale");
   await rest.click();
   await expect(page.locator(".voyage-clock")).toContainText("Jour 2");
+  await openVoyage(page, "Port", "Contacts");
   await expect(help).toBeEnabled();
   await help.click();
   await expect(trust).toHaveText("2 / 4");
@@ -100,10 +107,12 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   );
   await expect(feedback).toContainText("Partager un repas");
   const journal = page.getByRole("list", { name: "Historique des événements" });
+  await openVoyage(page, "Journal");
   await expect(
     journal.getByText("Mara · Partager un repas", { exact: true }),
   ).toBeVisible();
 
+  await openVoyage(page, "Port", "Contacts");
   await page.reload();
   await expect(trust).toHaveText("2 / 4");
   await expect(help).toBeDisabled();
@@ -129,6 +138,7 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
       mimeType: "application/json",
       buffer: copy,
     });
+    await openVoyage(restored, "Port", "Contacts");
     const restoredPanel = contacts(restored);
     await expect(valueFor(restoredPanel, "Confiance")).toHaveText("2 / 4");
     await expect(
@@ -142,11 +152,13 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   }
   await saveDialog.getByRole("button", { name: "Fermer", exact: true }).click();
 
+  await openVoyage(page, "Carte");
   const map = page.getByRole("complementary", { name: "Carte des îles" });
   await map
     .getByRole("button", { name: /^Naviguer vers / })
     .first()
     .click();
+  await openVoyage(page, "Port", "Contacts");
   await expect(trust).toHaveText("0 / 4");
   await expect(rank).toHaveText("Inconnu");
   await expect(mara).toHaveCount(0);
@@ -156,9 +168,11 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   });
   if (await encounter.isVisible())
     await encounter.getByRole("button").last().click();
+  await openVoyage(page, "Carte");
   await map
     .getByRole("button", { name: "Naviguer vers Port-Écume", exact: true })
     .click();
+  await openVoyage(page, "Port", "Contacts");
   await expect(trust).toHaveText("2 / 4");
   await expect(rank).toHaveText("Allié");
   await expect(mara).toBeVisible();

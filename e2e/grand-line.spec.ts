@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { recover } from "./grand-line-journey";
+import { openVoyage } from "./voyage-navigation";
 
 const home = "Port-Écume";
 const gateway = "Loguetown";
@@ -51,6 +53,7 @@ async function acceptEncounter(page: Page) {
 }
 
 async function sailCoast(page: Page, island: string) {
+  await openVoyage(page, "Carte");
   await coastalDeparture(page, island).click();
   await expect(islandCard(page, island)).toContainText("Escale actuelle");
   await acceptEncounter(page);
@@ -85,6 +88,7 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
 }) => {
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await setSail(page, "Cartographe");
+  await openVoyage(page, "Carte");
 
   const passage = reverseMountain(page);
   const chartRoute = passage.getByRole("button", {
@@ -101,8 +105,10 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
   await expect(islandCard(page, gateway)).toHaveCount(1);
   await sailCoast(page, gateway);
 
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Travailler", exact: true }).click();
   await acceptEncounter(page);
+  await openVoyage(page, "Carte");
   const cross = passage.getByRole("button", {
     name: "Franchir Reverse Mountain",
     exact: true,
@@ -160,23 +166,29 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
   const offers = contracts.getByRole("button", {
     name: /^Accepter le contrat pour /,
   });
+  await openVoyage(page, "Port", "Contrats");
   await expect(offers).toHaveCount(0);
   const prices = page.getByRole("table", { name: "Cours des autres ports" });
+  await openVoyage(page, "Port", "Marché");
   await expect(prices).toHaveCount(0);
 
+  await openVoyage(page, "Carte");
   await page.reload();
   await expect(islandCard(page, cape)).toContainText("Escale actuelle");
   await expect(passage).toContainText(/Encore 6 h de jeu avant Whisky Peak/);
   await expect(whiskyDeparture).toBeDisabled();
   await acceptEncounter(page);
-  await page.getByRole("button", { name: "Se reposer", exact: true }).click();
+  await recover(page);
+  await openVoyage(page, "Carte");
   await expect(passage).toContainText(/Log Pose réglé sur Whisky Peak/);
   await expect(whiskyDeparture).toBeEnabled();
+  await openVoyage(page, "Port", "Contrats");
   await expect(offers).toHaveCount(1);
   await expect(offers.first()).toHaveAccessibleName(
     `Accepter le contrat pour ${whiskyPeak}`,
   );
   const portsWithQuotes = prices.getByRole("rowheader");
+  await openVoyage(page, "Port", "Marché");
   await expect(portsWithQuotes).toHaveText([whiskyPeak]);
   await sailCoast(page, whiskyPeak);
   await expect(
@@ -186,6 +198,7 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
     }),
   ).toBeVisible();
   await sailCoast(page, cape);
+  await openVoyage(page, "Journal");
   const journal = page.getByRole("list", { name: "Historique des événements" });
   await expect(
     journal.getByText("Passage de Reverse Mountain", { exact: true }),
@@ -204,17 +217,21 @@ test("le fret actif bloque le passage à Reverse Mountain", async ({ page }) => 
     name: "Contrats du port",
     exact: true,
   });
+  await openVoyage(page, "Port", "Contrats");
   await contracts
     .getByRole("button", { name: /^Accepter le contrat pour / })
     .first()
     .click();
+  await openVoyage(page, "Carte");
   await expect(cross).toBeDisabled();
   await expect(cross).toHaveAccessibleDescription(/fret|contrat/i);
+  await openVoyage(page, "Port", "Contrats");
   await contracts
     .getByRole("button", { name: "Abandonner le contrat", exact: true })
     .click();
   await contracts
     .getByRole("button", { name: "Confirmer l’abandon", exact: true })
     .click();
+  await openVoyage(page, "Carte");
   await expect(cross).toBeEnabled();
 });

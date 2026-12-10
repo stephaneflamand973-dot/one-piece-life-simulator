@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 async function startVoyage(page: Page, career?: string) {
   await page.goto("/");
@@ -56,6 +57,7 @@ async function resolveEncounter(page: Page) {
 }
 
 async function sail(page: Page, destination?: string) {
+  await openVoyage(page, "Carte");
   const map = page.getByRole("complementary", { name: "Carte des îles" });
   const route = destination
     ? map.getByRole("button", {
@@ -82,6 +84,7 @@ test("progresse comme cartographe, retrouve son rang et pratique sa spécialité
   page,
 }) => {
   await startVoyage(page);
+  await openVoyage(page, "Équipage", "Carrière");
   const panel = careerPanel(page);
   const rank = description(panel, "Rang");
   const points = description(panel, "Points de carrière");
@@ -96,21 +99,29 @@ test("progresse comme cartographe, retrouve son rang et pratique sa spécialité
     panel.getByText("Spécialité verrouillée", { exact: true }),
   ).toBeVisible();
 
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Se reposer", exact: true }).click();
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^0\b/);
 
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Explorer", exact: true }).click();
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^1\b/);
   await resolveEncounter(page);
   await expect(points).toHaveText(/^1\b/);
 
   await sail(page);
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^2\b/);
   await sail(page, "Port-Écume");
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^2\b/);
   await expect(specialty).toBeDisabled();
 
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Explorer", exact: true }).click();
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^3\b/);
   await expect(specialty).toBeDisabled();
   await expect(specialty).toHaveAccessibleDescription(/événement en cours/i);
@@ -139,6 +150,7 @@ test("progresse comme cartographe, retrouve son rang et pratique sa spécialité
   await expect(
     panel.getByRole("status", { name: "Suivi de carrière" }),
   ).toContainText("Relever le littoral");
+  await openVoyage(page, "Journal");
   const journal = page.getByRole("list", { name: "Historique des événements" });
   await expect(
     journal.getByText("Relever le littoral", { exact: true }),
@@ -149,6 +161,7 @@ test("le duelliste progresse à l’entraînement et conserve sa propre spécial
   page,
 }) => {
   await startVoyage(page, "Duelliste");
+  await openVoyage(page, "Équipage", "Carrière");
   const panel = careerPanel(page);
   const points = description(panel, "Points de carrière");
   const specialty = panel.getByRole("button", {
@@ -157,10 +170,14 @@ test("le duelliste progresse à l’entraînement et conserve sa propre spécial
   });
   await expect(points).toHaveText(/^0\b/);
   await expect(specialty).toBeDisabled();
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Travailler", exact: true }).click();
   await resolveEncounter(page);
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^0\b/);
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "S’entraîner", exact: true }).click();
+  await openVoyage(page, "Équipage", "Carrière");
   await expect(points).toHaveText(/^1\b/);
   await expect(specialty).toBeDisabled();
 });

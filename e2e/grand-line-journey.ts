@@ -1,8 +1,10 @@
 import { expect, type Page } from "@playwright/test";
+import { openVoyage } from "./voyage-navigation";
 
 export const drum = "Île de Drum";
 export const nanohana = "Nanohana";
 export const alubarna = "Alubarna";
+export const jaya = "Jaya";
 
 export function chart(page: Page) {
   return page.getByRole("complementary", { name: "Carte des îles" });
@@ -34,8 +36,14 @@ export function offer(page: Page, destination: string) {
   });
 }
 
-export function rest(page: Page) {
-  return page.getByRole("button", { name: "Se reposer", exact: true });
+export async function recover(page: Page) {
+  await openVoyage(page, "Escale");
+  await page.getByRole("button", { name: "Se reposer", exact: true }).click();
+}
+
+export async function takeFreight(page: Page, destination: string) {
+  await openVoyage(page, "Port", "Contrats");
+  await offer(page, destination).click();
 }
 
 export async function settleEncounter(page: Page) {
@@ -46,6 +54,7 @@ export async function settleEncounter(page: Page) {
 }
 
 export async function sailCoast(page: Page, destination: string) {
+  await openVoyage(page, "Carte");
   await islandCard(page, destination)
     .getByRole("button", { name: `Naviguer vers ${destination}`, exact: true })
     .click();
@@ -54,6 +63,7 @@ export async function sailCoast(page: Page, destination: string) {
 }
 
 export async function deliver(page: Page, completed: number) {
+  await openVoyage(page, "Port", "Contrats");
   await contracts(page)
     .getByRole("button", { name: "Livrer la cargaison", exact: true })
     .click();
@@ -80,8 +90,10 @@ export async function reachDrum(page: Page) {
     .getByRole("button", { name: "Relever la route de Loguetown", exact: true })
     .click();
   await sailCoast(page, "Loguetown");
+  await openVoyage(page, "Escale");
   await page.getByRole("button", { name: "Travailler", exact: true }).click();
   await settleEncounter(page);
+  await openVoyage(page, "Carte");
   await chart(page)
     .getByRole("button", { name: "Franchir Reverse Mountain", exact: true })
     .click();
@@ -92,7 +104,7 @@ export async function reachDrum(page: Page) {
     "Escale actuelle",
   );
   await settleEncounter(page);
-  await rest(page).click();
+  await recover(page);
   await sailCoast(page, "Whisky Peak");
   await chart(page)
     .getByRole("button", {
@@ -100,15 +112,107 @@ export async function reachDrum(page: Page) {
       exact: true,
     })
     .click();
-  await rest(page).click();
-  await rest(page).click();
-  await offer(page, "Little Garden").click();
+  await recover(page);
+  await recover(page);
+  await takeFreight(page, "Little Garden");
   await sailCoast(page, "Little Garden");
   await deliver(page, 1);
+  await openVoyage(page, "Carte");
   await chart(page)
     .getByRole("button", { name: "Aider les navigateurs", exact: true })
     .click();
   await sailCoast(page, drum);
+}
+
+export function jayaRoutes(page: Page) {
+  return chart(page).getByRole("region", {
+    name: "Routes de Jaya",
+    exact: true,
+  });
+}
+
+export async function reachJaya(page: Page, isMobile: boolean) {
+  await reachDrum(page);
+
+  const map = chart(page);
+  const alabastaRoutes = map.getByRole("region", {
+    name: "Routes d’Alabasta",
+    exact: true,
+  });
+  const routes = jayaRoutes(page);
+  const jayaShortcut = map.getByRole("link", {
+    name: "Routes de Jaya",
+    exact: true,
+  });
+  const jayaCard = islandCard(page, jaya);
+  const chartJaya = routes.getByRole("button", {
+    name: "Relever le cap vers Jaya",
+    exact: true,
+  });
+  await expect(jayaShortcut).toHaveCount(0);
+  await alabastaRoutes
+    .getByRole("button", { name: /Relever.*Nanohana/ })
+    .click();
+  await recover(page);
+  await takeFreight(page, nanohana);
+  await sailCoast(page, nanohana);
+  await deliver(page, 2);
+  await openVoyage(page, "Carte");
+  await alabastaRoutes
+    .getByRole("button", { name: "Préparer les relais", exact: true })
+    .click();
+  await expect(jayaShortcut).toHaveCount(0);
+  await recover(page);
+  await openVoyage(page, "Carte");
+  await caravan(page, alubarna).click();
+  await expect(islandCard(page, alubarna)).toContainText("Escale actuelle");
+  await expect(alabastaRoutes).toContainText(
+    "De retour à Nanohana, vous pourrez relever le cap vers Jaya.",
+  );
+  await expect(jayaShortcut).toHaveCount(0);
+  await recover(page);
+  await openVoyage(page, "Carte");
+  await caravan(page, nanohana).click();
+  await expect(islandCard(page, nanohana)).toContainText("Escale actuelle");
+  await recover(page);
+  await openVoyage(page, "Carte");
+
+  await expect(jayaCard).toHaveCount(0);
+  if (isMobile) await jayaShortcut.tap();
+  else await jayaShortcut.press("Enter");
+  await expect(
+    routes.getByRole("heading", { name: "Routes de Jaya" }),
+  ).toBeFocused();
+  if (isMobile) {
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    expect((await chartJaya.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  const beforeChart = await readClock(page);
+  const chartEnergy = await readStat(page, "Énergie");
+  if (isMobile) await chartJaya.tap();
+  else await chartJaya.press("Enter");
+  expect(await readClock(page)).toBe(beforeChart + 2);
+  expect(await readStat(page, "Énergie")).toBe(chartEnergy - 8);
+  await expect(jayaCard).toBeVisible();
+  await page.reload();
+  await expect(islandCard(page, nanohana)).toContainText("Escale actuelle");
+  await expect(chartJaya).toHaveCount(0);
+  await openVoyage(page, "Port", "Contrats");
+  await expect(offer(page, jaya)).toHaveAccessibleDescription(
+    /Après la caution, il vous manquera 1 pièce pour partir\./,
+  );
+  await sailCoast(page, jaya);
+  await expect(
+    islandCard(page, alubarna).getByRole("button", {
+      name: "Naviguer vers Alubarna",
+      exact: true,
+    }),
+  ).toBeDisabled();
+  await openVoyage(page, "Port", "Contrats");
+  await expect(offer(page, alubarna)).toHaveCount(0);
+  await openVoyage(page, "Carte");
 }
 
 export async function readClock(page: Page) {

@@ -12,13 +12,12 @@ import {
   PencilLine,
   Sailboat,
   Shuffle,
-  Sparkles,
   Sun,
   Timer,
   Waves,
   Wind,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import {
   applyArchetype,
   archetypes,
@@ -44,11 +43,12 @@ import {
   type Mode,
   type Stage,
 } from "./setupDraft";
+import "./setup-workspace.css";
 
 const steps = [
-  { title: "Le monde", detail: "Définir l’univers", icon: Compass },
-  { title: "Personnage", detail: "Créer votre alter ego", icon: Feather },
-  { title: "Récapitulatif", detail: "Vérifier votre départ", icon: Flag },
+  { title: "Le monde", icon: Compass },
+  { title: "Personnage", icon: Feather },
+  { title: "Récapitulatif", icon: Flag },
 ] as const;
 const climates = [
   {
@@ -158,7 +158,7 @@ function SectionTitle({
 }: {
   icon: ReactNode;
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className="section-title">
@@ -167,7 +167,7 @@ function SectionTitle({
         <h2 id="setup-stage-title" tabIndex={-1}>
           {title}
         </h2>
-        <p>{children}</p>
+        {children && <p>{children}</p>}
       </div>
     </div>
   );
@@ -258,7 +258,7 @@ export function Setup({
         ?.focus({ preventScroll: true });
       document
         .getElementById("creation-steps")
-        ?.scrollIntoView({ block: "nearest" });
+        ?.scrollIntoView({ block: "start" });
     });
   }
 
@@ -299,23 +299,16 @@ export function Setup({
   }
 
   return (
-    <main className="site-content" id="main-content">
+    <main
+      className="site-content setup-workspace"
+      id="main-content"
+      data-stage={stage}
+    >
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-content">
-          <div className="hero-kicker">
-            <Compass size={15} aria-hidden="true" /> SIMULATEUR DE VIE MARITIME
-          </div>
           <h1 id="hero-title" tabIndex={-1}>
             L’appel du large<span>.</span>
           </h1>
-          <p>
-            Un monde à façonner. Une vie à inventer.
-            <br />
-            Quelle route tracerez-vous à l’horizon&nbsp;?
-          </p>
-        </div>
-        <div className="hero-coordinate" aria-hidden="true">
-          <span /> MER DE L’AUBE <span />
         </div>
       </section>
 
@@ -324,7 +317,7 @@ export function Setup({
         id="creation-steps"
         aria-label="Étapes de création"
       >
-        {steps.map(({ title, detail, icon: Icon }, index) => (
+        {steps.map(({ title, icon: Icon }, index) => (
           <button
             className={index === stage ? "step active" : "step"}
             type="button"
@@ -340,13 +333,7 @@ export function Setup({
             <span className="step-emblem">
               <Icon size={19} aria-hidden="true" />
             </span>
-            <span>
-              <strong>{title}</strong>
-              <small>{detail}</small>
-            </span>
-            {index === stage && (
-              <span className="step-dot" aria-hidden="true" />
-            )}
+            <strong>{title}</strong>
           </button>
         ))}
       </nav>
@@ -358,28 +345,8 @@ export function Setup({
               <SectionTitle
                 icon={<Map size={23} />}
                 title="Configuration du monde"
-              >
-                Définissez les conditions de votre aventure.
-              </SectionTitle>
+              />
               <div className="card-body">
-                <label className="field" htmlFor="seed">
-                  <span>Graine du monde</span>
-                  <span className="seed-input">
-                    <Compass size={17} aria-hidden="true" />
-                    <input
-                      id="seed"
-                      value={world.seed}
-                      maxLength={60}
-                      onChange={(event) =>
-                        editWorld("seed", event.target.value)
-                      }
-                    />
-                  </span>
-                  <small>
-                    Une même graine et les mêmes choix recréent la même
-                    aventure.
-                  </small>
-                </label>
                 <OptionGroup
                   legend="Climat"
                   value={world.climate}
@@ -398,6 +365,24 @@ export function Setup({
                   options={paces}
                   onChange={(id) => editWorld("pace", id)}
                 />
+                <label className="field" htmlFor="seed">
+                  <span>Graine du monde</span>
+                  <span className="seed-input">
+                    <Compass size={17} aria-hidden="true" />
+                    <input
+                      id="seed"
+                      value={world.seed}
+                      maxLength={60}
+                      onChange={(event) =>
+                        editWorld("seed", event.target.value)
+                      }
+                    />
+                  </span>
+                  <small>
+                    Une même graine et les mêmes choix recréent la même
+                    aventure.
+                  </small>
+                </label>
               </div>
             </>
           )}
@@ -408,7 +393,7 @@ export function Setup({
                 icon={<Feather size={23} />}
                 title="Création du personnage"
               >
-                Choisissez un point de départ. Chaque détail reste modifiable.
+                Chaque détail reste modifiable après le choix du mode.
               </SectionTitle>
               <div className="card-body">
                 <OptionGroup
@@ -447,92 +432,97 @@ export function Setup({
                 </div>
                 <div className="character-fields">
                   {fields.map(({ key, label }) => (
-                    <div
-                      className={
-                        key === "appearance" || key === "ambition"
-                          ? "field field-wide"
-                          : "field"
-                      }
-                      key={key}
-                    >
-                      <label htmlFor={key}>{label}</label>
-                      <div className="field-control">
-                        {key === "age" ? (
-                          <input
-                            type="number"
-                            id={key}
-                            min={18}
-                            max={70}
-                            value={
-                              Number.isNaN(character.age) ? "" : character.age
-                            }
-                            onChange={(event) =>
-                              editCharacter(key, event.target.valueAsNumber)
-                            }
-                          />
-                        ) : (
-                          <input
-                            id={key}
-                            value={character[key]}
-                            aria-describedby={
-                              key === "career"
-                                ? "career-description"
-                                : undefined
-                            }
-                            maxLength={key === "appearance" ? 140 : 64}
-                            list={key === "name" ? undefined : `options-${key}`}
-                            onChange={(event) =>
-                              editCharacter(key, event.target.value)
-                            }
-                          />
-                        )}
-                        {key !== "name" && key !== "age" && (
-                          <datalist id={`options-${key}`}>
-                            {characterOptions[key].map((option) => (
-                              <option key={option} value={option} />
-                            ))}
-                          </datalist>
-                        )}
-                        <button
-                          className="icon-button"
-                          type="button"
-                          aria-label={`Tirer ${label}`}
-                          title={`Tirer ${label}`}
-                          onClick={() => reroll(key)}
-                          disabled={locks[key]}
-                        >
-                          <Shuffle size={16} />
-                        </button>
-                        <button
-                          className={
-                            locks[key] ? "icon-button locked" : "icon-button"
-                          }
-                          type="button"
-                          aria-label={`${locks[key] ? "Déverrouiller" : "Verrouiller"} ${label}`}
-                          title={`${locks[key] ? "Déverrouiller" : "Verrouiller"} ${label}`}
-                          onClick={() =>
-                            setLocks({ ...locks, [key]: !locks[key] })
-                          }
-                        >
-                          {locks[key] ? (
-                            <LockKeyhole size={16} />
+                    <Fragment key={key}>
+                      {key === "name" && <h3>Identité</h3>}
+                      {key === "career" && <h3>Parcours</h3>}
+                      <div
+                        className={
+                          key === "appearance" || key === "ambition"
+                            ? "field field-wide"
+                            : "field"
+                        }
+                      >
+                        <label htmlFor={key}>{label}</label>
+                        <div className="field-control">
+                          {key === "age" ? (
+                            <input
+                              type="number"
+                              id={key}
+                              min={18}
+                              max={70}
+                              value={
+                                Number.isNaN(character.age) ? "" : character.age
+                              }
+                              onChange={(event) =>
+                                editCharacter(key, event.target.valueAsNumber)
+                              }
+                            />
                           ) : (
-                            <LockKeyholeOpen size={16} />
+                            <input
+                              id={key}
+                              value={character[key]}
+                              aria-describedby={
+                                key === "career"
+                                  ? "career-description"
+                                  : undefined
+                              }
+                              maxLength={key === "appearance" ? 140 : 64}
+                              list={
+                                key === "name" ? undefined : `options-${key}`
+                              }
+                              onChange={(event) =>
+                                editCharacter(key, event.target.value)
+                              }
+                            />
                           )}
-                        </button>
+                          {key !== "name" && key !== "age" && (
+                            <datalist id={`options-${key}`}>
+                              {characterOptions[key].map((option) => (
+                                <option key={option} value={option} />
+                              ))}
+                            </datalist>
+                          )}
+                          <button
+                            className="icon-button"
+                            type="button"
+                            aria-label={`Tirer ${label}`}
+                            title={`Tirer ${label}`}
+                            onClick={() => reroll(key)}
+                            disabled={locks[key]}
+                          >
+                            <Shuffle size={16} />
+                          </button>
+                          <button
+                            className={
+                              locks[key] ? "icon-button locked" : "icon-button"
+                            }
+                            type="button"
+                            aria-label={`${locks[key] ? "Déverrouiller" : "Verrouiller"} ${label}`}
+                            title={`${locks[key] ? "Déverrouiller" : "Verrouiller"} ${label}`}
+                            onClick={() =>
+                              setLocks({ ...locks, [key]: !locks[key] })
+                            }
+                          >
+                            {locks[key] ? (
+                              <LockKeyhole size={16} />
+                            ) : (
+                              <LockKeyholeOpen size={16} />
+                            )}
+                          </button>
+                        </div>
+                        {key === "career" && (
+                          <small
+                            className="career-setup-hint"
+                            id="career-description"
+                          >
+                            {careerDescription && (
+                              <span>{careerDescription}</span>
+                            )}
+                            <span>{careerPractice}</span>
+                          </small>
+                        )}
                       </div>
-                      {key === "career" && (
-                        <small
-                          className="career-setup-hint"
-                          id="career-description"
-                        >
-                          {careerDescription && (
-                            <span>{careerDescription}</span>
-                          )}
-                          <span>{careerPractice}</span>
-                        </small>
-                      )}
-                    </div>
+                    </Fragment>
                   ))}
                 </div>
                 <div className="field-note" role="status">
@@ -553,10 +543,7 @@ export function Setup({
               <SectionTitle
                 icon={<Flag size={23} />}
                 title="Prêt à lever l’ancre ?"
-              >
-                Vérifiez le monde et le personnage avec lesquels vous
-                commencerez.
-              </SectionTitle>
+              />
               <div className="card-body recap">
                 <div>
                   <h3>Le monde</h3>
@@ -613,9 +600,7 @@ export function Setup({
               >
                 Effacer le brouillon
               </button>
-            ) : (
-              <span />
-            )}
+            ) : null}
             {stage < 2 ? (
               <button
                 className="button primary"
@@ -633,64 +618,59 @@ export function Setup({
           </div>
         </section>
 
-        <aside className="setup-aside">
-          <div className="world-card">
-            <div className="world-art" aria-hidden="true">
-              <span className="chart-orbit outer" />
-              <span className="chart-orbit inner" />
-              <span className="chart-axis x" />
-              <span className="chart-axis y" />
-              <span className="chart-north">N</span>
-              <Compass size={67} strokeWidth={0.75} />
-              <span className="chart-star star-one">✦</span>
-              <span className="chart-star star-two">✦</span>
-            </div>
-            <div className="world-summary">
-              <h2>{stage === 0 ? "Votre monde" : "Votre départ"}</h2>
-              <dl>
-                {stage > 0 && (
+        {stage < 2 && (
+          <aside className="setup-aside" aria-label="Aperçu de la partie">
+            <div className="world-card">
+              <div className="world-art" aria-hidden="true">
+                <span className="chart-orbit outer" />
+                <span className="chart-orbit inner" />
+                <span className="chart-axis x" />
+                <span className="chart-axis y" />
+                <span className="chart-north">N</span>
+                <Compass size={67} strokeWidth={0.75} />
+                <span className="chart-star star-one">✦</span>
+                <span className="chart-star star-two">✦</span>
+              </div>
+              <div className="world-summary">
+                <h2>{stage === 0 ? "Votre monde" : "Votre départ"}</h2>
+                <dl>
+                  {stage > 0 && (
+                    <div>
+                      <dt>
+                        <Feather size={16} /> Personnage
+                      </dt>
+                      <dd>{character.name || "—"}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt>
-                      <Feather size={16} /> Personnage
+                      <MapPin size={16} /> Graine
                     </dt>
-                    <dd>{character.name || "—"}</dd>
+                    <dd className="seed-value">{world.seed || "—"}</dd>
                   </div>
-                )}
-                <div>
-                  <dt>
-                    <MapPin size={16} /> Graine
-                  </dt>
-                  <dd className="seed-value">{world.seed || "—"}</dd>
-                </div>
-                <div>
-                  <dt>
-                    <Wind size={16} /> Climat
-                  </dt>
-                  <dd>{climate}</dd>
-                </div>
-                <div>
-                  <dt>
-                    <Anchor size={16} /> Difficulté
-                  </dt>
-                  <dd>{difficulty}</dd>
-                </div>
-                <div>
-                  <dt>
-                    <Timer size={16} /> Rythme
-                  </dt>
-                  <dd>{pace}</dd>
-                </div>
-              </dl>
+                  <div>
+                    <dt>
+                      <Wind size={16} /> Climat
+                    </dt>
+                    <dd>{climate}</dd>
+                  </div>
+                  <div>
+                    <dt>
+                      <Anchor size={16} /> Difficulté
+                    </dt>
+                    <dd>{difficulty}</dd>
+                  </div>
+                  <div>
+                    <dt>
+                      <Timer size={16} /> Rythme
+                    </dt>
+                    <dd>{pace}</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
-          </div>
-          <div className="tip-card">
-            <Sparkles size={18} />
-            <p>
-              <strong>Le conseil du navigateur</strong>Votre carrière façonne
-              vos premiers pas. Vos choix en mer feront le reste.
-            </p>
-          </div>
-        </aside>
+          </aside>
+        )}
       </div>
     </main>
   );

@@ -59,3 +59,11 @@ L’ouverture de la route depuis Drum puis le choix des préparatifs à Nanohana
 ## ADR-015 · Bifurcation depuis Nanohana
 
 La première visite d’Alubarna ouvre une mission de relevé à Nanohana. Jaya rejoint la fin du catalogue pour préserver les cours des marchés existants. La liaison se fait par la mer depuis Nanohana. Alubarna reste desservie par la caravane. Le fret, le marché et la carte utilisent les mêmes liaisons. Deux indices indépendants et sauvegardés peuvent être recueillis dans l’ordre choisi. La récompense du dossier complet est accordée lors de l’obtention du deuxième indice.
+
+## ADR-016 · Ascension et retour depuis Skypiea
+
+La traversée céleste part de Jaya après l’enquête et la préparation. Deux fenêtres quotidiennes découlent de l’heure de jeu. L’attente avance exactement jusqu’au prochain créneau. Le fret maritime doit être libéré à Jaya avant l’ascension, et la descente ne demande aucune pièce. Les transitions du ciel ne tirent pas d’événement maritime. Le premier passage ajoute Skypiea à la fin de la carte. La préparation et le relevé sont sauvegardés, et les anciens états ignorent ces champs tant que le joueur ne poursuit pas cette route.
+
+## ADR-017 · Organiser l’interface autour des décisions de jeu
+
+Le carnet sépare cinq intentions de jeu. Escale rassemble les actions courantes. Carte présente les départs directs et les routes en cours d’ouverture. Port regroupe Contacts, Contrats et Marché. Équipage présente Carrière, Pavillon, Dons et Duel. Journal conserve l’historique. Une ancre ouvre directement la vue ou sous-vue correspondante et restaure le choix au rechargement. La rencontre et son raccourci restent accessibles depuis toute vue. Les panneaux masqués gardent leurs sélections pendant la navigation.
