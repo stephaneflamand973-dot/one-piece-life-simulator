@@ -3,6 +3,8 @@ import {
   climateDetail,
   events,
   islands,
+  localActivityEvents,
+  localActivityText,
   loguetown,
   startingIsland,
 } from "./content";
@@ -302,16 +304,25 @@ function pending(id: EventId): PendingEvent {
   };
 }
 
-function encounter(state: GameState, chance: number): GameState {
+function ordinaryEncounterPool(climate: WorldConfig["climate"]): EventId[] {
+  const pool: EventId[] = ["wreck", "surveyor", "festival"];
+  if (climate !== "temperate") pool.push("squall");
+  if (climate === "harsh") pool.push("squall");
+  return pool;
+}
+
+function encounter(
+  state: GameState,
+  chance: number,
+  localPool?: readonly EventId[],
+): GameState {
   const check = randomStep(state.random);
   if (check.value >= chance) {
     return { ...state, random: check.next };
   }
 
   const selection = randomStep(check.next);
-  const pool: EventId[] = ["wreck", "surveyor", "festival"];
-  if (state.world.climate !== "temperate") pool.push("squall");
-  if (state.world.climate === "harsh") pool.push("squall");
+  const pool = localPool ?? ordinaryEncounterPool(state.world.climate);
   const previous = state.journal.find(({ title }) =>
     pool.some((eventId) => events[eventId].title === title),
   );
@@ -407,10 +418,12 @@ export function performActivity(state: GameState, id: ActivityId): GameState {
     cost,
     effects,
     activity.title,
-    activity.text,
+    localActivityText[state.location]?.[id] ?? activity.text,
   );
   const eventChance = activityEventChance(state, id);
-  return eventChance === 0 ? next : encounter(next, eventChance);
+  return eventChance === 0
+    ? next
+    : encounter(next, eventChance, localActivityEvents[state.location]);
 }
 
 export function travel(

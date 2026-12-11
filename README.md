@@ -19,6 +19,8 @@ Ouvrez **Port → Contrats** pour prendre une cargaison. Comparez les offres, r�
 
 Dans la **Carte**, ouvrez **Passage au large** sous une île pour voir la météo et comparer les coûts. Le large fait gagner du temps et demande plus d’énergie. La houle et les rafales peuvent aussi entamer la santé. Pour un fret en cours, la carte indique si chaque route donne le temps de remettre la cargaison sans imprévu.
 
+Quand les ressources bloquent un départ, la carte vous mène directement au travail ou au repos. Après votre arrivée avec un fret, **Remettre le fret** ouvre le contrat à livrer. Quand une activité déclenche une rencontre, le choix et le bilan apparaissent sous l’activité.
+
 Ouvrez **Port → Marché** pour acheter et revendre des marchandises. Comparez les prix et les frais de traversée, puis choisissez la quantité à embarquer dans la cale. [Fonctionnement du marché](docs/markets.md)
 
 Ouvrez **Équipage → Carrière**. Les actions liées à votre métier font avancer votre pratique. Le rang Confirmé débloque une spécialité dont le jeu affiche le temps, le coût et les effets avant exécution. [Guide des carrières](docs/careers.md)

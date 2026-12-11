@@ -109,7 +109,12 @@ test("livre un contrat repris après rechargement et touche la récompense une s
     currentIsland.getByRole("heading", { name: destination, exact: true }),
   ).toBeVisible();
   await resolveEncounter(page);
-  await openVoyage(page, "Port", "Contrats");
+  await currentIsland
+    .getByRole("link", { name: "Remettre le fret", exact: true })
+    .click();
+  await expect(
+    contracts.getByRole("heading", { name: "Contrats du port", exact: true }),
+  ).toBeFocused();
   await expect(deliver).toBeEnabled();
 
   const beforeDelivery = await readWallet(page);

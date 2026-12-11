@@ -21,7 +21,11 @@ export const crewViews = [
 ] as const;
 
 function findView(id: string): VoyageView | null {
-  if (id === "voyage-activities-title") return "stop";
+  if (
+    id === "voyage-activities-title" ||
+    id.startsWith("voyage-activity-control-")
+  )
+    return "stop";
   if (id === "voyage-journal-title") return "journal";
   if (id === "voyage-port-title" || portViews.some((panel) => panel.id === id))
     return "port";
@@ -129,5 +133,5 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
     setTarget(id);
   }
 
-  return { active, port, crew, navigate };
+  return { active, port, crew, target, navigate };
 }

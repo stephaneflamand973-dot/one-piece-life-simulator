@@ -41,7 +41,17 @@ export interface JournalEntry {
 
 export type ActivityId = "work" | "train" | "explore" | "rest" | "trade";
 export type EventId =
-  "wreck" | "surveyor" | "festival" | "squall" | "marine-patrol";
+  | "wreck"
+  | "surveyor"
+  | "festival"
+  | "squall"
+  | "marine-patrol"
+  | "sky-beacon"
+  | "sky-pontoons"
+  | "sky-market"
+  | "desert-jar"
+  | "desert-markers"
+  | "desert-banquet";
 
 interface PendingActivity {
   title: string;

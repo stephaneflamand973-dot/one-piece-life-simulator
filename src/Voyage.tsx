@@ -96,7 +96,7 @@ const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 type FeedbackPosition =
   | { kind: "activity"; id: ActivityId }
   | { kind: "arrival"; id: string }
-  | { kind: "encounter" };
+  | { kind: "encounter"; activity?: ActivityId };
 
 type TurnFeedback = {
   position: FeedbackPosition;
@@ -133,10 +133,22 @@ export function Voyage({
   const location = state.islands.find((island) => island.id === state.location);
   const pirate = isPirateCareer(state.character.career);
   const isDueling = state.pendingEvent?.id === "training-duel";
-  const { active, port, crew, navigate } = useVoyageView(isDueling, pirate);
+  const { active, port, crew, target, navigate } = useVoyageView(
+    isDueling,
+    pirate,
+  );
   const encounter = isDueling ? null : state.pendingEvent;
+  const sourceActivity =
+    feedback?.entry === recentEntry && feedback.position.kind === "activity"
+      ? feedback.position.id
+      : undefined;
+  const inlineEncounter = Boolean(sourceActivity && active === "stop");
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
+  const resultActivity =
+    visibleFeedback?.position.kind === "encounter"
+      ? visibleFeedback.position.activity
+      : undefined;
   const contract = getActiveContract(state);
   const route = routeShortcut(state);
 
@@ -154,13 +166,19 @@ export function Voyage({
 
   useEffect(() => {
     if (encounter) {
-      encounterRef.current?.focus();
+      encounterRef.current?.focus({ preventScroll: true });
+      encounterRef.current?.scrollIntoView({ block: "nearest" });
       return;
     }
 
     if (visibleFeedback?.position.kind === "encounter") {
       const heading = activitiesRef.current;
-      if (heading && !heading.closest("[hidden]")) heading.focus();
+      if (
+        !visibleFeedback.position.activity &&
+        heading &&
+        !heading.closest("[hidden]")
+      )
+        heading.focus();
       else feedbackRef.current?.focus({ preventScroll: true });
     } else if (visibleFeedback?.position.kind === "arrival") {
       arrivalRef.current?.focus({ preventScroll: true });
@@ -187,6 +205,11 @@ export function Voyage({
     <div className="voyage-turn-result" ref={feedbackRef} tabIndex={-1}>
       <strong>{visibleFeedback.entry.title}</strong>
       {resultText && <p>{resultText}</p>}
+      {active === "stop" && target.startsWith("voyage-activity-control-") && (
+        <a className="voyage-return-link" href="#voyage-departures-title">
+          Retour aux départs <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      )}
     </div>
   );
   const arrivalId =
@@ -194,10 +217,61 @@ export function Voyage({
       ? visibleFeedback.position.id
       : undefined;
 
+  const encounterPanel = encounter && (
+    <section
+      className="voyage-encounter"
+      aria-labelledby="voyage-encounter-title"
+      ref={encounterRef}
+      tabIndex={-1}
+    >
+      <Sparkles size={24} aria-hidden="true" />
+      <div>
+        <h2 id="voyage-encounter-title" tabIndex={-1}>
+          {encounter.title}
+        </h2>
+        <p>{encounter.text}</p>
+        <div className="voyage-choices">
+          {encounter.choices.map((choice) => {
+            const effects = getEventChoiceForecast(state, choice.id);
+            const labelId = `voyage-choice-${choice.id}`;
+            const effectsId = `${labelId}-effects`;
+            return (
+              <button
+                key={choice.id}
+                type="button"
+                aria-labelledby={labelId}
+                aria-describedby={effectsId}
+                onClick={() =>
+                  applyTurn(resolveEvent(state, choice.id), {
+                    kind: "encounter",
+                    activity: sourceActivity,
+                  })
+                }
+              >
+                <span className="voyage-choice-copy">
+                  <span id={labelId}>{choice.label}</span>
+                  <span className="voyage-forecast" id={effectsId}>
+                    {effects.length > 0 ? (
+                      <ForecastEffects effects={effects} />
+                    ) : (
+                      "Statistiques stables"
+                    )}
+                  </span>
+                </span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <section
       className="site-content voyage voyage-interface"
       aria-labelledby="voyage-title"
+      data-location={state.location}
       onClick={navigate}
     >
       <div className="voyage-masthead">
@@ -261,54 +335,7 @@ export function Voyage({
         {recentEntry &&
           `Jour ${recentEntry.day}, ${formatHour(recentEntry.hour)}. ${recentEntry.title}. ${recentEntry.text}`}
       </p>
-      {encounter && (
-        <section
-          className="voyage-encounter"
-          aria-labelledby="voyage-encounter-title"
-          ref={encounterRef}
-          tabIndex={-1}
-        >
-          <Sparkles size={24} aria-hidden="true" />
-          <div>
-            <h2 id="voyage-encounter-title" tabIndex={-1}>
-              {encounter.title}
-            </h2>
-            <p>{encounter.text}</p>
-            <div className="voyage-choices">
-              {encounter.choices.map((choice) => {
-                const effects = getEventChoiceForecast(state, choice.id);
-                const labelId = `voyage-choice-${choice.id}`;
-                const effectsId = `${labelId}-effects`;
-                return (
-                  <button
-                    key={choice.id}
-                    type="button"
-                    aria-labelledby={labelId}
-                    aria-describedby={effectsId}
-                    onClick={() =>
-                      applyTurn(resolveEvent(state, choice.id), {
-                        kind: "encounter",
-                      })
-                    }
-                  >
-                    <span className="voyage-choice-copy">
-                      <span id={labelId}>{choice.label}</span>
-                      <span className="voyage-forecast" id={effectsId}>
-                        {effects.length > 0 ? (
-                          <ForecastEffects effects={effects} />
-                        ) : (
-                          "Statistiques stables"
-                        )}
-                      </span>
-                    </span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
+      {!inlineEncounter && encounterPanel}
 
       <div className="voyage-workspace">
         <VoyageNavigation
@@ -349,6 +376,7 @@ export function Voyage({
               </div>
               {visibleFeedback?.position.kind === "encounter" &&
                 active === "stop" &&
+                !resultActivity &&
                 turnResult}
               {(route || contract) && (
                 <div className="voyage-stop-links">
@@ -377,6 +405,7 @@ export function Voyage({
                     <div className="voyage-action-card" key={id}>
                       <button
                         className="voyage-action"
+                        id={`voyage-activity-control-${id}`}
                         type="button"
                         disabled={reason !== null}
                         aria-labelledby={`voyage-action-${id}`}
@@ -418,8 +447,13 @@ export function Voyage({
                           aria-hidden="true"
                         />
                       </button>
-                      {visibleFeedback?.position.kind === "activity" &&
-                        visibleFeedback.position.id === id &&
+                      {inlineEncounter &&
+                        sourceActivity === id &&
+                        encounterPanel}
+                      {active === "stop" &&
+                        ((visibleFeedback?.position.kind === "activity" &&
+                          visibleFeedback.position.id === id) ||
+                          resultActivity === id) &&
                         turnResult}
                     </div>
                   );

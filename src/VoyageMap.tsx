@@ -7,6 +7,7 @@ import {
   ChevronDown,
   LockKeyhole,
   MapPin,
+  Moon,
   Navigation,
   ShoppingBag,
   Wind,
@@ -19,10 +20,12 @@ import { ParadiseRoutes } from "./ParadiseRoutes";
 import { SkyRoutes } from "./SkyRoutes";
 import { Cost, ActivityForecast, ForecastEffects } from "./VoyageForecast";
 import {
+  activityBlockReason,
   caravanTravel,
   getActiveContract,
   getAlabastaStatus,
   getCaravanForecast,
+  getContractBlockReason,
   getJayaStatus,
   getMarketQuotes,
   getParadiseStatus,
@@ -33,7 +36,7 @@ import {
   getTravelForecast,
   travel,
 } from "./sim";
-import type { GameState, Island } from "./sim";
+import type { ActionCost, GameState, Island } from "./sim";
 import {
   alubarna,
   jaya,
@@ -75,15 +78,36 @@ function DeliveryEstimate({
   );
 }
 
+function RecoveryLink({ state, cost }: { state: GameState; cost: ActionCost }) {
+  if (state.pendingEvent) return null;
+
+  const work =
+    state.stats.coins < cost.coins &&
+    state.stats.energy >= cost.energy &&
+    activityBlockReason(state, "work") === null;
+  const Icon = work ? BriefcaseBusiness : Moon;
+  return (
+    <a
+      className="voyage-priority-link"
+      href={`#voyage-activity-control-${work ? "work" : "rest"}`}
+    >
+      <Icon size={16} aria-hidden="true" />
+      {work ? "Travailler" : "Se reposer"}
+    </a>
+  );
+}
+
 function CaravanPassage({
   state,
   island,
   forecast,
+  routeOpen,
   onTravel,
 }: {
   state: GameState;
   island: Island;
   forecast: NonNullable<ReturnType<typeof getCaravanForecast>>;
+  routeOpen: boolean;
   onTravel: () => void;
 }) {
   const { cost, hot, effects, blockReason } = forecast;
@@ -111,6 +135,7 @@ function CaravanPassage({
           <p className="voyage-island-block-reason">{blockReason}</p>
         )}
       </div>
+      {blockReason && routeOpen && <RecoveryLink state={state} cost={cost} />}
       <button
         type="button"
         disabled={blockReason !== null}
@@ -172,6 +197,7 @@ function OffshorePassage({
             <p className="voyage-offshore-reason">{blockReason}</p>
           )}
         </div>
+        {blockReason && <RecoveryLink state={state} cost={cost} />}
         <button
           type="button"
           disabled={blockReason !== null}
@@ -242,6 +268,9 @@ export function VoyageMap({
     state.visited.includes(id),
   ).length;
   const contractTarget = getActiveContract(state)?.contract.destinationId;
+  const canDeliverHere =
+    state.location === contractTarget &&
+    getContractBlockReason(state, "deliver") === null;
 
   const paradiseStage = getParadiseStatus(state).stage;
   const alabastaStage = getAlabastaStatus(state).stage;
@@ -337,6 +366,7 @@ export function VoyageMap({
               state={state}
               island={island}
               forecast={caravan}
+              routeOpen={routeBlock === null}
               onTravel={() =>
                 onTravel(caravanTravel(state, island.id), island.id)
               }
@@ -460,6 +490,9 @@ export function VoyageMap({
                   {passageBlock}
                 </p>
               )}
+              {passageBlock && (
+                <RecoveryLink state={state} cost={coastalCost} />
+              )}
             </div>
           )}
         </div>
@@ -486,10 +519,22 @@ export function VoyageMap({
                     Spécialité locale · {currentSpecialty}
                   </p>
                 )}
-                <a className="voyage-island-link" href="#voyage-market-title">
-                  <ShoppingBag size={14} aria-hidden="true" /> Marché de cette
-                  escale
-                </a>
+                <div className="voyage-map-current-actions">
+                  {canDeliverHere && (
+                    <a
+                      className="voyage-priority-link"
+                      href="#voyage-contracts-title"
+                    >
+                      <BriefcaseBusiness size={16} aria-hidden="true" />{" "}
+                      Remettre le fret{" "}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                  <a className="voyage-island-link" href="#voyage-market-title">
+                    <ShoppingBag size={14} aria-hidden="true" /> Marché de cette
+                    escale
+                  </a>
+                </div>
                 {arrivalId === currentPort.id && turnResult}
               </div>
             </li>

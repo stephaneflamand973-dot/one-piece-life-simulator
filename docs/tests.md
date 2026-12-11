@@ -1,5 +1,15 @@
 # Rapport de tests
 
+## Validation de la 0.14.1
+
+111 tests Vitest ont réussi. Ils vérifient notamment les deux ensembles de nouvelles rencontres, le caractère déterministe des tirages, l’absence de répétition immédiate, les récompenses quand le moral et la réputation sont au maximum et l’import d’une ancienne rencontre. La suite complète de 80 exécutions Playwright a réussi sur Chromium ordinateur et mobile. Les 18 exécutions ciblant le parcours et le fret ont également été rejouées. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur Chromium, avec un iPhone SE émulé à 320 × 568 et sur un écran ordinateur, les versions de production 0.14.0 et 0.14.1 ont été rejouées depuis l’interface. La rencontre et le bilan restent près de l’activité, la Carte mène à l’action de récupération et le fret peut être remis depuis l’escale d’arrivée. Les sauvegardes 0.14.0 et 0.12.0 ont repris à Skypiea et Nanohana. Une rencontre locale a survécu au rechargement à Skypiea et à Alubarna. [Registre des playtests](playtests.md)
+
+Avec un ralentissement CPU Chromium de 4×, un essai en alternance sur le même Journal de 60 entrées mesure la prochaine trame après ouverture à 67,15 ms de médiane avant correction, puis 26,35 ms avec le rendu différé. Dix ouvertures par variante. Le lecteur peut toujours focaliser la liste au clavier et rejoindre la dernière entrée avec Fin. Ces mesures concernent un navigateur émulé. Safari sur iPhone physique reste à vérifier.
+
+Les sous-agents ont joué la reprise en Survie, écrit et vérifié les scènes locales et mesuré l’ouverture du Journal. La conversation principale a corrigé le placement des rencontres, intégré les raccourcis et rejoué les builds de production.
+
 ## Validation de la 0.14.0
 
 Le 10 décembre 2026, 105 tests Vitest ont réussi. Les tests du passage céleste couvrent l’attente, les fenêtres de départ, les coûts, le blocage par un fret actif, le relevé à Skypiea et le retour. La suite complète a réussi ses 78 exécutions Playwright. Six vérifications ciblées ont ensuite rejoué la navigation, la fin d’un duel et le retour à une rencontre depuis la carte sur Chromium ordinateur et mobile. Elles incluent deux cas ajoutés pour le retour à une rencontre. TypeScript, Vite, ESLint et Prettier ont également réussi.

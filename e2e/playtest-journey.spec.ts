@@ -45,18 +45,26 @@ test("en Survie, travaille et se repose pour reprendre la mer", async ({
   await expect(destination).toBeDisabled();
   await expect(map.getByText(/Pièces insuffisantes/).first()).toBeVisible();
 
-  await openVoyage(page, "Escale");
+  await map.getByRole("link", { name: "Travailler", exact: true }).click();
+  await expect(work).toBeFocused();
   await work.click();
   if (await encounter.isVisible())
     await encounter.getByRole("button").last().click();
+  await page
+    .getByRole("link", { name: "Retour aux départs", exact: true })
+    .click();
   await openVoyage(page, "Journal");
   await expect(
     journal.getByText("Journée de travail", { exact: true }),
   ).toBeVisible();
-  await openVoyage(page, "Escale");
+  await openVoyage(page, "Carte");
+  await map.getByRole("link", { name: "Se reposer", exact: true }).click();
+  await expect(rest).toBeFocused();
   await expect(work).toBeDisabled();
   await rest.click();
-  await openVoyage(page, "Carte");
+  await page
+    .getByRole("link", { name: "Retour aux départs", exact: true })
+    .click();
   await expect(destination).toBeEnabled();
 
   const target = await destination.getAttribute("aria-label");
@@ -274,9 +282,12 @@ test("choisit une rencontre en comparant coût et bénéfices", async ({
     .getByRole("button", { name: "Récapitulatif", exact: true })
     .click();
   await page.getByRole("button", { name: "Prendre le large" }).click();
-  await page.getByRole("button", { name: "Explorer", exact: true }).click();
+  const explore = page.getByRole("button", { name: "Explorer", exact: true });
+  await explore.click();
 
-  const encounter = page.getByRole("region", { name: "Les feux du solstice" });
+  const card = page.locator(".voyage-action-card").filter({ has: explore });
+  const encounter = card.getByRole("region", { name: "Les feux du solstice" });
+  await expect(encounter).toBeFocused();
   const kitchen = encounter.getByRole("button", {
     name: "Prêter main-forte en cuisine",
     exact: true,
@@ -290,9 +301,9 @@ test("choisit une rencontre en comparant coût et bénéfices", async ({
   );
   await expect(music).toHaveAccessibleDescription(/\+8 moral.*\+3 compétence/);
   await kitchen.click();
-  const result = page.getByRole("region", { name: "Activités" });
+  await expect(card.locator(".voyage-turn-result")).toBeFocused();
   await expect(
-    result.getByText(/Bilan.*−7 énergie.*\+11 moral.*\+7 réputation/),
+    card.getByText(/Bilan.*−7 énergie.*\+11 moral.*\+7 réputation/),
   ).toBeVisible();
 });
 

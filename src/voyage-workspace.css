@@ -22,6 +22,18 @@
   line-height: 1.08;
 }
 
+.voyage[data-location="alubarna"] .voyage-masthead {
+  background:
+    radial-gradient(ellipse at 82% 90%, #9a5b3d 0%, transparent 65%),
+    linear-gradient(105deg, #40251e, #66352c);
+}
+
+.voyage[data-location="skypiea"] .voyage-masthead {
+  background:
+    radial-gradient(ellipse at 88% 112%, #718ea1 0%, transparent 67%),
+    linear-gradient(115deg, #143746, #315b70);
+}
+
 .voyage .voyage-masthead-content p {
   margin-bottom: 0.32rem;
 }
@@ -289,6 +301,38 @@
 .voyage-page .voyage-journal {
   max-block-size: none;
   overflow: visible;
+}
+
+.voyage-page .voyage-journal > li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 8rem;
+}
+
+.voyage-action-card .voyage-encounter {
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: 0.55rem;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  scroll-margin-block: 0.5rem;
+}
+
+.voyage-action-card .voyage-encounter > svg {
+  display: none;
+}
+
+.voyage-action-card .voyage-encounter h2 {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+}
+
+.voyage-return-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block-start: 0.25rem;
+  color: #633f16;
+  font-weight: 750;
+  text-underline-offset: 0.2em;
 }
 
 .voyage-page :where(h2, h3, [tabindex="-1"]) {

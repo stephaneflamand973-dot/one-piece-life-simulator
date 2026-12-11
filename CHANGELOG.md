@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.14.1 · 10 décembre 2026
+
+- Les rencontres déclenchées par une activité et leur bilan apparaissent sous cette activité. Les raccourcis de la Carte rejoignent le repos, le travail ou la remise d’un fret selon la situation.
+- Skypiea et Alubarna ont chacune trois rencontres, un journal de travail et d’exploration, et un bandeau propres à l’escale.
+- Le Journal affiche les entrées à mesure qu’elles approchent de l’écran. Les 60 entrées restent consultables.
+
 ## 0.14.0 · 10 décembre 2026
 
 - Carnet réorganisé en cinq vues. Barre de navigation au bas de l’écran sur mobile, à gauche sur ordinateur. Les services du port et les options d’équipage disposent de leurs propres sous-rubriques.

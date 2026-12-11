@@ -180,6 +180,27 @@ export const activities: Record<
   },
 };
 
+export const localActivityText: Partial<
+  Record<string, Partial<Record<ActivityId, string>>>
+> = {
+  [skypiea.id]: {
+    work: "Vous chargez des ballots de nuage dans les barques de l’île des Anges. Les artisans vous paient quand le chargement est arrimé.",
+    explore:
+      "Vous suivez les balises de l’île des Anges et relevez les chemins que dessinent les courants de la mer de nuages.",
+  },
+  [alubarna.id]: {
+    work: "Les marchands vous paient pour décharger les caravanes et porter leurs réserves d’eau jusqu’aux étals d’Alubarna.",
+    explore:
+      "Vous arpentez les escaliers d’Alubarna. Depuis les terrasses, vous repérez les pistes que suivent les caravanes en quittant la ville.",
+  },
+};
+
+export const localActivityEvents: Partial<Record<string, readonly EventId[]>> =
+  {
+    [skypiea.id]: ["sky-beacon", "sky-pontoons", "sky-market"],
+    [alubarna.id]: ["desert-jar", "desert-markers", "desert-banquet"],
+  };
+
 interface EventChoice {
   id: string;
   label: string;
@@ -286,6 +307,138 @@ export const events: Record<
         label: "Gagner l'abri le plus proche",
         result: "Vous attendez la fin du grain avec les habitants du quai.",
         effects: { energy: 5, morale: 2 },
+      },
+    ],
+  },
+  "sky-beacon": {
+    title: "La balise dans la brume",
+    text: "Un voile de nuages efface les repères de l’île des Anges. Une balise dérive et une artisane cherche à la replacer avant le retour des barques.",
+    choices: [
+      {
+        id: "realign",
+        label: "Replacer la balise",
+        result:
+          "Vous remorquez la balise jusqu’à son point d’ancrage. L’artisane vous montre comment l’aligner sur le courant et partage sa prime.",
+        effects: { energy: -12, skill: 8, coins: 18, reputation: 2 },
+      },
+      {
+        id: "signal",
+        label: "Baliser le passage depuis la rive",
+        result:
+          "Avec l’artisane, vous dressez un signal provisoire et notez une route de repli pour les barques.",
+        effects: { skill: 4, morale: 4, reputation: 3 },
+      },
+    ],
+  },
+  "sky-pontoons": {
+    title: "Les pontons de nuage",
+    text: "Deux pontons de nuage s’écartent dans le courant. Sur le plus petit, des voyageurs attendent un passage vers la rive.",
+    choices: [
+      {
+        id: "bridge",
+        label: "Rapprocher les pontons",
+        result:
+          "Vous tirez les amarres jusqu’à rapprocher les deux pontons. Les voyageurs traversent. Les bateliers vous remettent une part de leur prime de secours.",
+        effects: {
+          health: -9,
+          energy: -9,
+          coins: 12,
+          reputation: 12,
+          morale: 7,
+        },
+      },
+      {
+        id: "call",
+        label: "Appeler les bateliers",
+        result:
+          "À votre appel, une barque longe le ponton et ramène les voyageurs vers la rive.",
+        effects: { reputation: 4, morale: 2 },
+      },
+    ],
+  },
+  "sky-market": {
+    title: "Le marché des courants",
+    text: "Sur une terrasse de l’île des Anges, les vendeurs déplient leurs auvents. Une table commune réunit les voyageurs, et un artisan ouvre son atelier.",
+    choices: [
+      {
+        id: "serve",
+        label: "Préparer le repas des voyageurs",
+        result:
+          "Le repas rassemble voyageurs et habitants. Les vendeurs vous réservent une part de la recette pour le coup de main.",
+        effects: { energy: -7, coins: 8, morale: 11, reputation: 7 },
+      },
+      {
+        id: "observe",
+        label: "Apprendre à tresser le nuage",
+        result:
+          "L’artisan vous montre comment tresser deux fibres de nuage sans les rompre. Vous repartez avec votre premier ouvrage.",
+        effects: { morale: 8, skill: 3 },
+      },
+    ],
+  },
+  "desert-jar": {
+    title: "La jarre fendue",
+    text: "Sur un escalier d’Alubarna, une roue lâche sous un chariot de ravitaillement. Une jarre se fend et le chariot glisse vers la place.",
+    choices: [
+      {
+        id: "hold",
+        label: "Retenir le chariot",
+        result:
+          "Vous freinez le chariot le temps que les marchands calent sa roue. Les réserves d’eau sont sauvées et les marchands vous dédommagent pour l’effort.",
+        effects: {
+          health: -9,
+          energy: -9,
+          coins: 10,
+          reputation: 12,
+          morale: 7,
+        },
+      },
+      {
+        id: "clear",
+        label: "Dégager la place et prévenir les porteurs",
+        result:
+          "Les passants s’écartent. Prévenus à temps, les porteurs rattrapent le chargement au pied de l’escalier.",
+        effects: { reputation: 4, morale: 2 },
+      },
+    ],
+  },
+  "desert-markers": {
+    title: "Les balises du désert",
+    text: "Un guide d’Alubarna doit vérifier les cairns d’une piste avant de mener sa caravane. Le sable a recouvert les marques les plus basses.",
+    choices: [
+      {
+        id: "survey",
+        label: "Relever les cairns sur le terrain",
+        result:
+          "Vous retrouvez les cairns et marquez un détour sûr dans le sable. Le guide vous verse une part de sa prime.",
+        effects: { energy: -12, skill: 8, coins: 18, reputation: 2 },
+      },
+      {
+        id: "compare",
+        label: "Comparer vos cartes à l’ombre",
+        result:
+          "Vous comparez vos relevés avec le guide et repérez les trois marques visibles depuis les terrasses de la ville.",
+        effects: { skill: 4, morale: 4, reputation: 3 },
+      },
+    ],
+  },
+  "desert-banquet": {
+    title: "Un banquet sous les lanternes",
+    text: "Dans la cour des caravaniers, des habitants suspendent des lanternes pour accueillir les équipages de retour du désert. La cuisine et les musiciens se préparent.",
+    choices: [
+      {
+        id: "prepare",
+        label: "Cuisiner pour les caravaniers",
+        result:
+          "Vous servez les premiers plats. Les guides vous paient pour le service et vous gardent une place à leur table.",
+        effects: { energy: -7, coins: 8, morale: 11, reputation: 7 },
+      },
+      {
+        id: "listen",
+        label: "Apprendre un air avec les musiciens",
+        result:
+          "Sous les lanternes, un musicien vous apprend le rythme que reprennent les caravaniers sur la piste.",
+        effects: { morale: 8, skill: 3 },
       },
     ],
   },
