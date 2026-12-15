@@ -14,17 +14,14 @@ import {
   type PortContract,
 } from "./sim";
 import { skypiea } from "./sim/content";
+import {
+  formatContractDuration,
+  remainingContractHours,
+} from "./contractDisplay";
 import "./port-contracts.css";
 
 const formatNumber = new Intl.NumberFormat("fr");
 const formatPieces = (coins: number) => `${formatNumber.format(coins)} pièces`;
-
-function formatDuration(hours: number): string {
-  const days = Math.floor(hours / 24);
-  const rest = hours % 24;
-  if (days === 0) return `${hours} h`;
-  return rest === 0 ? `${days} j` : `${days} j ${rest} h`;
-}
 
 function formatDeadline(clock: number): string {
   return `Jour ${Math.floor(clock / 24) + 1} · ${String(clock % 24).padStart(2, "0")} h`;
@@ -73,7 +70,7 @@ function ContractTerms({
       {dueAt === undefined || remainder === undefined ? (
         <div>
           <dt>Délai</dt>
-          <dd>{formatDuration(contract.hours)}</dd>
+          <dd>{formatContractDuration(contract.hours)}</dd>
         </div>
       ) : (
         <>
@@ -83,7 +80,7 @@ function ContractTerms({
           </div>
           <div>
             <dt>Temps restant</dt>
-            <dd>{formatDuration(remainder)}</dd>
+            <dd>{formatContractDuration(remainder)}</dd>
           </div>
         </>
       )}
@@ -123,9 +120,7 @@ export function PortContracts({
   const abandonReason = active
     ? getContractBlockReason(state, "abandon")
     : null;
-  const remainder = active
-    ? Math.max(0, active.dueAt - ((state.day - 1) * 24 + state.hour))
-    : 0;
+  const remainder = active ? remainingContractHours(state, active.dueAt) : 0;
   const expired = active && remainder === 0;
   const islandName = (id: string) =>
     state.islands.find((island) => island.id === id)?.name ?? "Île inconnue";

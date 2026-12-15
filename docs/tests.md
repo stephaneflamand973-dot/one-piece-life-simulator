@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.3
+
+111 tests Vitest et les quatre exécutions Playwright de la suite Fret ont réussi sur Chromium ordinateur et mobile. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build de production à 320 × 568, le premier fret d’un départ en rythme Rapide affiche son cap dans Escale, puis 13 h et 4 h restantes au fil des repos. Les 4 h restent affichées après rechargement. Après l’échéance, le rappel ouvre le contrat expiré. Le scénario automatisé confirme la perte de la caution et la disparition du rappel à l’abandon. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.2
 
 111 tests Vitest ont réussi. Sur 82 exécutions Playwright, 81 sont passées au premier passage. La suite a révélé que le menu quittait aussi l’écran sur ordinateur après un achat. Après extension du correctif au bureau, les deux exécutions ciblées Marché → Contrats ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi.

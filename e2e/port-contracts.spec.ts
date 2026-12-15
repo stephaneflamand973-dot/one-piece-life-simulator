@@ -145,30 +145,52 @@ test("livre un contrat repris après rechargement et touche la récompense une s
   await expect(completed).toBeVisible();
 });
 
-test("laisse passer l’échéance et abandonne sans récupérer la caution", async ({
+test("suit le délai du fret depuis Escale jusqu’à l’abandon", async ({
   page,
+  isMobile,
 }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await startVoyage(page, true);
-  const { deposit, startingWallet } = await selectOffer(page);
+  const { deposit, destination, startingWallet } = await selectOffer(page);
+  await openVoyage(page, "Escale");
+
+  const activities = page.getByRole("region", {
+    name: "Activités",
+    exact: true,
+  });
+  const freight = activities.locator('a[href="#voyage-contracts-title"]');
+  const rest = activities.getByRole("button", {
+    name: "Se reposer",
+    exact: true,
+  });
+  const takeRest = () => (isMobile ? rest.tap() : rest.click());
+  await expect(freight).toContainText(`Fret vers ${destination}`);
+  await takeRest();
+  await takeRest();
+  await expect(freight).toContainText("13 h restantes");
+
+  await takeRest();
+  await expect(freight).toContainText("4 h restantes");
+  await page.reload();
+  await expect(freight).toContainText(`Fret vers ${destination}`);
+  await expect(freight).toContainText("4 h restantes");
+
+  await takeRest();
+  await expect(freight).toContainText("Délai expiré");
+  await expect(freight).toBeVisible();
+  if (isMobile) await freight.tap();
+  else await freight.click();
+
   const contracts = contractsPanel(page);
-  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
   const expired = contracts.getByText("Délai expiré", { exact: true });
-  for (let turn = 0; turn < 10; turn += 1) {
-    if (await expired.isVisible()) break;
-    await openVoyage(page, "Escale");
-    await rest.click();
-    await openVoyage(page, "Port", "Contrats");
-  }
-  await expect(expired).toBeVisible();
   const deliver = contracts.getByRole("button", {
     name: "Livrer la cargaison",
     exact: true,
   });
+  await expect(expired).toBeVisible();
   await expect(deliver).toBeDisabled();
   await expect(wallet(page)).toHaveText(String(startingWallet - deposit));
 
-  await page.reload();
-  await expect(expired).toBeVisible();
   await contracts
     .getByRole("button", { name: "Abandonner le contrat", exact: true })
     .click();
@@ -183,4 +205,6 @@ test("laisse passer l’échéance et abandonne sans récupérer la caution", as
     .click();
   await expect(deliver).toHaveCount(0);
   await expect(wallet(page)).toHaveText(String(startingWallet - deposit));
+  await openVoyage(page, "Escale");
+  await expect(freight).toHaveCount(0);
 });

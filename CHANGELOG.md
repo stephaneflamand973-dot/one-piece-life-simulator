@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.3 · 15 décembre 2026
+
+- Escale affiche la destination et le temps restant du fret. Après l’échéance, le même raccourci indique l’expiration et ouvre le contrat.
+
 ## 0.14.2 · 15 décembre 2026
 
 - Les onglets du Port et de l’Équipage restent accessibles pendant le défilement sur mobile et ordinateur.

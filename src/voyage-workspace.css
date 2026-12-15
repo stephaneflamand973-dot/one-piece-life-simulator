@@ -228,6 +228,22 @@
   outline-offset: 2px;
 }
 
+.voyage-freight-link small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.voyage-freight-link[data-expired="true"] {
+  border-color: #dfbbb0;
+  background: #faede7;
+  color: #803b29;
+}
+
+.voyage-freight-link[data-expired="true"]:hover {
+  background: #f5ded3;
+}
+
 .voyage-subnavigation {
   display: flex;
   flex-wrap: wrap;

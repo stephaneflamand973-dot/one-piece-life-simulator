@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { CareerProgress } from "./CareerProgress";
+import {
+  formatContractDuration,
+  remainingContractHours,
+} from "./contractDisplay";
 import { DawnGifts } from "./DawnGifts";
 import { PirateCareer } from "./PirateCareer";
 import { PortContacts } from "./PortContacts";
@@ -152,6 +156,12 @@ export function Voyage({
       ? visibleFeedback.position.activity
       : undefined;
   const contract = getActiveContract(state);
+  const freightPort =
+    contract &&
+    state.islands.find(({ id }) => id === contract.contract.destinationId);
+  const freightHours = contract
+    ? remainingContractHours(state, contract.dueAt)
+    : 0;
   const route = routeShortcut(state);
 
   useEffect(() => {
@@ -390,11 +400,24 @@ export function Voyage({
                   )}
                   {contract && (
                     <a
-                      className="voyage-priority-link"
+                      className="voyage-priority-link voyage-freight-link"
                       href="#voyage-contracts-title"
+                      data-expired={freightHours === 0}
                     >
-                      <BriefcaseBusiness size={18} aria-hidden="true" /> Suivre
-                      le fret en cours
+                      <BriefcaseBusiness size={18} aria-hidden="true" />
+                      <span>
+                        <strong>
+                          Fret vers{" "}
+                          {freightPort?.name ?? "l’escale de livraison"}
+                        </strong>
+                        <small>
+                          {freightHours === 0
+                            ? "Délai expiré"
+                            : freightHours >= 24
+                              ? `${formatContractDuration(freightHours)} avant l’échéance`
+                              : `${freightHours} h restante${freightHours > 1 ? "s" : ""}`}
+                        </small>
+                      </span>
                       <ArrowRight size={16} aria-hidden="true" />
                     </a>
                   )}
