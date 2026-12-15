@@ -2,19 +2,26 @@ import { useEffect, useRef, useState } from "react";
 import { Clock3, CloudSun, Coins, Map, Waves, Zap } from "lucide-react";
 import { getSkyStatus, performSkyAction, type GameState } from "./sim";
 import { statNames } from "./sim/model";
+import { VoyageRecoveryLink } from "./VoyageRecoveryLink";
 import "./grand-line.css";
 import "./sky-routes.css";
 
 type SkyAction = ReturnType<typeof getSkyStatus>["actions"][number];
 
 const formatDelta = new Intl.NumberFormat("fr", { signDisplay: "exceptZero" });
+const formatRequirements = new Intl.ListFormat("fr");
+const requirementsId = "sky-ascent-resources";
 
 function SkyActionCard({
   action,
   onChoose,
+  hasMissingResources,
+  showBlockReason,
 }: {
   action: SkyAction;
   onChoose: () => void;
+  hasMissingResources: boolean;
+  showBlockReason: boolean;
 }) {
   const { id, label, description, cost, effects, blockReason } = action;
   const detailsId = `sky-action-${id}`;
@@ -53,13 +60,17 @@ function SkyActionCard({
             ))}
           </p>
         )}
-        {blockReason && <p className="grand-line-reason">{blockReason}</p>}
+        {showBlockReason && blockReason && (
+          <p className="grand-line-reason">{blockReason}</p>
+        )}
       </div>
       <button
         className="grand-line-button"
         type="button"
         disabled={blockReason !== null}
-        aria-describedby={detailsId}
+        aria-describedby={
+          hasMissingResources ? `${detailsId} ${requirementsId}` : detailsId
+        }
         onClick={onChoose}
       >
         {label}
@@ -76,6 +87,24 @@ export function SkyRoutes({
   onChange: (next: GameState) => void;
 }) {
   const { stage, actions, hoursUntilCurrent, surveyed } = getSkyStatus(state);
+  const ascent = actions.find(({ id }) => id === "ascend");
+  const missing = ascent?.missingResources;
+  const requirements = [];
+  if (missing?.coins) {
+    requirements.push(
+      `${missing.coins} pièce${missing.coins === 1 ? "" : "s"}`,
+    );
+  }
+  if (missing?.energy) {
+    requirements.push(
+      `${missing.energy} point${missing.energy === 1 ? "" : "s"} d’énergie`,
+    );
+  }
+  if (missing?.health) {
+    requirements.push(
+      `${missing.health} point${missing.health === 1 ? "" : "s"} de santé`,
+    );
+  }
   const [submitted, setSubmitted] = useState<{
     state: GameState;
     action: SkyAction["id"];
@@ -144,6 +173,19 @@ export function SkyRoutes({
               : `Prochain courant dans ${hoursUntilCurrent} h.`}
           </p>
           <p>Départs de 06 h à 11 h et de 18 h à 23 h, bornes incluses.</p>
+          {ascent && requirements.length > 0 && (
+            <>
+              <p className="grand-line-reason" id={requirementsId}>
+                Il manque {formatRequirements.format(requirements)} pour partir.
+              </p>
+              <VoyageRecoveryLink
+                state={state}
+                cost={ascent.cost}
+                returnTo="voyage-sky-title"
+                workLabel="Travailler au quai"
+              />
+            </>
+          )}
         </div>
       )}
 
@@ -175,6 +217,8 @@ export function SkyRoutes({
         <SkyActionCard
           key={action.id}
           action={action}
+          hasMissingResources={requirements.length > 0}
+          showBlockReason={requirements.length === 0 || hoursUntilCurrent > 0}
           onChoose={() => apply(action.id)}
         />
       ))}

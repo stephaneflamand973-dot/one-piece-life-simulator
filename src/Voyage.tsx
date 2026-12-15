@@ -99,6 +99,14 @@ const statistics = [
 const formatNumber = new Intl.NumberFormat("fr");
 const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 
+function recoveryReturnLabel(returnTo: string) {
+  if (returnTo === "voyage-sky-title") return "Retour aux routes célestes";
+  if (returnTo.startsWith("voyage-offshore-summary-"))
+    return "Retour au passage au large";
+  if (returnTo.startsWith("voyage-island-")) return "Retour à l’escale";
+  return "Retour aux départs";
+}
+
 type FeedbackPosition =
   | { kind: "activity"; id: ActivityId }
   | { kind: "arrival"; id: string }
@@ -504,11 +512,7 @@ export function Voyage({
                             className="voyage-return-link"
                             href={`#${returnTo}`}
                           >
-                            {returnTo.startsWith("voyage-offshore-summary-")
-                              ? "Retour au passage au large"
-                              : returnTo.startsWith("voyage-island-")
-                                ? "Retour à l’escale"
-                                : "Retour aux départs"}
+                            {recoveryReturnLabel(returnTo)}
                             <ArrowRight size={16} aria-hidden="true" />
                           </a>
                         )}

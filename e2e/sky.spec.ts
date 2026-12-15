@@ -243,4 +243,72 @@ test("attend le courant, rejoint Skypiea et revient après le relevé", async ({
       disabled: false,
     }),
   ).toHaveCount(0);
+
+  await openVoyage(page, "Port", "Marché");
+  const market = page.getByRole("region", {
+    name: "Marché du port",
+    exact: true,
+  });
+  await market
+    .getByRole("combobox", { name: "Marchandise", exact: true })
+    .selectOption({ label: "Sel fumé" });
+  await market.getByRole("spinbutton", { name: "Quantité" }).fill("8");
+  await market.getByRole("button", { name: "Acheter", exact: true }).click();
+  await recover(page);
+
+  const beforeWork = await readVoyageState(page);
+  expect(beforeWork.clock % 24).toBe(14);
+  expect(beforeWork.coins).toBe(3);
+  await page
+    .getByRole("link", { name: "Routes célestes", exact: true })
+    .click();
+  await expect(wait).toBeEnabled();
+  await expect(ascend).toBeDisabled();
+  const warning = routes.getByText("Il manque 5 pièces pour partir.", {
+    exact: true,
+  });
+  const workLink = routes.getByRole("link", {
+    name: "Travailler au quai",
+    exact: true,
+  });
+  await expect(warning).toBeInViewport({ ratio: 1 });
+  await expect(workLink).toBeInViewport({ ratio: 1 });
+  if (isMobile) {
+    const dock = page.getByRole("navigation", { name: "Navigation du carnet" });
+    const [bounds, dockBounds] = await Promise.all([
+      workLink.boundingBox(),
+      dock.boundingBox(),
+    ]);
+    expect(bounds).not.toBeNull();
+    expect(dockBounds).not.toBeNull();
+    if (bounds && dockBounds) {
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(dockBounds.y);
+    }
+    await workLink.tap();
+  } else {
+    await workLink.press("Enter");
+  }
+  await expect(work).toBeFocused();
+  await work.click();
+  await settleEncounter(page);
+  const afterWork = await readVoyageState(page);
+  expect(afterWork.clock).toBe(beforeWork.clock + 4);
+  expect(afterWork.clock % 24).toBe(18);
+  expect(afterWork.coins).toBeGreaterThanOrEqual(8);
+
+  await page.reload();
+  await expect(work).toBeFocused();
+  await page
+    .getByRole("link", { name: "Retour aux routes célestes", exact: true })
+    .click();
+  await expect(
+    routes.getByRole("heading", { name: "Routes célestes" }),
+  ).toBeFocused();
+  await expect(ascend).toBeInViewport();
+  await expect(ascend).toBeEnabled();
+  await expect(warning).toHaveCount(0);
+  await ascend.click();
+  await expect(skyCard).toContainText("Escale actuelle");
+  expect(await readClock(page)).toBe(afterWork.clock + 4);
 });

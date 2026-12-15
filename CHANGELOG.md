@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.14.7 · 15 décembre 2026
+
+- À Jaya, les Routes célestes annoncent les pièces, l’énergie et la santé qui manquent pour prendre le Knock-Up Stream, même avant l’ouverture du courant.
+- Le panneau mène au travail ou au repos, puis ramène aux Routes célestes. Le retour reste accessible après rechargement.
+
 ## 0.14.6 · 15 décembre 2026
 
 - À l’arrivée par la côte, au large ou en caravane, la Carte revient sur le port actuel. Le lien de remise du fret s’affiche sous le nom du port et reste accessible après rechargement.

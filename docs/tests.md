@@ -1,8 +1,16 @@
 # Rapport de tests
 
+## Validation de la 0.14.7
+
+111 tests Vitest et 12 exécutions Playwright ciblées ont réussi. Deux exécutions supplémentaires sur le build de production ont joué la route céleste depuis la création jusqu’au retour à Jaya, sur Chromium ordinateur et iPhone SE émulé à 320 × 568. Après l’achat de sel et un repos, le raccourci de travail permet de quitter Jaya à 18 h, dès l’ouverture du courant. Le retour aux Routes célestes conserve le focus après rechargement. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Au toucher, une sauvegarde exportée à Jaya à 02 h avec 3 pièces a permis de rejouer le départ à 06 h et l’arrivée à Skypiea à 10 h. Le raccourci de 44 px commence à 195 px du haut. Une variante partant de la même sauvegarde dépense 40 points d’énergie à l’entraînement. Les deux manques s’affichent ensemble, le lien cible le repos (10 → 54 énergie) puis le travail devient l’action proposée. Aucun débordement horizontal ni erreur JavaScript sur ces deux parcours. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.6
 
 111 tests Vitest et les quatre exécutions Playwright de la suite d’arrivée du fret ont réussi sur Chromium ordinateur et mobile à 320 × 568. Les deux scénarios reproduisaient la difficulté sur la 0.14.5. Après correction, ils vérifient la reprise pendant la rencontre ou après l’arrivée, le focus, la zone tactile au-dessus du dock et la livraison. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+La suite générale a terminé 84 exécutions sur 88. Un lancement concurrent a réutilisé le dossier de résultats et laissé quatre traces manquantes à la fermeture du navigateur. Les quatre scénarios concernés ont réussi au rejeu avec un dossier dédié.
 
 Sur le build Pages joué au toucher à 320 × 568, le lien de remise apparaît à 42 px du haut à Estive Bleue. Avant correction il était à −86 px après l’arrivée directe et à 964 px après la résolution de la rencontre. Les passages côtier, au large et par le détour de Moulins Gris ont tous abouti à une livraison. Aucun débordement horizontal ni erreur JavaScript sur ces trois parcours. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
 

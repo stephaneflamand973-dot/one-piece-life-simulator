@@ -11,6 +11,8 @@ Commencer par le **Point de reprise** du registre des playtests. Vérifier la br
 
 Conserver dans Git la version, les étapes de reproduction, le résultat des contrôles et la prochaine action. Identifier la sauvegarde de test par son lieu, sa progression et son parcours de création. Si le fichier local est absent, repartir de la création ou d’un scénario Playwright existant qui conduit au même point via l’interface. Utiliser une nouvelle session de navigateur pour les comparaisons entre versions.
 
+Quand deux lancements Playwright se chevauchent, donner à chacun son dossier avec `--output` et un chemin temporaire propre. Playwright vide son dossier au démarrage et pourrait effacer les traces d’une exécution voisine.
+
 ## Cycle de jeu
 
 1. Lire `AGENTS.md`, `docs/playtests.md` et les instructions de la tâche. Identifier la branche, les changements existants, la version testée, l’adresse privée autorisée et les navigateurs réellement disponibles. Si aucune version privée n’est accessible, lancer le jeu localement suivant le README. Préserver les parties existantes en utilisant un profil de test séparé.

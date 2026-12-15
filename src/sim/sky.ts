@@ -55,6 +55,8 @@ export type SkyActionId = keyof typeof actions;
 
 type SkyStage = "none" | "prepare" | "ascent" | "island";
 
+const minSkyHealth = 12;
+
 interface SkyActionForecast {
   id: SkyActionId;
   label: string;
@@ -62,6 +64,7 @@ interface SkyActionForecast {
   cost: ActionCost;
   effects: ActivityForecastEffect[];
   blockReason: string | null;
+  missingResources?: { health: number; energy: number; coins: number };
 }
 
 interface SkyStatus {
@@ -112,7 +115,7 @@ function blockReason(state: GameState, id: SkyActionId, cost: ActionCost) {
     if (hoursUntilCurrent(state) > 0)
       return "Le prochain courant n’est pas encore ouvert.";
   }
-  if (state.stats.health < 12)
+  if (state.stats.health < minSkyHealth)
     return "Santé trop faible pour cette action. Prenez du repos.";
   return resourceBlock(state, cost);
 }
@@ -172,6 +175,14 @@ export function getSkyStatus(state: GameState): SkyStatus {
           statsAfterCost(state.stats, cost, changes),
         ),
         blockReason: reason,
+        missingResources:
+          id === "ascend" && !state.pendingEvent && !state.contractBook?.active
+            ? {
+                health: Math.max(0, minSkyHealth - state.stats.health),
+                energy: Math.max(0, cost.energy - state.stats.energy),
+                coins: Math.max(0, cost.coins - state.stats.coins),
+              }
+            : undefined,
       };
     }),
   };

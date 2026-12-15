@@ -7,7 +7,6 @@ import {
   ChevronDown,
   LockKeyhole,
   MapPin,
-  Moon,
   Navigation,
   ShoppingBag,
   Wind,
@@ -18,9 +17,9 @@ import { JayaRoutes } from "./JayaRoutes";
 import { OnePieceAtlas } from "./OnePieceAtlas";
 import { ParadiseRoutes } from "./ParadiseRoutes";
 import { SkyRoutes } from "./SkyRoutes";
+import { VoyageRecoveryLink } from "./VoyageRecoveryLink";
 import { Cost, ActivityForecast, ForecastEffects } from "./VoyageForecast";
 import {
-  activityBlockReason,
   caravanTravel,
   getActiveContract,
   getAlabastaStatus,
@@ -36,7 +35,7 @@ import {
   getTravelForecast,
   travel,
 } from "./sim";
-import type { ActionCost, GameState, Island } from "./sim";
+import type { GameState, Island } from "./sim";
 import {
   alubarna,
   jaya,
@@ -75,38 +74,6 @@ function DeliveryEstimate({
         ? `Remise possible ${route}${landRoute ? "." : " sans événement."}`
         : `Trop tard ${route}${landRoute ? "." : ", même sans événement."}`}
     </p>
-  );
-}
-
-function RecoveryLink({
-  state,
-  cost,
-  returnTo,
-}: {
-  state: GameState;
-  cost: ActionCost;
-  returnTo?: string;
-}) {
-  if (state.pendingEvent) return null;
-
-  const work =
-    state.stats.coins < cost.coins &&
-    state.stats.energy >= cost.energy &&
-    activityBlockReason(state, "work") === null;
-  const Icon = work ? BriefcaseBusiness : Moon;
-  const activityTarget = `#voyage-activity-control-${work ? "work" : "rest"}`;
-  return (
-    <a
-      className="voyage-priority-link"
-      href={
-        returnTo
-          ? `${activityTarget}?retour=${encodeURIComponent(returnTo)}`
-          : activityTarget
-      }
-    >
-      <Icon size={16} aria-hidden="true" />
-      {work ? "Travailler" : "Se reposer"}
-    </a>
   );
 }
 
@@ -149,7 +116,7 @@ function CaravanPassage({
         )}
       </div>
       {blockReason && routeOpen && (
-        <RecoveryLink
+        <VoyageRecoveryLink
           state={state}
           cost={cost}
           returnTo={`voyage-island-${island.id}`}
@@ -222,7 +189,7 @@ function OffshorePassage({
           )}
         </div>
         {blockReason && (
-          <RecoveryLink state={state} cost={cost} returnTo={summaryId} />
+          <VoyageRecoveryLink state={state} cost={cost} returnTo={summaryId} />
         )}
         <button
           type="button"
@@ -517,7 +484,7 @@ export function VoyageMap({
                 </p>
               )}
               {passageBlock && (
-                <RecoveryLink state={state} cost={coastalCost} />
+                <VoyageRecoveryLink state={state} cost={coastalCost} />
               )}
             </div>
           )}
