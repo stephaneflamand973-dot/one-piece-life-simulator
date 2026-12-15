@@ -426,6 +426,9 @@ export function Voyage({
               <div className="voyage-actions">
                 {activities.map(({ id, label, icon: Icon }) => {
                   const reason = activityBlockReason(state, id);
+                  const cost = getActivityCost(state, id);
+                  const expiresFreight =
+                    !reason && freightHours > 0 && cost.hours >= freightHours;
                   return (
                     <div className="voyage-action-card" key={id}>
                       <button
@@ -451,7 +454,7 @@ export function Voyage({
                             className="voyage-action-details"
                             id={`voyage-action-desc-${id}`}
                           >
-                            <Cost {...getActivityCost(state, id)} />
+                            <Cost {...cost} />
                             <ActivityForecast
                               {...getActivityForecast(state, id)}
                             />
@@ -461,6 +464,11 @@ export function Voyage({
                                   +1 point de pratique
                                 </span>
                               )}
+                            {expiresFreight && (
+                              <span className="voyage-freight-warning">
+                                Cette action fera expirer le fret.
+                              </span>
+                            )}
                             {reason && !state.pendingEvent && (
                               <span className="voyage-blocked">{reason}</span>
                             )}

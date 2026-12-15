@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.4
+
+111 tests Vitest et les quatre exécutions Playwright de la suite Fret ont réussi sur Chromium ordinateur et mobile. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build de production à 320 × 568, le rappel du contrat est à plus de 350 px au-dessus de l’écran quand il reste 4 h. Le bouton Repos, qui coûte 9 h, affiche l’avertissement et reste entièrement visible. Le message est absent avec 13 h restantes et après expiration. Le test Playwright vérifie aussi le texte accessible, le rechargement et l’abandon du contrat. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.3
 
 111 tests Vitest et les quatre exécutions Playwright de la suite Fret ont réussi sur Chromium ordinateur et mobile. TypeScript, Vite, ESLint et Prettier ont également réussi.

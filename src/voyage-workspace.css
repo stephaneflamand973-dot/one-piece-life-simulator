@@ -244,6 +244,12 @@
   background: #f5ded3;
 }
 
+.voyage-freight-warning {
+  color: #803b29;
+  font-size: 0.79rem;
+  font-weight: 720;
+}
+
 .voyage-subnavigation {
   display: flex;
   flex-wrap: wrap;

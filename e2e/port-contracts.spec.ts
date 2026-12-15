@@ -168,15 +168,23 @@ test("suit le délai du fret depuis Escale jusqu’à l’abandon", async ({
   await takeRest();
   await takeRest();
   await expect(freight).toContainText("13 h restantes");
+  const deadlineWarning = "Cette action fera expirer le fret.";
+  await expect(rest).not.toContainText(deadlineWarning);
 
   await takeRest();
   await expect(freight).toContainText("4 h restantes");
+  await expect(rest).toBeEnabled();
+  await expect(rest).toHaveAccessibleDescription(
+    /Cette action fera expirer le fret/,
+  );
   await page.reload();
   await expect(freight).toContainText(`Fret vers ${destination}`);
   await expect(freight).toContainText("4 h restantes");
+  await expect(rest).toContainText(deadlineWarning);
 
   await takeRest();
   await expect(freight).toContainText("Délai expiré");
+  await expect(rest).not.toContainText(deadlineWarning);
   await expect(freight).toBeVisible();
   if (isMobile) await freight.tap();
   else await freight.click();

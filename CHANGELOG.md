@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.4 · 15 décembre 2026
+
+- Une activité affiche un avertissement près de son coût si sa durée fera expirer le fret. Le joueur garde le choix de l’effectuer.
+
 ## 0.14.3 · 15 décembre 2026
 
 - Escale affiche la destination et le temps restant du fret. Après l’échéance, le même raccourci indique l’expiration et ouvre le contrat.
