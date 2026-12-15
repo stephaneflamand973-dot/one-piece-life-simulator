@@ -1,5 +1,13 @@
 # Rapport de tests
 
+## Validation de la 0.14.2
+
+111 tests Vitest ont réussi. Sur 82 exécutions Playwright, 81 sont passées au premier passage. La suite a révélé que le menu quittait aussi l’écran sur ordinateur après un achat. Après extension du correctif au bureau, les deux exécutions ciblées Marché → Contrats ont réussi. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build de production a repris une sauvegarde 0.14.1 créée à Skypiea en jouant jusqu’au rang Ami avec Luma. Sur Chromium iPhone SE émulé à 320 × 568 et 390 × 844, le menu Port reste accessible après les soins et pendant le passage de Marché vers Contrats. À 320 px, le vrai bouton de soin apparaît entre 393 et 437 px, au-dessus du dock. Les soins font passer la santé de 88 à 100. La recharge d’une partie ouverte sur une rencontre conserve celle-ci sous Explorer et le bilan au même endroit. [Registre des playtests](playtests.md)
+
+Le téléchargement des binaires WebKit de Playwright a été refusé par le réseau de l’environnement. Safari sur iPhone physique reste à vérifier.
+
 ## Validation de la 0.14.1
 
 111 tests Vitest ont réussi. Ils vérifient notamment les deux ensembles de nouvelles rencontres, le caractère déterministe des tirages, l’absence de répétition immédiate, les récompenses quand le moral et la réputation sont au maximum et l’import d’une ancienne rencontre. La suite complète de 80 exécutions Playwright a réussi sur Chromium ordinateur et mobile. Les 18 exécutions ciblant le parcours et le fret ont également été rejouées. TypeScript, Vite, ESLint et Prettier ont également réussi.

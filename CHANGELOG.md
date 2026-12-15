@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 0.14.2 · 15 décembre 2026
+
+- Les onglets du Port et de l’Équipage restent accessibles pendant le défilement sur mobile et ordinateur.
+- Dès le rang Allié, le service du contact passe avant le coup de main. Son coût, son effet et le bilan restent auprès du bouton.
+- Une rencontre en attente réapparaît sous l’activité qui l’a déclenchée après rechargement.
+
 ## 0.14.1 · 10 décembre 2026
 
 - Les rencontres déclenchées par une activité et leur bilan apparaissent sous cette activité. Les raccourcis de la Carte rejoignent le repos, le travail ou la remise d’un fret selon la situation.

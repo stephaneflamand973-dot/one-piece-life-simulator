@@ -288,6 +288,8 @@ test("choisit une rencontre en comparant coût et bénéfices", async ({
   const card = page.locator(".voyage-action-card").filter({ has: explore });
   const encounter = card.getByRole("region", { name: "Les feux du solstice" });
   await expect(encounter).toBeFocused();
+  await page.reload();
+  await expect(encounter).toBeFocused();
   const kitchen = encounter.getByRole("button", {
     name: "Prêter main-forte en cuisine",
     exact: true,

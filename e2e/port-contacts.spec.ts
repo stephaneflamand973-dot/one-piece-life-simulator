@@ -26,8 +26,10 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   page,
   browser,
   baseURL,
+  isMobile,
 }) => {
   test.setTimeout(60_000);
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   await page.getByLabel("Graine du monde").fill("Escale-314");
   await page
@@ -92,6 +94,9 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
   await expect(trust).toHaveText("2 / 4");
   await expect(rank).toHaveText("Allié");
   await expect(meal).toBeEnabled();
+  await expect(panel.getByRole("button").first()).toHaveAccessibleName(
+    "Partager un repas",
+  );
   await expect(help).toBeDisabled();
 
   const beforeMeal = await readStat(page, "Énergie");
@@ -106,6 +111,9 @@ test("gagne la confiance d’un contact et la retrouve dans un autre profil", as
     /Vous avez déjà reçu ce service aujourd’hui/,
   );
   await expect(feedback).toContainText("Partager un repas");
+  await expect(panel.getByRole("button").first()).toHaveAccessibleName(
+    "Partager un repas",
+  );
   const journal = page.getByRole("list", { name: "Historique des événements" });
   await openVoyage(page, "Journal");
   await expect(

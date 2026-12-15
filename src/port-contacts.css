@@ -47,7 +47,7 @@
 }
 
 .port-contact-role {
-  margin: 0.15rem 0 0.35rem;
+  margin: 0.15rem 0 0;
   color: #2b5951;
   font-size: 0.81rem;
   font-weight: 750;
@@ -105,7 +105,7 @@
   background: #347460;
 }
 
-.port-contact-relationship p,
+.port-contact-notes p,
 .port-contact-description,
 .port-contact-action > p {
   margin: 0;
@@ -113,9 +113,14 @@
   line-height: 1.45;
 }
 
-.port-contact-relationship p,
+.port-contact-notes,
 .port-contact-description {
   color: var(--muted);
+}
+
+.port-contact-notes {
+  display: grid;
+  gap: 0.4rem;
 }
 
 .port-contact-actions {
@@ -186,7 +191,11 @@
   background: #24555b;
 }
 
-.port-contact-service .port-contact-button {
+.port-contact-help + .port-contact-service .port-contact-button,
+.port-contact-help
+  + .port-contact-output
+  + .port-contact-service
+  .port-contact-button {
   border-color: #91aca2;
   background: var(--paper);
   color: var(--ink);

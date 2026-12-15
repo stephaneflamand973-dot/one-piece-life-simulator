@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type Ref } from "react";
+import { Fragment, useEffect, useRef, useState, type Ref } from "react";
 import {
   Clock3,
   Coins,
@@ -49,9 +49,6 @@ function ContactActionCard({
 
   return (
     <div className={`port-contact-action port-contact-${kind}`}>
-      <p className="port-contact-description" id={`${id}-description`}>
-        {description}
-      </p>
       <dl className="port-contact-forecast">
         <div id={`${id}-cost`}>
           <dt>Coût</dt>
@@ -114,6 +111,9 @@ function ContactActionCard({
           {blockReason}
         </p>
       )}
+      <p className="port-contact-description" id={`${id}-description`}>
+        {description}
+      </p>
     </div>
   );
 }
@@ -136,6 +136,10 @@ export function PortContacts({
   const serviceRef = useRef<HTMLButtonElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const result = notice?.state === state ? notice : null;
+  const actionOrder: ContactActionKind[] =
+    trust >= contactServiceThreshold
+      ? ["service", "help"]
+      : ["help", "service"];
 
   useEffect(() => {
     if (!result) return;
@@ -170,7 +174,6 @@ export function PortContacts({
         <div>
           <h3>{name}</h3>
           <p className="port-contact-role">{role}</p>
-          <p className="port-contact-description">{description}</p>
         </div>
         <div className="port-contact-relationship">
           <dl>
@@ -186,46 +189,48 @@ export function PortContacts({
             </div>
           </dl>
           <progress value={trust} max={maxContactTrust} aria-hidden="true" />
-          <p>Un coup de main et un service par jour de jeu dans ce port.</p>
-          {trust < contactServiceThreshold && (
-            <p>
-              Le service se débloque à {contactServiceThreshold} points de
-              confiance.
-            </p>
-          )}
         </div>
       </div>
 
       <div className="port-contact-actions">
-        <ContactActionCard
-          kind="help"
-          action={actions.help}
-          gainsTrust={trust < maxContactTrust}
-          buttonRef={helpRef}
-          onAction={() => handleAction("help")}
-        />
-        <div
-          className="port-contact-output"
-          role="status"
-          aria-label="Suivi du contact"
-          aria-live="off"
-          tabIndex={-1}
-          ref={statusRef}
-        >
-          {result && (
-            <>
-              <strong>{result.state.journal[0].title}</strong>
-              <p>{result.state.journal[0].text}</p>
-            </>
-          )}
-        </div>
-        <ContactActionCard
-          kind="service"
-          action={actions.service}
-          gainsTrust={false}
-          buttonRef={serviceRef}
-          onAction={() => handleAction("service")}
-        />
+        {actionOrder.map((kind) => (
+          <Fragment key={kind}>
+            <ContactActionCard
+              kind={kind}
+              action={actions[kind]}
+              gainsTrust={kind === "help" && trust < maxContactTrust}
+              buttonRef={kind === "help" ? helpRef : serviceRef}
+              onAction={() => handleAction(kind)}
+            />
+            {(result?.kind ?? actionOrder[0]) === kind && (
+              <div
+                className="port-contact-output"
+                role="status"
+                aria-label="Suivi du contact"
+                aria-live="off"
+                tabIndex={-1}
+                ref={statusRef}
+              >
+                {result && (
+                  <>
+                    <strong>{result.state.journal[0].title}</strong>
+                    <p>{result.state.journal[0].text}</p>
+                  </>
+                )}
+              </div>
+            )}
+          </Fragment>
+        ))}
+      </div>
+      <div className="port-contact-notes">
+        <p>{description}</p>
+        <p>Un coup de main et un service par jour de jeu dans ce port.</p>
+        {trust < contactServiceThreshold && (
+          <p>
+            Le service se débloque à {contactServiceThreshold} points de
+            confiance.
+          </p>
+        )}
       </div>
     </section>
   );

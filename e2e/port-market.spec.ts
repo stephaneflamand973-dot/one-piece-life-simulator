@@ -219,3 +219,54 @@ test("bloque une vente sans stock, un achat hors budget et une cale pleine", asy
   await selectTrade(panel, cheapest.good, 1);
   await expect(buy).toBeEnabled();
 });
+
+test("enchaîne un achat et la consultation des contrats depuis les rubriques du port", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await startVoyage(page);
+  const panel = market(page);
+  const services = page.getByRole("navigation", { name: "Services du port" });
+  const marketLink = services.getByRole("link", {
+    name: "Marché",
+    exact: true,
+  });
+  const contractsLink = services.getByRole("link", {
+    name: "Contrats",
+    exact: true,
+  });
+  const cheapest = (await readQuotes(panel)).sort((a, b) => a.buy - b.buy)[0];
+  await selectTrade(panel, cheapest.good, 1);
+  await panel.getByRole("button", { name: "Acheter", exact: true }).click();
+  await expect(cheapest.cargo).toHaveText("1");
+  await expect(services).toBeInViewport({ ratio: 1 });
+  if (isMobile) {
+    const bounds = await contractsLink.boundingBox();
+    expect(bounds?.width).toBeGreaterThanOrEqual(44);
+    expect(bounds?.height).toBeGreaterThanOrEqual(44);
+    await contractsLink.tap();
+  } else {
+    await contractsLink.press("Enter");
+  }
+
+  const contractsTitle = page.getByRole("heading", {
+    name: "Contrats du port",
+    exact: true,
+  });
+  await expect(contractsTitle).toBeFocused();
+  await expect(contractsTitle).toBeInViewport({ ratio: 1 });
+  await expect(contractsLink).toHaveAttribute("aria-current", "page");
+  const menuBounds = await services.boundingBox();
+  const titleBounds = await contractsTitle.boundingBox();
+  expect(titleBounds?.y).toBeGreaterThanOrEqual(
+    (menuBounds?.y ?? 0) + (menuBounds?.height ?? 0),
+  );
+
+  if (isMobile) await marketLink.tap();
+  else await marketLink.press("Enter");
+  await expect(
+    panel.getByRole("heading", { name: "Marché du port" }),
+  ).toBeFocused();
+  await expect(cheapest.cargo).toHaveText("1");
+});

@@ -46,6 +46,7 @@ import {
   performActivity,
   resolveEvent,
 } from "./sim";
+import { activities as simulationActivities } from "./sim/content";
 import type { ActivityId, GameState } from "./sim";
 import "./voyage.css";
 
@@ -138,10 +139,11 @@ export function Voyage({
     pirate,
   );
   const encounter = isDueling ? null : state.pendingEvent;
-  const sourceActivity =
-    feedback?.entry === recentEntry && feedback.position.kind === "activity"
-      ? feedback.position.id
-      : undefined;
+  const sourceActivity = encounter
+    ? activities.find(
+        ({ id }) => simulationActivities[id].title === recentEntry?.title,
+      )?.id
+    : undefined;
   const inlineEncounter = Boolean(sourceActivity && active === "stop");
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
@@ -482,28 +484,34 @@ export function Voyage({
               <h2 id="voyage-port-title" tabIndex={-1}>
                 Port
               </h2>
-              <nav
-                className="voyage-subnavigation"
-                aria-label="Services du port"
-              >
-                {portViews.map(({ id, label }) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    aria-current={port === id ? "page" : undefined}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </nav>
             </div>
-            <div hidden={port !== "port-contacts-title"}>
+            <nav className="voyage-subnavigation" aria-label="Services du port">
+              {portViews.map(({ id, label }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={port === id ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <div
+              className="voyage-subview"
+              hidden={port !== "port-contacts-title"}
+            >
               <PortContacts state={state} onChange={onChange} />
             </div>
-            <div hidden={port !== "voyage-contracts-title"}>
+            <div
+              className="voyage-subview"
+              hidden={port !== "voyage-contracts-title"}
+            >
               <PortContracts state={state} onChange={onChange} />
             </div>
-            <div hidden={port !== "voyage-market-title"}>
+            <div
+              className="voyage-subview"
+              hidden={port !== "voyage-market-title"}
+            >
               <PortMarket state={state} onChange={onChange} />
             </div>
           </section>
@@ -517,35 +525,47 @@ export function Voyage({
               <h2 id="voyage-crew-title" tabIndex={-1}>
                 Équipage
               </h2>
-              <nav
-                className="voyage-subnavigation"
-                aria-label="Options d’équipage"
-              >
-                {crewViews
-                  .filter(({ id }) => pirate || id !== "voyage-pirate-title")
-                  .map(({ id, label }) => (
-                    <a
-                      key={id}
-                      href={`#${id}`}
-                      aria-current={crew === id ? "page" : undefined}
-                    >
-                      {label}
-                    </a>
-                  ))}
-              </nav>
             </div>
-            <div hidden={crew !== "voyage-career-title"}>
+            <nav
+              className="voyage-subnavigation"
+              aria-label="Options d’équipage"
+            >
+              {crewViews
+                .filter(({ id }) => pirate || id !== "voyage-pirate-title")
+                .map(({ id, label }) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={crew === id ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+                ))}
+            </nav>
+            <div
+              className="voyage-subview"
+              hidden={crew !== "voyage-career-title"}
+            >
               <CareerProgress state={state} onChange={onChange} />
             </div>
             {pirate && (
-              <div hidden={crew !== "voyage-pirate-title"}>
+              <div
+                className="voyage-subview"
+                hidden={crew !== "voyage-pirate-title"}
+              >
                 <PirateCareer state={state} onChange={onChange} />
               </div>
             )}
-            <div hidden={crew !== "voyage-gifts-title"}>
+            <div
+              className="voyage-subview"
+              hidden={crew !== "voyage-gifts-title"}
+            >
               <DawnGifts state={state} onChange={onChange} />
             </div>
-            <div hidden={crew !== "voyage-duel-title"}>
+            <div
+              className="voyage-subview"
+              hidden={crew !== "voyage-duel-title"}
+            >
               <TrainingDuel state={state} onChange={onChange} />
             </div>
           </section>
