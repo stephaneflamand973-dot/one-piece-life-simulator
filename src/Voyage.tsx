@@ -138,7 +138,7 @@ export function Voyage({
   const location = state.islands.find((island) => island.id === state.location);
   const pirate = isPirateCareer(state.character.career);
   const isDueling = state.pendingEvent?.id === "training-duel";
-  const { active, port, crew, target, navigate } = useVoyageView(
+  const { active, port, crew, target, returnTo, navigate } = useVoyageView(
     isDueling,
     pirate,
   );
@@ -217,11 +217,6 @@ export function Voyage({
     <div className="voyage-turn-result" ref={feedbackRef} tabIndex={-1}>
       <strong>{visibleFeedback.entry.title}</strong>
       {resultText && <p>{resultText}</p>}
-      {active === "stop" && target.startsWith("voyage-activity-control-") && (
-        <a className="voyage-return-link" href="#voyage-departures-title">
-          Retour aux départs <ArrowRight size={16} aria-hidden="true" />
-        </a>
-      )}
     </div>
   );
   const arrivalId =
@@ -488,6 +483,20 @@ export function Voyage({
                           visibleFeedback.position.id === id) ||
                           resultActivity === id) &&
                         turnResult}
+                      {!state.pendingEvent &&
+                        target === `voyage-activity-control-${id}` && (
+                          <a
+                            className="voyage-return-link"
+                            href={`#${returnTo}`}
+                          >
+                            {returnTo.startsWith("voyage-offshore-summary-")
+                              ? "Retour au passage au large"
+                              : returnTo.startsWith("voyage-island-")
+                                ? "Retour à l’escale"
+                                : "Retour aux départs"}
+                            <ArrowRight size={16} aria-hidden="true" />
+                          </a>
+                        )}
                     </div>
                   );
                 })}

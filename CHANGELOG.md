@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.5 · 15 décembre 2026
+
+- Après une récupération depuis la Carte, le raccourci rouvre le passage au large choisi ou retrouve l’escale de la caravane. Le retour est conservé après rechargement.
+
 ## 0.14.4 · 15 décembre 2026
 
 - Une activité affiche un avertissement près de son coût si sa durée fera expirer le fret. Le joueur garde le choix de l’effectuer.

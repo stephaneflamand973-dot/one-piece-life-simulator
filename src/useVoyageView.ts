@@ -33,6 +33,7 @@ function findView(id: string): VoyageView | null {
     return "crew";
   if (
     id.startsWith("voyage-island-") ||
+    id.startsWith("voyage-offshore-summary-") ||
     [
       "voyage-chart-title",
       "voyage-departures-title",
@@ -51,6 +52,13 @@ function findView(id: string): VoyageView | null {
 function revealTitle(id: string) {
   const heading = document.getElementById(id);
   if (!heading) return;
+  if (
+    heading instanceof HTMLElement &&
+    heading.tagName === "SUMMARY" &&
+    heading.parentElement instanceof HTMLDetailsElement
+  ) {
+    heading.parentElement.open = true;
+  }
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ block: "start" });
 }
@@ -62,9 +70,15 @@ function duelTarget(id: string, isDueling: boolean) {
 }
 
 export function useVoyageView(isDueling: boolean, pirate: boolean) {
-  const [target, setTarget] = useState(() =>
+  const [fragment, setFragment] = useState(() =>
     duelTarget(window.location.hash.slice(1), isDueling),
   );
+  const [target, query] = fragment.split("?", 2);
+  const requestedReturn = new URLSearchParams(query).get("retour");
+  const returnTo =
+    requestedReturn && findView(requestedReturn) === "map"
+      ? requestedReturn
+      : "voyage-departures-title";
   const requestedFocus = useRef(Boolean(findView(target)));
   const active = findView(target) ?? (isDueling ? "crew" : "stop");
   const port = portViews.find(({ id }) => id === target)?.id ?? portViews[0].id;
@@ -78,10 +92,11 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
 
   useEffect(() => {
     function syncLocation() {
-      const id = duelTarget(window.location.hash.slice(1), isDueling);
+      const next = duelTarget(window.location.hash.slice(1), isDueling);
+      const [id] = next.split("?", 1);
       if (id && !findView(id)) return;
       requestedFocus.current = true;
-      setTarget(id);
+      setFragment(next);
     }
     window.addEventListener("hashchange", syncLocation);
     return () => window.removeEventListener("hashchange", syncLocation);
@@ -101,7 +116,7 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
       revealTitle(!pirate && target === "voyage-pirate-title" ? crew : target);
     else if (!target)
       revealTitle(isDueling ? "voyage-duel-title" : "voyage-activities-title");
-  }, [target, isDueling, crew, pirate]);
+  }, [fragment, target, isDueling, crew, pirate]);
 
   function navigate(event: MouseEvent<HTMLElement>) {
     if (
@@ -116,7 +131,8 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
     if (!(event.target instanceof Element)) return;
     const href = event.target.closest("a[href^='#']")?.getAttribute("href");
     if (!href) return;
-    const id = duelTarget(href.slice(1), isDueling);
+    const next = duelTarget(href.slice(1), isDueling);
+    const [id] = next.split("?", 1);
     if (id === "voyage-encounter-title") {
       event.preventDefault();
       revealTitle(id);
@@ -124,14 +140,14 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
     }
     if (!findView(id)) return;
     event.preventDefault();
-    if (id === target) {
+    if (next === fragment) {
       revealTitle(id);
       return;
     }
-    window.history.pushState(null, "", `#${id}`);
+    window.history.pushState(null, "", `#${next}`);
     requestedFocus.current = true;
-    setTarget(id);
+    setFragment(next);
   }
 
-  return { active, port, crew, target, navigate };
+  return { active, port, crew, target, returnTo, navigate };
 }

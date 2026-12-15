@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.5
+
+111 tests Vitest et 12 exécutions Playwright ciblées ont réussi sur Chromium ordinateur et mobile, dont les parcours Grand Line, Skypiea, Alabasta et Cartographe qui avaient atteint leur limite de temps lors de la suite 0.14.4 à quatre ouvriers (78 réussites sur 82). La variante avec rechargement après le repos a réussi sur mobile et lors du rejeu ordinateur isolé en 7,7 s, après un dépassement de 30 s pendant deux campagnes lancées en parallèle. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Le build de production à 320 × 568 a été rejoué en Rude et Survie. En houle, le passage côtier reste disponible alors que le large exige 30 points d’énergie. À 25 points, le raccourci cible le Repos. Après recharge à 69 points, il rouvre le passage d’Estive Bleue et focalise le résumé. La météo se retrouve à 63 px du haut de l’écran, contre 1 091 px avec le retour générique de la 0.14.4. Un sous-agent a rejoué les retours du large, de la côte et de la caravane, dont l’arrivée à Alubarna depuis une partie exportée à Nanohana. Les trois parcours ont conservé le focus en utilisant précédent, suivant et rechargement. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.4
 
 111 tests Vitest et les quatre exécutions Playwright de la suite Fret ont réussi sur Chromium ordinateur et mobile. TypeScript, Vite, ESLint et Prettier ont également réussi.

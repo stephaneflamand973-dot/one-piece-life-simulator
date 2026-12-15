@@ -78,7 +78,15 @@ function DeliveryEstimate({
   );
 }
 
-function RecoveryLink({ state, cost }: { state: GameState; cost: ActionCost }) {
+function RecoveryLink({
+  state,
+  cost,
+  returnTo,
+}: {
+  state: GameState;
+  cost: ActionCost;
+  returnTo?: string;
+}) {
   if (state.pendingEvent) return null;
 
   const work =
@@ -86,10 +94,15 @@ function RecoveryLink({ state, cost }: { state: GameState; cost: ActionCost }) {
     state.stats.energy >= cost.energy &&
     activityBlockReason(state, "work") === null;
   const Icon = work ? BriefcaseBusiness : Moon;
+  const activityTarget = `#voyage-activity-control-${work ? "work" : "rest"}`;
   return (
     <a
       className="voyage-priority-link"
-      href={`#voyage-activity-control-${work ? "work" : "rest"}`}
+      href={
+        returnTo
+          ? `${activityTarget}?retour=${encodeURIComponent(returnTo)}`
+          : activityTarget
+      }
     >
       <Icon size={16} aria-hidden="true" />
       {work ? "Travailler" : "Se reposer"}
@@ -135,7 +148,13 @@ function CaravanPassage({
           <p className="voyage-island-block-reason">{blockReason}</p>
         )}
       </div>
-      {blockReason && routeOpen && <RecoveryLink state={state} cost={cost} />}
+      {blockReason && routeOpen && (
+        <RecoveryLink
+          state={state}
+          cost={cost}
+          returnTo={`voyage-island-${island.id}`}
+        />
+      )}
       <button
         type="button"
         disabled={blockReason !== null}
@@ -171,10 +190,15 @@ function OffshorePassage({
     patrolChance,
   } = getTravelForecast(state, island.id, "offshore");
   const forecastId = `voyage-offshore-forecast-${island.id}`;
+  const summaryId = `voyage-offshore-summary-${island.id}`;
 
   return (
     <details className="voyage-offshore">
-      <summary aria-label={`Passage au large vers ${island.name}`}>
+      <summary
+        id={summaryId}
+        tabIndex={0}
+        aria-label={`Passage au large vers ${island.name}`}
+      >
         <Wind size={16} aria-hidden="true" />
         Passage au large
         <ChevronDown size={16} aria-hidden="true" />
@@ -197,7 +221,9 @@ function OffshorePassage({
             <p className="voyage-offshore-reason">{blockReason}</p>
           )}
         </div>
-        {blockReason && <RecoveryLink state={state} cost={cost} />}
+        {blockReason && (
+          <RecoveryLink state={state} cost={cost} returnTo={summaryId} />
+        )}
         <button
           type="button"
           disabled={blockReason !== null}

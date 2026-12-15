@@ -169,3 +169,66 @@ test("livre par le large lorsque la côte ne permet plus une remise à temps", a
     contracts.getByText("Livraisons terminées 1", { exact: true }),
   ).toBeVisible();
 });
+
+test("reprend la prévision du large après un repos", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await startVoyage(page, "AUBE-271", true);
+  await openVoyage(page, "Carte");
+  const mill = islandCard(page, "Moulins Gris");
+  await mill.locator("summary").click();
+  await mill
+    .getByRole("button", { name: "Prendre le large vers Moulins Gris" })
+    .click();
+  await openVoyage(page, "Escale");
+  await page.getByRole("button", { name: "S’entraîner", exact: true }).click();
+  expect(await readStat(page, "Énergie")).toBe(25);
+
+  await openVoyage(page, "Carte");
+  const pasture = islandCard(page, "Estive Bleue");
+  const summary = pasture.locator("summary");
+  await summary.click();
+  await expect(
+    pasture.getByRole("button", {
+      name: "Naviguer vers Estive Bleue",
+      exact: true,
+    }),
+  ).toBeEnabled();
+  const offshore = pasture.getByRole("button", {
+    name: "Prendre le large vers Estive Bleue",
+    exact: true,
+  });
+  await expect(offshore).toBeDisabled();
+  await expect(pasture.getByText("Houle", { exact: true })).toBeVisible();
+
+  await pasture.getByRole("link", { name: "Se reposer", exact: true }).click();
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  await expect(rest).toBeFocused();
+  await page.reload();
+  await expect(rest).toBeFocused();
+  await rest.click();
+  expect(await readStat(page, "Énergie")).toBe(69);
+  await page.reload();
+  await expect(rest).toBeFocused();
+  expect(await readStat(page, "Énergie")).toBe(69);
+  await page
+    .getByRole("link", { name: "Retour au passage au large", exact: true })
+    .click();
+
+  await expect(summary).toBeFocused();
+  await expect(summary).toBeInViewport();
+  await expect(pasture.locator("details")).toHaveAttribute("open", "");
+  await expect(pasture.getByText("Houle", { exact: true })).toBeVisible();
+  await expect(pasture.locator("details .voyage-cost")).toHaveText(
+    /5 h\s*30 énergie\s*15 pièces/,
+  );
+  await expect(
+    pasture.getByText("1 h de moins que par la côte."),
+  ).toBeVisible();
+  await expect(offshore).toBeEnabled();
+  await offshore.click();
+  await expect(pasture).toContainText("Escale actuelle");
+  expect(await readStat(page, "Énergie")).toBe(39);
+});
