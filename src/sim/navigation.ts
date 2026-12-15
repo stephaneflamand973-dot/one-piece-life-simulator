@@ -14,6 +14,10 @@ import { hashSeed, randomStep } from "./random";
 export type TravelRoute = "coastal" | "offshore";
 export type TravelWeather = "fair" | "swell" | "gale";
 
+export function travelJournalTitle(destination: string) {
+  return `Traversée vers ${destination}`;
+}
+
 const weatherThresholds: Record<
   WorldConfig["climate"],
   { fair: number; swell: number }

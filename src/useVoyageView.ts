@@ -118,6 +118,13 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
       revealTitle(isDueling ? "voyage-duel-title" : "voyage-activities-title");
   }, [fragment, target, isDueling, crew, pirate]);
 
+  function open(next: string) {
+    if (next === fragment) return;
+    window.history.pushState(null, "", `#${next}`);
+    requestedFocus.current = true;
+    setFragment(next);
+  }
+
   function navigate(event: MouseEvent<HTMLElement>) {
     if (
       event.defaultPrevented ||
@@ -144,10 +151,8 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
       revealTitle(id);
       return;
     }
-    window.history.pushState(null, "", `#${next}`);
-    requestedFocus.current = true;
-    setFragment(next);
+    open(next);
   }
 
-  return { active, port, crew, target, returnTo, navigate };
+  return { active, port, crew, target, returnTo, navigate, open };
 }

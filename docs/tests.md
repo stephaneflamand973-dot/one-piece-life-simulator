@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.6
+
+111 tests Vitest et les quatre exécutions Playwright de la suite d’arrivée du fret ont réussi sur Chromium ordinateur et mobile à 320 × 568. Les deux scénarios reproduisaient la difficulté sur la 0.14.5. Après correction, ils vérifient la reprise pendant la rencontre ou après l’arrivée, le focus, la zone tactile au-dessus du dock et la livraison. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, le lien de remise apparaît à 42 px du haut à Estive Bleue. Avant correction il était à −86 px après l’arrivée directe et à 964 px après la résolution de la rencontre. Les passages côtier, au large et par le détour de Moulins Gris ont tous abouti à une livraison. Aucun débordement horizontal ni erreur JavaScript sur ces trois parcours. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.5
 
 111 tests Vitest et 12 exécutions Playwright ciblées ont réussi sur Chromium ordinateur et mobile, dont les parcours Grand Line, Skypiea, Alabasta et Cartographe qui avaient atteint leur limite de temps lors de la suite 0.14.4 à quatre ouvriers (78 réussites sur 82). La variante avec rechargement après le repos a réussi sur mobile et lors du rejeu ordinateur isolé en 7,7 s, après un dépassement de 30 s pendant deux campagnes lancées en parallèle. TypeScript, Vite, ESLint et Prettier ont également réussi.

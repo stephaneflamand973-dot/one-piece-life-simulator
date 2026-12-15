@@ -24,7 +24,11 @@ import type {
   Stats,
   WorldConfig,
 } from "./model";
-import { getTravelPlan, type TravelRoute } from "./navigation";
+import {
+  getTravelPlan,
+  travelJournalTitle,
+  type TravelRoute,
+} from "./navigation";
 import { getPiratePatrolChance, isPirateCareer } from "./piracy";
 import { hashSeed, randomStep } from "./random";
 import { advanceTurn, changeStats, statForecast, statsAfterCost } from "./turn";
@@ -456,7 +460,7 @@ export function travel(
       discovered ? awardCareerPractice(next, "first-visit") : next,
       cost,
       effects,
-      `Traversée vers ${island.name}`,
+      travelJournalTitle(island.name),
       island.description + journalSuffix + windNote,
     ),
     travelEventChance(state, encounterModifier),

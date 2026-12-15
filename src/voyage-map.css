@@ -200,6 +200,10 @@
   font-size: clamp(1.25rem, 2.4vw, 1.55rem);
 }
 
+.voyage-arrival-freight {
+  margin-block: 0.3rem 0.55rem;
+}
+
 .voyage-map .voyage-island-current .voyage-turn-result {
   border-color: #96b6a7;
   background: #f4fbf0;

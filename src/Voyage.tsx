@@ -51,6 +51,7 @@ import {
   resolveEvent,
 } from "./sim";
 import { activities as simulationActivities } from "./sim/content";
+import { travelJournalTitle } from "./sim/navigation";
 import type { ActivityId, GameState } from "./sim";
 import "./voyage.css";
 
@@ -138,16 +139,20 @@ export function Voyage({
   const location = state.islands.find((island) => island.id === state.location);
   const pirate = isPirateCareer(state.character.career);
   const isDueling = state.pendingEvent?.id === "training-duel";
-  const { active, port, crew, target, returnTo, navigate } = useVoyageView(
-    isDueling,
-    pirate,
-  );
+  const { active, port, crew, target, returnTo, navigate, open } =
+    useVoyageView(isDueling, pirate);
   const encounter = isDueling ? null : state.pendingEvent;
   const sourceActivity = encounter
     ? activities.find(
         ({ id }) => simulationActivities[id].title === recentEntry?.title,
       )?.id
     : undefined;
+  const arrivalAfterEncounter =
+    encounter &&
+    location &&
+    recentEntry?.title === travelJournalTitle(location.name)
+      ? location.id
+      : null;
   const inlineEncounter = Boolean(sourceActivity && active === "stop");
   const visibleFeedback =
     feedback?.entry === recentEntry && !state.pendingEvent ? feedback : null;
@@ -193,7 +198,12 @@ export function Voyage({
         heading.focus();
       else feedbackRef.current?.focus({ preventScroll: true });
     } else if (visibleFeedback?.position.kind === "arrival") {
-      arrivalRef.current?.focus({ preventScroll: true });
+      const heading = arrivalRef.current;
+      if (heading && document.activeElement !== heading) {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start" });
+      }
+      return;
     }
 
     if (visibleFeedback)
@@ -204,6 +214,9 @@ export function Voyage({
     if (next === state) return;
     setFeedback({ position, entry: next.journal[0] });
     onChange(next);
+    if (position.kind === "arrival" && !next.pendingEvent) {
+      open(`voyage-island-${position.id}`);
+    }
   }
 
   const feedbackText = visibleFeedback?.entry.text;
@@ -249,10 +262,12 @@ export function Voyage({
                 aria-labelledby={labelId}
                 aria-describedby={effectsId}
                 onClick={() =>
-                  applyTurn(resolveEvent(state, choice.id), {
-                    kind: "encounter",
-                    activity: sourceActivity,
-                  })
+                  applyTurn(
+                    resolveEvent(state, choice.id),
+                    arrivalAfterEncounter
+                      ? { kind: "arrival", id: arrivalAfterEncounter }
+                      : { kind: "encounter", activity: sourceActivity },
+                  )
                 }
               >
                 <span className="voyage-choice-copy">

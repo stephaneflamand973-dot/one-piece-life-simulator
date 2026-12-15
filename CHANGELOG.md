@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.14.6 · 15 décembre 2026
+
+- À l’arrivée par la côte, au large ou en caravane, la Carte revient sur le port actuel. Le lien de remise du fret s’affiche sous le nom du port et reste accessible après rechargement.
+- Le bilan d’une rencontre en mer apparaît dans la fiche d’arrivée une fois la décision prise.
+
 ## 0.14.5 · 15 décembre 2026
 
 - Après une récupération depuis la Carte, le raccourci rouvre le passage au large choisi ou retrouve l’escale de la caravane. Le retour est conservé après rechargement.

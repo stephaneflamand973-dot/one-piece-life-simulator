@@ -539,6 +539,15 @@ export function VoyageMap({
                 >
                   {currentPort.name}
                 </h3>
+                {canDeliverHere && (
+                  <a
+                    className="voyage-priority-link voyage-arrival-freight"
+                    href="#voyage-contracts-title"
+                  >
+                    <BriefcaseBusiness size={16} aria-hidden="true" /> Remettre
+                    le fret <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                )}
                 <p>{currentPort.description}</p>
                 {currentSpecialty && (
                   <p className="voyage-island-specialty">
@@ -546,16 +555,6 @@ export function VoyageMap({
                   </p>
                 )}
                 <div className="voyage-map-current-actions">
-                  {canDeliverHere && (
-                    <a
-                      className="voyage-priority-link"
-                      href="#voyage-contracts-title"
-                    >
-                      <BriefcaseBusiness size={16} aria-hidden="true" />{" "}
-                      Remettre le fret{" "}
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                  )}
                   <a className="voyage-island-link" href="#voyage-market-title">
                     <ShoppingBag size={14} aria-hidden="true" /> Marché de cette
                     escale
