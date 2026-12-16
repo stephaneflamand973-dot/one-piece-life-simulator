@@ -60,6 +60,19 @@ function loguetown(page: Page) {
     });
 }
 
+async function expectAboveDock(control: Locator, dock: Locator) {
+  await expect
+    .poll(async () => {
+      const [controlBounds, dockBounds] = await Promise.all([
+        control.boundingBox(),
+        dock.boundingBox(),
+      ]);
+      if (!controlBounds || !dockBounds) return null;
+      return dockBounds.y - controlBounds.y - controlBounds.height;
+    })
+    .toBeGreaterThanOrEqual(0);
+}
+
 test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard de la Marine", async ({
   page,
   isMobile,
@@ -133,7 +146,10 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
   });
   await expect(roster.getByText(recruitName, { exact: true })).toBeVisible();
   await expect(
-    panel.getByRole("button", { name: /^Recruter /, disabled: false }),
+    panel.getByRole("button", {
+      name: `Recruter ${recruitName}`,
+      exact: true,
+    }),
   ).toHaveCount(0);
 
   const rival = panel.getByRole("button", {
@@ -144,6 +160,42 @@ test("hisse le pavillon, tient son équipage et rejoint Loguetown sous le regard
     name: "Chercher un trésor",
     exact: true,
   });
+
+  await openVoyage(page, "Journal");
+  await expect(
+    page
+      .getByRole("list", { name: "Historique des événements" })
+      .getByText("Recrue pirate à bord", { exact: true }),
+  ).toBeVisible();
+  await openVoyage(page, "Équipage", "Pavillon");
+  const shortcut = panel.getByRole("link", {
+    name: "Voir les expéditions",
+    exact: true,
+  });
+  const dock = page.getByRole("navigation", { name: "Navigation du carnet" });
+  await expect(shortcut).toBeInViewport({ ratio: 1 });
+  if (isMobile) {
+    expect((await shortcut.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await expectAboveDock(shortcut, dock);
+    await shortcut.tap();
+  } else {
+    await shortcut.click();
+  }
+  const expeditionTitle = panel.getByRole("heading", {
+    name: "Expéditions",
+    exact: true,
+  });
+  await expect(expeditionTitle).toBeFocused();
+  await expect(treasure).toBeEnabled();
+  await expect(treasure).toBeInViewport({ ratio: 1 });
+  if (isMobile) await expectAboveDock(treasure, dock);
+
+  await page.reload();
+  await expect(expeditionTitle).toBeFocused();
+  await expect(treasure).toBeEnabled();
+  await expect(treasure).toBeInViewport({ ratio: 1 });
+  if (isMobile) await expectAboveDock(treasure, dock);
+
   const beforeRival = await numberIn(energy);
   const rivalWallet = await numberIn(coins);
   await rival.click();

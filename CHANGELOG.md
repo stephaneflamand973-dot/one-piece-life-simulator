@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.14.8 · 15 décembre 2026
+
+- Le Pavillon donne accès aux expéditions dès l’ouverture. Le raccourci amène aux actions et reste utilisable après rechargement.
+- Les recrues à bord restent dans la liste de l’équipage. Leur ancienne offre de recrutement disparaît.
+
 ## 0.14.7 · 15 décembre 2026
 
 - À Jaya, les Routes célestes annoncent les pièces, l’énergie et la santé qui manquent pour prendre le Knock-Up Stream, même avant l’ouverture du courant.

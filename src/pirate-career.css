@@ -78,6 +78,20 @@
   color: #f0dfda;
 }
 
+.pirate-header .voyage-priority-link {
+  border-color: #e6c8a4;
+  background: #fff6e8;
+  color: #573b4d;
+}
+
+.pirate-header .voyage-priority-link:hover {
+  background: #fbebd2;
+}
+
+.pirate-expeditions h3 {
+  scroll-margin-block-start: var(--voyage-scroll-margin);
+}
+
 .pirate-card,
 .pirate-banner,
 .pirate-result {

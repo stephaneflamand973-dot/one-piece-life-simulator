@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   Anchor,
+  ArrowRight,
   Clock3,
   Coins,
   Compass,
@@ -217,6 +218,9 @@ export function PirateCareer({
 
   if (!panel) return null;
   const { crew, found, recruit, expeditions } = panel;
+  const recruitOnBoard = crew?.members.some(
+    ({ name }) => name === recruit?.name,
+  );
 
   return (
     <section className="pirate-career" aria-labelledby="voyage-pirate-title">
@@ -224,7 +228,12 @@ export function PirateCareer({
         <h2 id="voyage-pirate-title" tabIndex={-1}>
           <Flag size={23} aria-hidden="true" /> Pavillon pirate
         </h2>
-        {!crew && (
+        {crew ? (
+          <a className="voyage-priority-link" href="#pirate-expeditions-title">
+            <Compass size={16} aria-hidden="true" /> Voir les expéditions
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        ) : (
           <p>
             Nommez votre équipage et votre navire pour entreprendre vos
             premières expéditions dans East Blue.
@@ -294,7 +303,7 @@ export function PirateCareer({
             ) : (
               <p>Vous naviguez en solitaire.</p>
             )}
-            {recruit && (
+            {recruit && !recruitOnBoard && (
               <div className="pirate-action pirate-recruit">
                 <div id="pirate-recruit-details">
                   <p>{recruit.role}</p>
@@ -320,7 +329,7 @@ export function PirateCareer({
             className="pirate-expeditions"
             aria-labelledby="pirate-expeditions-title"
           >
-            <h3 id="pirate-expeditions-title">
+            <h3 id="pirate-expeditions-title" tabIndex={-1}>
               <Compass size={18} aria-hidden="true" /> Expéditions
             </h3>
             <p>Le même équipage peut mener une expédition par jour de jeu.</p>

@@ -20,6 +20,8 @@ export const crewViews = [
   { id: "voyage-duel-title", label: "Duel" },
 ] as const;
 
+const expeditionsTarget = "pirate-expeditions-title";
+
 function findView(id: string): VoyageView | null {
   if (
     id === "voyage-activities-title" ||
@@ -29,7 +31,11 @@ function findView(id: string): VoyageView | null {
   if (id === "voyage-journal-title") return "journal";
   if (id === "voyage-port-title" || portViews.some((panel) => panel.id === id))
     return "port";
-  if (id === "voyage-crew-title" || crewViews.some((panel) => panel.id === id))
+  if (
+    id === "voyage-crew-title" ||
+    id === expeditionsTarget ||
+    crewViews.some((panel) => panel.id === id)
+  )
     return "crew";
   if (
     id.startsWith("voyage-island-") ||
@@ -50,7 +56,11 @@ function findView(id: string): VoyageView | null {
 }
 
 function revealTitle(id: string) {
-  const heading = document.getElementById(id);
+  const heading =
+    document.getElementById(id) ??
+    (id === expeditionsTarget
+      ? document.getElementById("voyage-pirate-title")
+      : null);
   if (!heading) return;
   if (
     heading instanceof HTMLElement &&
@@ -83,8 +93,10 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
   const active = findView(target) ?? (isDueling ? "crew" : "stop");
   const port = portViews.find(({ id }) => id === target)?.id ?? portViews[0].id;
   const crewTarget =
-    crewViews.find(({ id }) => id === target)?.id ??
-    (isDueling ? "voyage-duel-title" : crewViews[0].id);
+    target === expeditionsTarget
+      ? "voyage-pirate-title"
+      : (crewViews.find(({ id }) => id === target)?.id ??
+        (isDueling ? "voyage-duel-title" : crewViews[0].id));
   const crew =
     !pirate && crewTarget === "voyage-pirate-title"
       ? crewViews[0].id
@@ -113,10 +125,12 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
       window.history.replaceState(null, "", `#${target}`);
     }
     if (findView(target))
-      revealTitle(!pirate && target === "voyage-pirate-title" ? crew : target);
+      revealTitle(
+        !pirate && crewTarget === "voyage-pirate-title" ? crew : target,
+      );
     else if (!target)
       revealTitle(isDueling ? "voyage-duel-title" : "voyage-activities-title");
-  }, [fragment, target, isDueling, crew, pirate]);
+  }, [fragment, target, isDueling, crewTarget, crew, pirate]);
 
   function open(next: string) {
     if (next === fragment) return;

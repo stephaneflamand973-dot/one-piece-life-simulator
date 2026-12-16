@@ -1,6 +1,14 @@
 # Rapport de tests
 
+## Validation de la 0.14.8
+
+111 tests Vitest et les quatre exécutions Playwright de la carrière pirate ont réussi sur Chromium ordinateur et mobile à 320 × 568. La compilation Vite et TypeScript, ESLint et les contrôles de format ont également réussi. Le scénario recrute Nilo, ouvre le Journal, revient au Pavillon puis aux expéditions. Il contrôle la disparition de l’offre de recrutement, la zone tactile au-dessus du dock, le focus et la reprise après rechargement. Le défi et le passage à Loguetown restent jouables.
+
+Depuis une sauvegarde à Jaya, le build compilé a repris un équipage qui compte Iska. Sur iPhone SE émulé, le raccourci place « Chercher un trésor » entre 298 et 342 px du haut, au-dessus du dock à 476 px. Le bouton reste visible après rechargement. L’expédition va de 02 h à 06 h, rapporte 34 pièces et rejoint le Journal. Aucun débordement horizontal ni erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.7
+
+La suite générale des 88 exécutions Playwright a réussi sur Chromium ordinateur et mobile avec un dossier de sorties dédié.
 
 111 tests Vitest et 12 exécutions Playwright ciblées ont réussi. Deux exécutions supplémentaires sur le build de production ont joué la route céleste depuis la création jusqu’au retour à Jaya, sur Chromium ordinateur et iPhone SE émulé à 320 × 568. Après l’achat de sel et un repos, le raccourci de travail permet de quitter Jaya à 18 h, dès l’ouverture du courant. Le retour aux Routes célestes conserve le focus après rechargement. TypeScript, Vite, ESLint et Prettier ont également réussi.
 
