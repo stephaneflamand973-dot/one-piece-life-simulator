@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.11
+
+Le 16 décembre 2026, 111 tests Vitest et 20 exécutions Playwright ont réussi. Les parcours navigateur couvrent le Marché, les Contacts, le fret, la carrière Pirate, l’Atlas et les sauvegardes. TypeScript, Vite, ESLint et Prettier ont également réussi. Sur le build de production à 320 × 568, le Journal reprend les 60 entrées d’une sauvegarde exportée à Skypiea. La touche Fin atteint la dernière carte au-dessus du dock et Entrée sur le raccourci Journal replace le focus sur le titre. L’Atlas conserve le chapitre Escales ouvert après un détour par le Journal.
+
+Deux comparaisons alternées utilisent 24 gestes par action et par version, après échauffement, sur Chromium iPhone SE émulé avec un ralentissement CPU de 4×. Les mesures partent du clic et s’arrêtent au premier callback de trame. Les mêmes actions et la même sauvegarde sont utilisées. Le temps médian de la Carte passe de 63,4 à 50,1 ms, celui du Journal de 40,8 à 31,6 ms et celui d’Escale de 59,5 à 50,8 ms. Les tâches d’au moins 50 ms recoupent 23 puis 20 ouvertures de la Carte, 12 puis 5 du Journal, et 20 puis 16 d’Escale. À vitesse CPU normale, les médianes de référence allaient de 12,6 à 13,5 ms. Aucun débordement horizontal ni erreur JavaScript dans les essais comparés. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.10
 
 Le 16 décembre 2026, 111 tests Vitest, les deux nouvelles exécutions Playwright et les 34 exécutions des parcours voisins ont réussi. La régression échoue sur la 0.14.9 au raccourci absent. Sur la version corrigée, elle vérifie le JSON de la partie, le focus restitué, le défilement et la vente sans détour sur Chromium ordinateur et iPhone SE émulé à 320 × 568. Les parcours voisins couvrent la partie, l’import, le Marché, les Contacts, l’arrivée du fret et le carnet. TypeScript, Vite, ESLint et Prettier ont également réussi.

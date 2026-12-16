@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.11 · 16 décembre 2026
+
+- La Carte, l’Escale et le Journal s’ouvrent avec moins de calculs de fond. Les panneaux du Port et l’Atlas réutilisent leur rendu lorsque leurs données restent identiques.
+
 ## 0.14.10 · 16 décembre 2026
 
 - Un raccourci de sauvegarde apparaît avec les ressources dans la barre du carnet. Après un export ou une fermeture, le carnet reste à la même position et l’action en cours peut reprendre.

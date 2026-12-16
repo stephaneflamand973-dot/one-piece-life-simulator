@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Fragment, useEffect, useRef, useState, type Ref } from "react";
 import {
   Clock3,
@@ -118,7 +119,7 @@ function ContactActionCard({
   );
 }
 
-export function PortContacts({
+export const PortContacts = memo(function PortContacts({
   state,
   onChange,
 }: {
@@ -234,4 +235,4 @@ export function PortContacts({
       </div>
     </section>
   );
-}
+});

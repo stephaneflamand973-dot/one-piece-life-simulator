@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
   ArrowUpFromLine,
@@ -188,7 +188,7 @@ function MarketRouteComparison({
   );
 }
 
-export function PortMarket({
+export const PortMarket = memo(function PortMarket({
   state,
   onChange,
 }: {
@@ -440,4 +440,4 @@ export function PortMarket({
       )}
     </section>
   );
-}
+});

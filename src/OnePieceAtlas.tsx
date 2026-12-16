@@ -1,3 +1,4 @@
+import { memo } from "react";
 import {
   Anchor,
   BookOpen,
@@ -140,7 +141,7 @@ const chapters = [
   },
 ];
 
-export function OnePieceAtlas() {
+export const OnePieceAtlas = memo(function OnePieceAtlas() {
   return (
     <section className="one-piece-atlas" aria-labelledby="voyage-atlas-title">
       <header className="one-piece-atlas-heading">
@@ -170,4 +171,4 @@ export function OnePieceAtlas() {
       </div>
     </section>
   );
-}
+});

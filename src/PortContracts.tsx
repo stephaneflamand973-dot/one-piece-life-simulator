@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { ArrowRight, ClipboardList, MapPin, Package } from "lucide-react";
 import {
   abandonContract,
@@ -96,7 +96,7 @@ type ContractNotice = {
   text: string;
 };
 
-export function PortContracts({
+export const PortContracts = memo(function PortContracts({
   state,
   onChange,
 }: {
@@ -346,4 +346,4 @@ export function PortContracts({
       )}
     </section>
   );
-}
+});
