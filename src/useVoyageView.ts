@@ -45,6 +45,7 @@ function findView(id: string): VoyageView | null {
       "voyage-departures-title",
       "voyage-atlas-title",
       "voyage-grand-line-title",
+      "voyage-log-pose-title",
       "voyage-paradise-title",
       "voyage-alabasta-title",
       "voyage-jaya-title",

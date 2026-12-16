@@ -204,7 +204,12 @@ export function GrandLinePassage({
 
       {logPose && (
         <>
-          <h4 className="grand-line-log-pose" tabIndex={-1} ref={logPoseRef}>
+          <h4
+            className="grand-line-log-pose"
+            id="voyage-log-pose-title"
+            tabIndex={-1}
+            ref={logPoseRef}
+          >
             <Compass size={18} aria-hidden="true" /> Log Pose
           </h4>
           {stage === "calibrating" ? (
@@ -213,8 +218,12 @@ export function GrandLinePassage({
                 Encore <strong>{logPose.hoursRemaining} h</strong> de jeu avant
                 Whisky Peak.
               </p>
-              <a className="grand-line-link" href="#voyage-activities-title">
-                Voir les activités <ArrowRight size={16} aria-hidden="true" />
+              <a
+                className="grand-line-link"
+                href="#voyage-activity-control-rest?retour=voyage-log-pose-title"
+              >
+                Se reposer pendant le réglage{" "}
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </>
           ) : (

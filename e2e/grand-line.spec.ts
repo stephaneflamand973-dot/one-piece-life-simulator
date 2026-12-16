@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { recover } from "./grand-line-journey";
 import { openVoyage } from "./voyage-navigation";
 
 const home = "Port-Écume";
@@ -156,6 +155,12 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
     energy: beforeCross.energy - 28,
     coins: beforeCross.coins - 15,
   });
+  const logPose = passage.getByRole("heading", {
+    name: "Log Pose",
+    exact: true,
+  });
+  if (!(await page.locator(".voyage-encounter").isVisible()))
+    await expect(logPose).toBeFocused();
   await expect(passage).toContainText(/Encore 6 h de jeu avant Whisky Peak/);
   const whiskyDeparture = coastalDeparture(page, whiskyPeak);
   await expect(whiskyDeparture).toBeDisabled();
@@ -178,8 +183,44 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
   await expect(passage).toContainText(/Encore 6 h de jeu avant Whisky Peak/);
   await expect(whiskyDeparture).toBeDisabled();
   await acceptEncounter(page);
-  await recover(page);
-  await openVoyage(page, "Carte");
+
+  const restLink = passage.getByRole("link", {
+    name: "Se reposer pendant le réglage",
+    exact: true,
+  });
+  if (isMobile) await restLink.tap();
+  else await restLink.press("Enter");
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  await expect(rest).toBeFocused();
+  await expect(rest).toBeInViewport({ ratio: 1 });
+  if (isMobile) {
+    const dock = page.getByRole("navigation", { name: "Navigation du carnet" });
+    const [restBounds, dockBounds] = await Promise.all([
+      rest.boundingBox(),
+      dock.boundingBox(),
+    ]);
+    if (!restBounds || !dockBounds)
+      throw new Error("Commande de repos ou navigation hors écran.");
+    expect(restBounds.height).toBeGreaterThanOrEqual(44);
+    expect(restBounds.y).toBeGreaterThanOrEqual(0);
+    expect(restBounds.y + restBounds.height).toBeLessThanOrEqual(dockBounds.y);
+  }
+
+  const beforeRest = await readClock(page);
+  if (isMobile) await rest.tap();
+  else await rest.press("Enter");
+  expect(await readClock(page)).toBe(beforeRest + 6);
+  await page.reload();
+  await expect(rest).toBeFocused();
+  expect(await readClock(page)).toBe(beforeRest + 6);
+  const returnToLogPose = page.getByRole("link", {
+    name: "Retour au Log Pose",
+    exact: true,
+  });
+  if (isMobile) await returnToLogPose.tap();
+  else await returnToLogPose.press("Enter");
+  await expect(logPose).toBeFocused();
+  await expect(logPose).toBeInViewport({ ratio: 1 });
   await expect(passage).toContainText(/Log Pose réglé sur Whisky Peak/);
   await expect(whiskyDeparture).toBeEnabled();
   await openVoyage(page, "Port", "Contrats");

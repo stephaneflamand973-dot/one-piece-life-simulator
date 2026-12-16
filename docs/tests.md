@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.12
+
+Le 16 décembre 2026, 111 tests Vitest et les quatre exécutions Playwright Grand Line ont réussi sur Chromium ordinateur et mobile. Le cas principal vérifie le focus à l’arrivée au Cap, le repos visible au-dessus du dock, les six heures jouées, le rechargement, le retour au Log Pose et le départ. Les deux contrôles du blocage par un fret actif réussissent aussi. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, une sauvegarde 0.9.0 de Loguetown a franchi Reverse Mountain à 12 h et atteint le Cap à 20 h. Le repos apparaît entre 68 et 155 px, contre un début à 483 px sur la 0.14.11. Après les six heures et un rechargement, le retour focalise le Log Pose et le bouton de départ apparaît entre 330 et 374 px, au-dessus du dock à 457 px. Whisky Peak est rejoint à 07 h. Aucune erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.11
 
 Le 16 décembre 2026, 111 tests Vitest et 20 exécutions Playwright ont réussi. Les parcours navigateur couvrent le Marché, les Contacts, le fret, la carrière Pirate, l’Atlas et les sauvegardes. TypeScript, Vite, ESLint et Prettier ont également réussi. Sur le build de production à 320 × 568, le Journal reprend les 60 entrées d’une sauvegarde exportée à Skypiea. La touche Fin atteint la dernière carte au-dessus du dock et Entrée sur le raccourci Journal replace le focus sur le titre. L’Atlas conserve le chapitre Escales ouvert après un détour par le Journal.

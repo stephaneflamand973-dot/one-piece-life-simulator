@@ -367,6 +367,7 @@
 
 .voyage-page .voyage-action {
   min-height: 44px;
+  scroll-margin-block-start: var(--voyage-scroll-margin);
 }
 
 .voyage-page .voyage-action:not(:disabled):hover {

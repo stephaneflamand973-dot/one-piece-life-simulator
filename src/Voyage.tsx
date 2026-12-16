@@ -100,6 +100,7 @@ const formatNumber = new Intl.NumberFormat("fr");
 const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 
 function recoveryReturnLabel(returnTo: string) {
+  if (returnTo === "voyage-log-pose-title") return "Retour au Log Pose";
   if (returnTo === "voyage-sky-title") return "Retour aux routes célestes";
   if (returnTo.startsWith("voyage-offshore-summary-"))
     return "Retour au passage au large";

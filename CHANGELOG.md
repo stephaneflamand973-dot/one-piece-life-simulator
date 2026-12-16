@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.12 · 16 décembre 2026
+
+- Au Cap des Jumeaux, le Log Pose mène directement au repos pendant son réglage. Après le repos et un rechargement, le retour ouvre le Log Pose et le départ vers Whisky Peak.
+
 ## 0.14.11 · 16 décembre 2026
 
 - La Carte, l’Escale et le Journal s’ouvrent avec moins de calculs de fond. Les panneaux du Port et l’Atlas réutilisent leur rendu lorsque leurs données restent identiques.
