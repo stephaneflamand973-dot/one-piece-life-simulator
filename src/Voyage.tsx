@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEventHandler } from "react";
 import { CareerProgress } from "./CareerProgress";
 import {
   formatContractDuration,
@@ -132,9 +132,11 @@ function routeShortcut(state: GameState) {
 export function Voyage({
   state,
   onChange,
+  onOpenSaves,
 }: {
   state: GameState;
   onChange: (next: GameState) => void;
+  onOpenSaves: MouseEventHandler<HTMLButtonElement>;
 }) {
   const encounterRef = useRef<HTMLElement>(null);
   const activitiesRef = useRef<HTMLHeadingElement>(null);
@@ -370,6 +372,7 @@ export function Voyage({
       <div className="voyage-workspace">
         <VoyageNavigation
           active={active}
+          onOpenSaves={onOpenSaves}
           quickStats={
             showQuickStats
               ? { ...state.stats, hour: formatHour(state.hour) }

@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.10
+
+Le 16 décembre 2026, 111 tests Vitest, les deux nouvelles exécutions Playwright et les 34 exécutions des parcours voisins ont réussi. La régression échoue sur la 0.14.9 au raccourci absent. Sur la version corrigée, elle vérifie le JSON de la partie, le focus restitué, le défilement et la vente sans détour sur Chromium ordinateur et iPhone SE émulé à 320 × 568. Les parcours voisins couvrent la partie, l’import, le Marché, les Contacts, l’arrivée du fret et le carnet. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, la partie exportée contient trois unités de sel. Le panneau s’ouvre et se ferme à 495 px de défilement. Les commandes de sauvegarde et d’export font 44 px de haut. Vendre reste entièrement visible entre 297 et 341 px, au-dessus du dock à 457 px, et la vente aboutit. À 390 × 844, la position reste à 424 px et la vente aboutit aussi. Aucun débordement horizontal ni erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.9
 
 Le 16 décembre 2026, 111 tests Vitest et 12 exécutions Playwright Marché et Pavillon ont réussi sur Chromium ordinateur et mobile. La régression mobile échoue sur la 0.14.8 car le dock recouvre Acheter et Vendre. Le correctif conserve les totaux accessibles, le stock, la caisse et le bilan de vente au clavier. TypeScript, Vite, ESLint et Prettier ont également réussi.

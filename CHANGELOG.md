@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.10 · 16 décembre 2026
+
+- Un raccourci de sauvegarde apparaît avec les ressources dans la barre du carnet. Après un export ou une fermeture, le carnet reste à la même position et l’action en cours peut reprendre.
+
 ## 0.14.9 · 16 décembre 2026
 
 - Au Marché, la marchandise, la quantité, les totaux et les boutons d’achat et de vente précèdent les cours. Les boutons restent à portée du pouce au retour du Journal.

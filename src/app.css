@@ -745,6 +745,9 @@ a {
 .save-dialog p {
   font-size: 14px;
 }
+.save-dialog .button {
+  min-height: 44px;
+}
 .import-label {
   display: flex;
   align-items: center;

@@ -8,7 +8,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent, type MouseEvent } from "react";
 import { Setup } from "./Setup";
 import { clearSetupDraft, readSetupDraft } from "./setupDraft";
 import { Voyage } from "./Voyage";
@@ -91,7 +91,8 @@ export function App() {
     showVoyage(next);
   }
 
-  function openSaves() {
+  function openSaves(event: MouseEvent<HTMLButtonElement>) {
+    event.currentTarget.focus({ preventScroll: true });
     setDialogNotice("");
     dialog.current?.showModal();
   }
@@ -179,7 +180,12 @@ export function App() {
                 </span>
               </button>
             )}
-            <button type="button" className="header-button" onClick={openSaves}>
+            <button
+              type="button"
+              className="header-button"
+              aria-haspopup="dialog"
+              onClick={openSaves}
+            >
               <FolderOpen size={17} /> <span>Sauvegardes</span>
             </button>
           </div>
@@ -195,7 +201,7 @@ export function App() {
         <Setup onStart={start} />
       ) : (
         <main id="main-content">
-          <Voyage state={game} onChange={save} />
+          <Voyage state={game} onChange={save} onOpenSaves={openSaves} />
         </main>
       )}
 
