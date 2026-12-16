@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.9
+
+Le 16 décembre 2026, 111 tests Vitest et 12 exécutions Playwright Marché et Pavillon ont réussi sur Chromium ordinateur et mobile. La régression mobile échoue sur la 0.14.8 car le dock recouvre Acheter et Vendre. Le correctif conserve les totaux accessibles, le stock, la caisse et le bilan de vente au clavier. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, les deux commandes de 44 px apparaissent à 297 px du haut, contre 498 px avant correction et un dock à 476 px. L’achat de trois sels coûte 21 pièces, la vente rapporte 15 pièces. La quantité saisie survit au détour par le Journal et la cale vendue est toujours vide après rechargement. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.8
 
 111 tests Vitest et les quatre exécutions Playwright de la carrière pirate ont réussi sur Chromium ordinateur et mobile à 320 × 568. La compilation Vite et TypeScript, ESLint et les contrôles de format ont également réussi. Le scénario recrute Nilo, ouvre le Journal, revient au Pavillon puis aux expéditions. Il contrôle la disparition de l’offre de recrutement, la zone tactile au-dessus du dock, le focus et la reprise après rechargement. Le défi et le passage à Loguetown restent jouables.

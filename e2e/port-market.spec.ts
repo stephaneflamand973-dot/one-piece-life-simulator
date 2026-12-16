@@ -270,3 +270,99 @@ test("enchaîne un achat et la consultation des contrats depuis les rubriques du
   ).toBeFocused();
   await expect(cheapest.cargo).toHaveText("1");
 });
+
+test("achète puis revend sans chercher les commandes du marché", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await startVoyage(page);
+  const panel = market(page);
+  const prices = panel.getByRole("table", {
+    name: "Cours du port",
+    exact: true,
+  });
+  const buy = panel.getByRole("button", { name: "Acheter", exact: true });
+  const sell = panel.getByRole("button", { name: "Vendre", exact: true });
+  const nav = page.getByRole("navigation", { name: "Navigation du carnet" });
+  const startingWallet = await readAmount(wallet(page));
+  const salt = (await readQuotes(panel)).find(
+    ({ good }) => good === "Sel fumé",
+  );
+  if (!salt) throw new Error("Sel fumé absent du cours du premier port.");
+
+  async function expectActionsAccessible() {
+    await expect(buy).toBeInViewport({ ratio: 1 });
+    await expect(sell).toBeInViewport({ ratio: 1 });
+    if (!isMobile) return;
+    await expect
+      .poll(async () => {
+        const [buyBounds, sellBounds, navBounds] = await Promise.all([
+          buy.boundingBox(),
+          sell.boundingBox(),
+          nav.boundingBox(),
+        ]);
+        if (!buyBounds || !sellBounds || !navBounds) return null;
+        return (
+          navBounds.y -
+          Math.max(
+            buyBounds.y + buyBounds.height,
+            sellBounds.y + sellBounds.height,
+          )
+        );
+      })
+      .toBeGreaterThanOrEqual(0);
+  }
+
+  const stock = (units: number) =>
+    panel.getByText(`${units} en cale · 1 h par transaction`, { exact: true });
+
+  await expectActionsAccessible();
+  await expect(stock(0)).toBeInViewport({ ratio: 1 });
+  await expect(
+    prices.getByRole("rowheader", { name: "Sel fumé" }),
+  ).toBeVisible();
+  await expect(salt.cargo).toHaveText("0");
+  await selectTrade(panel, salt.good, 3);
+  await expect(buy).toHaveAccessibleDescription(
+    `Achat total ${salt.buy * 3} pièces`,
+  );
+  await expect(sell).toBeDisabled();
+  await expectActionsAccessible();
+  if (isMobile) await buy.tap();
+  else await buy.press("Enter");
+  await expectActionsAccessible();
+  await expect(salt.cargo).toHaveText("3");
+  await expect(stock(3)).toBeInViewport({ ratio: 1 });
+  await expect(wallet(page)).toHaveText(String(startingWallet - 3 * salt.buy));
+  await expect(
+    panel.getByRole("status", { name: "Suivi du marché" }),
+  ).toContainText("Achat au marché");
+
+  await openVoyage(page, "Journal");
+  await expect(
+    page
+      .getByRole("list", { name: "Historique des événements" })
+      .getByText("Achat au marché", { exact: true }),
+  ).toBeVisible();
+  await openVoyage(page, "Port", "Marché");
+  await expect(panel.getByRole("spinbutton", { name: "Quantité" })).toHaveValue(
+    "3",
+  );
+  await expect(sell).toHaveAccessibleDescription(
+    `Vente totale ${salt.sell * 3} pièces`,
+  );
+  await expect(stock(3)).toBeInViewport({ ratio: 1 });
+  await expectActionsAccessible();
+  if (isMobile) await sell.tap();
+  else await sell.press("Enter");
+  await expect(salt.cargo).toHaveText("0");
+  await expect(stock(0)).toBeInViewport({ ratio: 1 });
+  await expect(wallet(page)).toHaveText(
+    String(startingWallet - 3 * (salt.buy - salt.sell)),
+  );
+  const outcome = panel.getByRole("status", { name: "Suivi du marché" });
+  await expect(outcome).toContainText("Vente au marché");
+  await expect(sell).toBeDisabled();
+  if (!isMobile) await expect(outcome).toBeFocused();
+});

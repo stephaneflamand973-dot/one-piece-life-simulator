@@ -264,39 +264,6 @@ export function PortMarket({
       {selected ? (
         <>
           <div className="port-market-columns">
-            <table className="port-market-table port-market-local-prices">
-              <caption>Cours du port</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Marchandise</th>
-                  <th scope="col" aria-label="Achat par unité en pièces">
-                    Achat
-                  </th>
-                  <th scope="col" aria-label="Vente par unité en pièces">
-                    Vente
-                  </th>
-                  <th scope="col">En cale</th>
-                </tr>
-              </thead>
-              <tbody>
-                {quotes.map((quote) => (
-                  <tr
-                    key={quote.id}
-                    className={
-                      quote.id === selected.id
-                        ? "port-market-selected"
-                        : undefined
-                    }
-                  >
-                    <th scope="row">{quote.name}</th>
-                    <td>{formatNumber.format(quote.buy)}</td>
-                    <td>{formatNumber.format(quote.sell)}</td>
-                    <td>{formatNumber.format(quote.quantity)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-
             <div className="port-market-form">
               <div className="port-market-fields">
                 <div>
@@ -304,6 +271,7 @@ export function PortMarket({
                   <select
                     id="market-good"
                     value={selected.id}
+                    aria-describedby="market-selected-stock"
                     onChange={(event) =>
                       setGood(event.currentTarget.value as MarketGoodId)
                     }
@@ -337,7 +305,10 @@ export function PortMarket({
                 </div>
               </div>
 
-              <p className="port-market-note">Chaque transaction prend 1 h.</p>
+              <p className="port-market-note" id="market-selected-stock">
+                {formatNumber.format(selected.quantity)} en cale · 1 h par
+                transaction
+              </p>
               <div className="port-market-actions">
                 <div>
                   <dl id="market-buy-total">
@@ -420,6 +391,39 @@ export function PortMarket({
                 )}
               </div>
             </div>
+
+            <table className="port-market-table port-market-local-prices">
+              <caption>Cours du port</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Marchandise</th>
+                  <th scope="col" aria-label="Achat par unité en pièces">
+                    Achat
+                  </th>
+                  <th scope="col" aria-label="Vente par unité en pièces">
+                    Vente
+                  </th>
+                  <th scope="col">En cale</th>
+                </tr>
+              </thead>
+              <tbody>
+                {quotes.map((quote) => (
+                  <tr
+                    key={quote.id}
+                    className={
+                      quote.id === selected.id
+                        ? "port-market-selected"
+                        : undefined
+                    }
+                  >
+                    <th scope="row">{quote.name}</th>
+                    <td>{formatNumber.format(quote.buy)}</td>
+                    <td>{formatNumber.format(quote.sell)}</td>
+                    <td>{formatNumber.format(quote.quantity)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <MarketRouteComparison

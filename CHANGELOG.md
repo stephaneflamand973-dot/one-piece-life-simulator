@@ -1,6 +1,11 @@
 # Historique des versions
 
-## 0.14.8 · 15 décembre 2026
+## 0.14.9 · 16 décembre 2026
+
+- Au Marché, la marchandise, la quantité, les totaux et les boutons d’achat et de vente précèdent les cours. Les boutons restent à portée du pouce au retour du Journal.
+- Le formulaire indique combien d’unités de la marchandise choisie sont en cale.
+
+## 0.14.8 · 16 décembre 2026
 
 - Le Pavillon donne accès aux expéditions dès l’ouverture. Le raccourci amène aux actions et reste utilisable après rechargement.
 - Les recrues à bord restent dans la liste de l’équipage. Leur ancienne offre de recrutement disparaît.
