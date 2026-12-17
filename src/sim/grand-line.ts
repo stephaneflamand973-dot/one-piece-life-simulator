@@ -22,6 +22,7 @@ import { hoursUntilLittleGardenReady } from "./paradise";
 import { advanceTurn, portClock, statForecast, statsAfterCost } from "./turn";
 
 export const logPoseCalibrationHours = 6;
+export const reverseMountainJournalTitle = "Passage de Reverse Mountain";
 export const grandLinePortIds: readonly string[] = [
   twinCape.id,
   whiskyPeak.id,
@@ -250,7 +251,7 @@ export function crossReverseMountain(state: GameState): GameState {
     arrival,
     cost,
     crossingEffects,
-    "Passage de Reverse Mountain",
+    reverseMountainJournalTitle,
     `Les courants de Reverse Mountain vous emportent vers le Cap des Jumeaux. Au phare, vous obtenez un Log Pose qui commence à se régler.${windNote}`,
   );
 }

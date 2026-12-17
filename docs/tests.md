@@ -1,8 +1,16 @@
 # Rapport de tests
 
+## Validation de la 0.14.13
+
+Le 17 décembre 2026, 111 tests Vitest, les six exécutions Playwright Grand Line et 20 exécutions des parcours voisins ont réussi. Le nouveau parcours crée un Pirate, rejoue quatre défis, rencontre une première patrouille en mer puis en déclenche une autre à Reverse Mountain. Il vérifie le rechargement pendant celle-ci, le bilan focalisé, le retour au Log Pose, le repos et le départ vers Whisky Peak. Sur la 0.14.12, il atteint le même bilan et échoue au raccourci absent. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, une sauvegarde 0.9.0 a reproduit la patrouille après deux cycles travail et repos à Loguetown. Une fois la décision prise, « Reprendre le Log Pose » est visible entre 370 et 414 px, au-dessus du dock à 505 px. Le lien focalise le Log Pose. Le repos puis la traversée réussissent, avec Whisky Peak rejoint à 05 h. Aucune erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.12
 
 Le 16 décembre 2026, 111 tests Vitest et les quatre exécutions Playwright Grand Line ont réussi sur Chromium ordinateur et mobile. Le cas principal vérifie le focus à l’arrivée au Cap, le repos visible au-dessus du dock, les six heures jouées, le rechargement, le retour au Log Pose et le départ. Les deux contrôles du blocage par un fret actif réussissent aussi. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+La suite générale des 92 exécutions Playwright a réussi sur Chromium ordinateur et mobile.
 
 Sur le build Pages joué au toucher à 320 × 568, une sauvegarde 0.9.0 de Loguetown a franchi Reverse Mountain à 12 h et atteint le Cap à 20 h. Le repos apparaît entre 68 et 155 px, contre un début à 483 px sur la 0.14.11. Après les six heures et un rechargement, le retour focalise le Log Pose et le bouton de départ apparaît entre 330 et 374 px, au-dessus du dock à 457 px. Whisky Peak est rejoint à 07 h. Aucune erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
 

@@ -51,6 +51,7 @@ import {
   resolveEvent,
 } from "./sim";
 import { activities as simulationActivities } from "./sim/content";
+import { reverseMountainJournalTitle } from "./sim/grand-line";
 import { travelJournalTitle } from "./sim/navigation";
 import type { ActivityId, GameState } from "./sim";
 import "./voyage.css";
@@ -111,7 +112,7 @@ function recoveryReturnLabel(returnTo: string) {
 type FeedbackPosition =
   | { kind: "activity"; id: ActivityId }
   | { kind: "arrival"; id: string }
-  | { kind: "encounter"; activity?: ActivityId };
+  | { kind: "encounter"; activity?: ActivityId; resumeLogPose?: boolean };
 
 type TurnFeedback = {
   position: FeedbackPosition;
@@ -203,6 +204,7 @@ export function Voyage({
       const heading = activitiesRef.current;
       if (
         !visibleFeedback.position.activity &&
+        !visibleFeedback.position.resumeLogPose &&
         heading &&
         !heading.closest("[hidden]")
       )
@@ -241,6 +243,12 @@ export function Voyage({
     <div className="voyage-turn-result" ref={feedbackRef} tabIndex={-1}>
       <strong>{visibleFeedback.entry.title}</strong>
       {resultText && <p>{resultText}</p>}
+      {visibleFeedback.position.kind === "encounter" &&
+        visibleFeedback.position.resumeLogPose && (
+          <a className="voyage-return-link" href="#voyage-log-pose-title">
+            Reprendre le Log Pose <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        )}
     </div>
   );
   const arrivalId =
@@ -277,7 +285,12 @@ export function Voyage({
                     resolveEvent(state, choice.id),
                     arrivalAfterEncounter
                       ? { kind: "arrival", id: arrivalAfterEncounter }
-                      : { kind: "encounter", activity: sourceActivity },
+                      : {
+                          kind: "encounter",
+                          activity: sourceActivity,
+                          resumeLogPose:
+                            recentEntry?.title === reverseMountainJournalTitle,
+                        },
                   )
                 }
               >

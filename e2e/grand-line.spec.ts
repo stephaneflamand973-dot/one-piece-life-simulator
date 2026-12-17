@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { openVoyage } from "./voyage-navigation";
 
 const home = "Port-Écume";
@@ -6,9 +6,13 @@ const gateway = "Loguetown";
 const cape = "Cap des Jumeaux";
 const whiskyPeak = "Whisky Peak";
 
-async function setSail(page: Page, career: "Cartographe" | "Pirate") {
+async function setSail(
+  page: Page,
+  career: "Cartographe" | "Pirate",
+  seed = "AUBE-271",
+) {
   await page.goto("/");
-  await page.getByLabel("Graine du monde").fill("AUBE-271");
+  await page.getByLabel("Graine du monde").fill(seed);
   await page.getByRole("button", { name: "Personnage", exact: true }).click();
   await page.getByLabel("Carrière", { exact: true }).fill(career);
   await page
@@ -244,6 +248,125 @@ test("ouvre la route de Grand Line, règle le Log Pose et rejoint Whisky Peak", 
   await expect(
     journal.getByText("Passage de Reverse Mountain", { exact: true }),
   ).toBeVisible();
+});
+
+test("reprend le Log Pose après la patrouille de Reverse Mountain", async ({
+  page,
+  isMobile,
+}) => {
+  test.setTimeout(60_000);
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await setSail(page, "Pirate", "Pavillon-5");
+
+  const activate = (control: Locator) =>
+    isMobile ? control.tap() : control.press("Enter");
+  const rest = page.getByRole("button", { name: "Se reposer", exact: true });
+  const pavilion = page.getByRole("region", {
+    name: "Pavillon pirate",
+    exact: true,
+  });
+  await openVoyage(page, "Équipage", "Pavillon");
+  await pavilion
+    .getByRole("button", { name: "Hisser le pavillon", exact: true })
+    .click();
+  await pavilion.getByRole("button", { name: /^Recruter / }).click();
+
+  // Les défis de quatre jours portent la prime à un million et la patrouille à 30 %.
+  for (const rests of [0, 2, 3, 4]) {
+    if (rests > 0) {
+      await openVoyage(page, "Escale");
+      for (let count = 0; count < rests; count++) await rest.click();
+      await openVoyage(page, "Équipage", "Pavillon");
+    }
+    await pavilion
+      .getByRole("button", { name: "Défier un équipage rival", exact: true })
+      .click();
+  }
+  await expect(pavilion).toContainText(/Patrouille de la Marine.*30\s*%/);
+
+  const patrol = page.getByRole("region", {
+    name: "Patrouille de la Marine",
+    exact: true,
+  });
+  const resume = page.getByRole("link", {
+    name: "Reprendre le Log Pose",
+    exact: true,
+  });
+  await openVoyage(page, "Carte");
+  await coastalDeparture(page, gateway).click();
+  await expect(islandCard(page, gateway)).toContainText("Escale actuelle");
+  await expect(patrol).toBeVisible();
+  await patrol
+    .getByRole("button", { name: "Accepter l’inspection", exact: true })
+    .click();
+  await expect(patrol).toHaveCount(0);
+  await expect(resume).toHaveCount(0);
+
+  await openVoyage(page, "Escale");
+  const work = page.getByRole("button", { name: "Travailler", exact: true });
+  for (let count = 0; count < 2; count++) {
+    await work.click();
+    await rest.click();
+  }
+  await openVoyage(page, "Carte");
+  const passage = reverseMountain(page);
+  await passage
+    .getByRole("button", { name: "Franchir Reverse Mountain", exact: true })
+    .click();
+  await passage
+    .getByRole("button", { name: "Confirmer le passage", exact: true })
+    .click();
+  await expect(islandCard(page, cape)).toContainText("Escale actuelle");
+  await expect(patrol).toBeVisible();
+
+  await page.reload();
+  await expect(patrol).toBeFocused();
+  await activate(
+    patrol.getByRole("button", { name: "Patienter au mouillage", exact: true }),
+  );
+  const result = page.locator(".voyage-turn-result").filter({ has: resume });
+  await expect(result).toBeFocused();
+  await expect(result).toContainText("Patrouille de la Marine");
+  await expect(result).toContainText(/Bilan.*énergie/);
+  await expect(resume).toBeInViewport({ ratio: 1 });
+  if (isMobile) {
+    const dock = page.getByRole("navigation", { name: "Navigation du carnet" });
+    const [bounds, dockBounds] = await Promise.all([
+      resume.boundingBox(),
+      dock.boundingBox(),
+    ]);
+    if (!bounds || !dockBounds)
+      throw new Error("Raccourci ou navigation hors écran.");
+    expect(bounds.height).toBeGreaterThanOrEqual(44);
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(dockBounds.y);
+  }
+
+  await activate(resume);
+  const logPose = passage.getByRole("heading", {
+    name: "Log Pose",
+    exact: true,
+  });
+  await expect(logPose).toBeFocused();
+  await expect(passage).toContainText(/Encore 5 h de jeu avant Whisky Peak/);
+  await activate(
+    passage.getByRole("link", {
+      name: "Se reposer pendant le réglage",
+      exact: true,
+    }),
+  );
+  await expect(rest).toBeFocused();
+  await activate(rest);
+  await activate(
+    page.getByRole("link", { name: "Retour au Log Pose", exact: true }),
+  );
+  await expect(logPose).toBeFocused();
+  await expect(passage).toContainText(/Log Pose réglé sur Whisky Peak/);
+
+  const departure = coastalDeparture(page, whiskyPeak);
+  await expect(departure).toBeEnabled();
+  await activate(departure);
+  await expect(islandCard(page, whiskyPeak)).toContainText("Escale actuelle");
 });
 
 test("le fret actif bloque le passage à Reverse Mountain", async ({ page }) => {

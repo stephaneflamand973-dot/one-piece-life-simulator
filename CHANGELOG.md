@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.13 · 17 décembre 2026
+
+- Après une rencontre déclenchée par le passage de Reverse Mountain, le bilan permet de reprendre le réglage du Log Pose directement.
+
 ## 0.14.12 · 16 décembre 2026
 
 - Au Cap des Jumeaux, le Log Pose mène directement au repos pendant son réglage. Après le repos et un rechargement, le retour ouvre le Log Pose et le départ vers Whisky Peak.
