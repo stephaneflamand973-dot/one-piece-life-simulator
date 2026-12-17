@@ -1,8 +1,16 @@
 # Rapport de tests
 
+## Validation de la 0.14.15
+
+Le 17 décembre 2026, 117 tests Vitest et les huit exécutions Playwright Paradis, Alabasta, Jaya et Skypiea ont réussi sur Chromium ordinateur et mobile. Les cas de Little Garden couvrent les nouvelles descriptions, le tirage reproductible, l’absence de répétition immédiate, les effets prévus et la reprise d’une ancienne rencontre. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, une sauvegarde exportée à Drum en 0.11.0 a repris à Little Garden après une traversée. Le hissage des caisses a rapporté 14 pièces, au prix de 9 énergie et 3 santé. La réparation a rapporté 13 pièces et 3 compétence contre 7 énergie. Laisser passer la harde a rendu 5 énergie et ajouté 2 réputation. Les effets ont correspondu à l’aperçu. Le choix reste visible après la recharge. Une chaloupe renversée en attente dans une sauvegarde exportée en 0.14.14 a également été résolue. Aucun débordement horizontal ni erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.14
 
 Le 17 décembre 2026, 114 tests Vitest et 18 exécutions Playwright ont réussi. Les cas de Drum couvrent le tirage reproductible des trois scènes, leur non-répétition immédiate, les choix et la reprise d’une ancienne rencontre en attente. Le parcours du Paradis atteint Drum depuis la création et vérifie aussi la position du dernier choix après rechargement. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+La campagne générale sur le build de production a obtenu 85 réussites sur 94. Les neuf échecs proviennent de réponses HTTP vides du serveur de test à l’ouverture de la page. Les huit contrôles ciblés de la version suivante ont réussi avec le serveur Vite.
 
 Sur le build Pages joué au toucher à 320 × 568, les trois scènes ont été atteintes depuis une sauvegarde 0.11.0. Pour les choix joués, le bouillon rend 7 santé, la tournée apporte 14 pièces avec une perte de santé et d’énergie, et le balisage rapporte 11 pièces et 5 points de compétence. L’ancienne fête exportée pendant une partie 0.14.13 est importée puis résolue sur la 0.14.14. Après rechargement du poêle sur le build corrigé, le dernier choix se termine à 435 px, au-dessus du dock à 457 px. Aucun débordement horizontal ni erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
 

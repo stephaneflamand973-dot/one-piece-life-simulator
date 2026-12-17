@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.14.15 · 17 décembre 2026
+
+- À Little Garden, le travail et l’exploration se déroulent dans la jungle. Trois nouvelles rencontres suivent les porteurs au ravin, une harde en mouvement et la réparation des séchoirs du camp.
+
 ## 0.14.14 · 17 décembre 2026
 
 - À Drum, le travail et l’exploration racontent la vie du refuge et des cols. Trois rencontres permettent de rebaliser un sentier, de se réchauffer ou de prendre en charge le courrier.

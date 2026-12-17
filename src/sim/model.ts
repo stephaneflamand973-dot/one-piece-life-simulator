@@ -54,7 +54,10 @@ export type EventId =
   | "desert-banquet"
   | "drum-trail"
   | "drum-stove"
-  | "drum-mail";
+  | "drum-mail"
+  | "garden-ravine"
+  | "garden-tracks"
+  | "garden-camp";
 
 interface PendingActivity {
   title: string;

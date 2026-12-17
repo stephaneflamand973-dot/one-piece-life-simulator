@@ -198,6 +198,11 @@ export const localActivityText: Partial<
     explore:
       "Vous suivez les piquets du col enneigé et notez les abris où reprendre votre souffle avant la prochaine montée.",
   },
+  [littleGarden.id]: {
+    work: "Vous dégagez un chemin entre les racines et portez les caisses jusqu’aux abris. Les intendants du camp paient la tournée.",
+    explore:
+      "Vous suivez une crête au-dessus des fougères géantes et relevez les passages entre les ravins.",
+  },
 };
 
 export const localActivityEvents: Partial<Record<string, readonly EventId[]>> =
@@ -205,6 +210,7 @@ export const localActivityEvents: Partial<Record<string, readonly EventId[]>> =
     [skypiea.id]: ["sky-beacon", "sky-pontoons", "sky-market"],
     [alubarna.id]: ["desert-jar", "desert-markers", "desert-banquet"],
     [drumIsland.id]: ["drum-trail", "drum-stove", "drum-mail"],
+    [littleGarden.id]: ["garden-ravine", "garden-tracks", "garden-camp"],
   };
 
 interface EventChoice {
@@ -505,6 +511,66 @@ export const events: Record<
         result:
           "Vous apprenez à reconnaître les marques des relais et répartissez les sacs par destination. La postière vous paie pour le tri.",
         effects: { skill: 3, coins: 5 },
+      },
+    ],
+  },
+  "garden-ravine": {
+    title: "Les caisses du ravin",
+    text: "La pluie a emporté la passerelle du ravin. Deux porteurs attendent avec leurs caisses, tandis qu’un sentier remonte le long de l’eau.",
+    choices: [
+      {
+        id: "haul",
+        label: "Hisser les caisses à la corde",
+        result:
+          "Vous hissez les caisses jusqu’à la corniche. La corde vous râpe les mains, et les porteurs vous versent une part de leur paie.",
+        effects: { energy: -9, health: -3, coins: 14 },
+      },
+      {
+        id: "ford",
+        label: "Repérer un gué en amont",
+        result:
+          "Vous remontez le sentier et notez où le courant faiblit. Les porteurs empruntent le gué avec vos indications.",
+        effects: { skill: 4, reputation: 3 },
+      },
+    ],
+  },
+  "garden-tracks": {
+    title: "Le passage de la harde",
+    text: "D’immenses herbivores descendent vers le point d’eau. Depuis les rochers, la guetteuse du camp cherche à savoir où passe le dernier de la harde.",
+    choices: [
+      {
+        id: "watch",
+        label: "Observer la harde",
+        result:
+          "Vous contournez les rochers pour garder la harde en vue et relevez son passage. La guetteuse vous paie pour le relevé.",
+        effects: { energy: -5, skill: 5, coins: 8 },
+      },
+      {
+        id: "pause",
+        label: "Laisser passer la harde",
+        result:
+          "Vous reprenez votre souffle à l’abri des arbres. La harde traverse à son rythme et la guetteuse rouvre le sentier à son départ.",
+        effects: { energy: 5, reputation: 2 },
+      },
+    ],
+  },
+  "garden-camp": {
+    title: "Les séchoirs du camp",
+    text: "L’averse a couché les claies où le camp fait sécher ses provisions. L’intendante propose une paie pour les réparer. Le repas est déjà prêt.",
+    choices: [
+      {
+        id: "repair",
+        label: "Réparer les séchoirs",
+        result:
+          "Vous apprenez à lier les traverses et redressez les claies à temps pour sauver les provisions. L’intendante vous paie pour le travail.",
+        effects: { energy: -7, skill: 3, coins: 13 },
+      },
+      {
+        id: "meal",
+        label: "Partager le repas",
+        result:
+          "Vous mangez sous l’auvent avec les équipes du camp. Le repas vous fait du bien et les récits de la journée vous changent les idées.",
+        effects: { health: 6, morale: 4 },
       },
     ],
   },

@@ -93,6 +93,7 @@ function reachLocalEscales() {
     alubarna: desert,
     "drum-island": drum,
     jaya: atJaya,
+    "little-garden": garden,
     skypiea: performSkyAction(departure, "ascend"),
   };
 }
@@ -116,8 +117,14 @@ const locations = [
     explore: /piquets du col enneigé/,
     eventIds: ["drum-trail", "drum-stove", "drum-mail"],
   },
+  {
+    id: "little-garden",
+    work: /les caisses jusqu’aux abris/,
+    explore: /fougères géantes/,
+    eventIds: ["garden-ravine", "garden-tracks", "garden-camp"],
+  },
 ] as const satisfies readonly {
-  id: "alubarna" | "drum-island" | "skypiea";
+  id: "alubarna" | "drum-island" | "little-garden" | "skypiea";
   work: RegExp;
   explore: RegExp;
   eventIds: readonly EventId[];
@@ -194,7 +201,7 @@ describe("les scènes des escales avancées", () => {
     );
   });
 
-  it.each(["skypiea", "drum-island"] as const)(
+  it.each(["skypiea", "drum-island", "little-garden"] as const)(
     "reprend une sauvegarde avec une ancienne rencontre à %s",
     (id) => {
       const { title, text, choices } = events.festival;
