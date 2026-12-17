@@ -423,12 +423,8 @@
 
 @media (max-width: 55.99rem) {
   html:has(.voyage-dock) {
-    --voyage-dock-clearance: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-    scroll-padding-block-end: var(--voyage-dock-clearance);
-  }
-
-  html:has(.voyage-dock-overview) {
     --voyage-dock-clearance: calc(7rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block-end: var(--voyage-dock-clearance);
   }
 
   #root:has(.voyage-dock) > .site-footer {

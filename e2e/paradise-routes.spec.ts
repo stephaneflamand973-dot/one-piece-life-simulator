@@ -197,4 +197,57 @@ test("ouvre les liaisons du Paradis, livre à Little Garden puis rejoint Drum av
   await expect(coastalDeparture(page, littleGarden)).toBeEnabled();
   await expect(coastalDeparture(page, whiskyPeak)).toBeDisabled();
   await expect(coastalDeparture(page, cape)).toBeDisabled();
+
+  await openVoyage(page, "Escale");
+  const explore = page.getByRole("button", { name: "Explorer", exact: true });
+  if (await explore.isDisabled()) await recover(page);
+  if (isMobile) await explore.tap();
+  else await explore.press("Enter");
+
+  const action = page.locator(".voyage-action-card").filter({ has: explore });
+  const encounter = action.getByRole("region", {
+    name: /^(Les piquets sous la neige|Le poêle du refuge|Le courrier du versant)$/,
+  });
+  const encounterHeading = encounter.getByRole("heading");
+  await expect(encounter).toBeFocused();
+  const scene = await encounterHeading.innerText();
+  await page.reload();
+  await expect(encounter).toBeFocused();
+  await expect(encounterHeading).toHaveText(scene);
+
+  const choices = encounter.getByRole("button");
+  if (isMobile) {
+    const dock = page.getByRole("navigation", { name: "Navigation du carnet" });
+    await expect(
+      dock.getByRole("group", { name: "Ressources et heure", exact: true }),
+    ).toBeVisible();
+    await expect
+      .poll(async () => {
+        const [last, navigation] = await Promise.all([
+          choices.last().boundingBox(),
+          dock.boundingBox(),
+        ]);
+        if (!last || !navigation) return null;
+        return Math.min(last.y, navigation.y - last.y - last.height);
+      })
+      .toBeGreaterThanOrEqual(0);
+  }
+
+  const choice = choices.first();
+  if (isMobile) await choice.tap();
+  else await choice.press("Enter");
+  await expect(encounter).toHaveCount(0);
+  const result = action.locator(".voyage-turn-result");
+  await expect(result).toBeFocused();
+  await expect(result.getByText(scene, { exact: true })).toBeVisible();
+  const outcome = await result.locator("p").innerText();
+  expect(outcome).toContain("Bilan");
+
+  await openVoyage(page, "Journal");
+  const latest = page
+    .getByRole("list", { name: "Historique des événements" })
+    .getByRole("listitem")
+    .first();
+  await expect(latest.getByText(scene, { exact: true })).toBeVisible();
+  await expect(latest.getByText(outcome, { exact: true })).toBeVisible();
 });

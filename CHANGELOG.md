@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.14.14 · 17 décembre 2026
+
+- À Drum, le travail et l’exploration racontent la vie du refuge et des cols. Trois rencontres permettent de rebaliser un sentier, de se réchauffer ou de prendre en charge le courrier.
+- Sur téléphone, le défilement réserve la hauteur de la barre du carnet dès la reprise d’une rencontre.
+
 ## 0.14.13 · 17 décembre 2026
 
 - Après une rencontre déclenchée par le passage de Reverse Mountain, le bilan permet de reprendre le réglage du Log Pose directement.

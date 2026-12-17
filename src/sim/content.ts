@@ -193,12 +193,18 @@ export const localActivityText: Partial<
     explore:
       "Vous arpentez les escaliers d’Alubarna. Depuis les terrasses, vous repérez les pistes que suivent les caravanes en quittant la ville.",
   },
+  [drumIsland.id]: {
+    work: "Vous dégagez le sentier et portez les provisions du hameau jusqu’au refuge. Le gardien vous paie à la fin de la tournée.",
+    explore:
+      "Vous suivez les piquets du col enneigé et notez les abris où reprendre votre souffle avant la prochaine montée.",
+  },
 };
 
 export const localActivityEvents: Partial<Record<string, readonly EventId[]>> =
   {
     [skypiea.id]: ["sky-beacon", "sky-pontoons", "sky-market"],
     [alubarna.id]: ["desert-jar", "desert-markers", "desert-banquet"],
+    [drumIsland.id]: ["drum-trail", "drum-stove", "drum-mail"],
   };
 
 interface EventChoice {
@@ -439,6 +445,66 @@ export const events: Record<
         result:
           "Sous les lanternes, un musicien vous apprend le rythme que reprennent les caravaniers sur la piste.",
         effects: { morale: 8, skill: 3 },
+      },
+    ],
+  },
+  "drum-trail": {
+    title: "Les piquets sous la neige",
+    text: "Le vent a couché les derniers piquets du col. Une guide prépare le retour d’un groupe et cherche de nouveaux repères.",
+    choices: [
+      {
+        id: "mark",
+        label: "Rebaliser le col",
+        result:
+          "Vous replantez les piquets sur la ligne abritée du col. La guide vous montre comment espacer les repères et vous paie pour le balisage.",
+        effects: { energy: -8, skill: 5, coins: 11 },
+      },
+      {
+        id: "compare",
+        label: "Comparer les croquis",
+        result:
+          "À couvert, vous comparez vos croquis et repérez une corniche assez large pour contourner les piquets couchés. La guide transmet le détour au groupe.",
+        effects: { skill: 3, reputation: 3 },
+      },
+    ],
+  },
+  "drum-stove": {
+    title: "Le poêle du refuge",
+    text: "Au refuge, le feu baisse. Le gardien propose de payer qui ira chercher du bois sec. Il reste du bouillon pour les voyageurs.",
+    choices: [
+      {
+        id: "fuel",
+        label: "Raviver le poêle",
+        result:
+          "Vous remontez une brassée de bois depuis la remise. Le poêle réchauffe la salle et le gardien vous paie pour la corvée.",
+        effects: { energy: -6, coins: 6, reputation: 5 },
+      },
+      {
+        id: "warm",
+        label: "Partager le bouillon",
+        result:
+          "Vous vous installez près des braises avec les autres voyageurs. Un bol chaud vous remet d’aplomb.",
+        effects: { health: 7, morale: 4 },
+      },
+    ],
+  },
+  "drum-mail": {
+    title: "Le courrier du versant",
+    text: "Le traîneau postal attend une accalmie. Des lettres doivent encore descendre au hameau et les sacs des prochains relais sont mélangés.",
+    choices: [
+      {
+        id: "deliver",
+        label: "Porter le courrier",
+        result:
+          "Vous descendez les lettres au hameau malgré le vent de face. Le relais vous verse la prime de la tournée.",
+        effects: { energy: -7, health: -3, coins: 14 },
+      },
+      {
+        id: "sort",
+        label: "Trier les sacs au refuge",
+        result:
+          "Vous apprenez à reconnaître les marques des relais et répartissez les sacs par destination. La postière vous paie pour le tri.",
+        effects: { skill: 3, coins: 5 },
       },
     ],
   },

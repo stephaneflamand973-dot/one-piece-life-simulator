@@ -51,7 +51,10 @@ export type EventId =
   | "sky-market"
   | "desert-jar"
   | "desert-markers"
-  | "desert-banquet";
+  | "desert-banquet"
+  | "drum-trail"
+  | "drum-stove"
+  | "drum-mail";
 
 interface PendingActivity {
   title: string;

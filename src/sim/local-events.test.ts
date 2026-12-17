@@ -91,6 +91,7 @@ function reachLocalEscales() {
     : prepared;
   return {
     alubarna: desert,
+    "drum-island": drum,
     jaya: atJaya,
     skypiea: performSkyAction(departure, "ascend"),
   };
@@ -109,8 +110,14 @@ const locations = [
     explore: /escaliers d’Alubarna/,
     eventIds: ["desert-jar", "desert-markers", "desert-banquet"],
   },
+  {
+    id: "drum-island",
+    work: /du hameau jusqu’au refuge/,
+    explore: /piquets du col enneigé/,
+    eventIds: ["drum-trail", "drum-stove", "drum-mail"],
+  },
 ] as const satisfies readonly {
-  id: "alubarna" | "skypiea";
+  id: "alubarna" | "drum-island" | "skypiea";
   work: RegExp;
   explore: RegExp;
   eventIds: readonly EventId[];
@@ -187,19 +194,22 @@ describe("les scènes des escales avancées", () => {
     );
   });
 
-  it("reprend une sauvegarde avec une ancienne rencontre à Skypiea", () => {
-    const { title, text, choices } = events.festival;
-    const legacy = roundTrip({
-      ...escales.skypiea,
-      pendingEvent: {
-        id: "festival",
-        title,
-        text,
-        choices: choices.map(({ id, label }) => ({ id, label })),
-      },
-    });
-    expect(resolveEvent(legacy, "music").journal[0].text).toContain(
-      "Vous passez la soirée en musique",
-    );
-  });
+  it.each(["skypiea", "drum-island"] as const)(
+    "reprend une sauvegarde avec une ancienne rencontre à %s",
+    (id) => {
+      const { title, text, choices } = events.festival;
+      const legacy = roundTrip({
+        ...escales[id],
+        pendingEvent: {
+          id: "festival",
+          title,
+          text,
+          choices: choices.map(({ id, label }) => ({ id, label })),
+        },
+      });
+      expect(resolveEvent(legacy, "music").journal[0].text).toContain(
+        "Vous passez la soirée en musique",
+      );
+    },
+  );
 });

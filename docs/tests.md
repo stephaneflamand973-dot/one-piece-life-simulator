@@ -1,5 +1,11 @@
 # Rapport de tests
 
+## Validation de la 0.14.14
+
+Le 17 décembre 2026, 114 tests Vitest et 18 exécutions Playwright ont réussi. Les cas de Drum couvrent le tirage reproductible des trois scènes, leur non-répétition immédiate, les choix et la reprise d’une ancienne rencontre en attente. Le parcours du Paradis atteint Drum depuis la création et vérifie aussi la position du dernier choix après rechargement. TypeScript, Vite, ESLint et Prettier ont également réussi.
+
+Sur le build Pages joué au toucher à 320 × 568, les trois scènes ont été atteintes depuis une sauvegarde 0.11.0. Pour les choix joués, le bouillon rend 7 santé, la tournée apporte 14 pièces avec une perte de santé et d’énergie, et le balisage rapporte 11 pièces et 5 points de compétence. L’ancienne fête exportée pendant une partie 0.14.13 est importée puis résolue sur la 0.14.14. Après rechargement du poêle sur le build corrigé, le dernier choix se termine à 435 px, au-dessus du dock à 457 px. Aucun débordement horizontal ni erreur JavaScript. Safari sur iPhone physique reste à couvrir. [Registre des playtests](playtests.md)
+
 ## Validation de la 0.14.13
 
 Le 17 décembre 2026, 111 tests Vitest, les six exécutions Playwright Grand Line et 20 exécutions des parcours voisins ont réussi. Le nouveau parcours crée un Pirate, rejoue quatre défis, rencontre une première patrouille en mer puis en déclenche une autre à Reverse Mountain. Il vérifie le rechargement pendant celle-ci, le bilan focalisé, le retour au Log Pose, le repos et le départ vers Whisky Peak. Sur la 0.14.12, il atteint le même bilan et échoue au raccourci absent. TypeScript, Vite, ESLint et Prettier ont également réussi.
