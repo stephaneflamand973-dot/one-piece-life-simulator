@@ -76,9 +76,14 @@ const chapters = [
           "Votre port de départ se trouve dans un archipel d’East Blue créé pour le jeu. La graine du monde détermine les autres escales de cet archipel.",
       },
       {
-        name: "Water Seven et Sabaody",
+        name: "Water Seven",
         description:
-          "Deux repères du Paradis. Water Seven abrite des chantiers navals réputés. L’archipel Sabaody se situe près du passage vers le Nouveau Monde.",
+          "La cité des canaux est réputée pour ses charpentiers de marine. Dans le carnet, relevez son cap à Jaya après avoir exploré la mer de nuages. Le chantier aménage la coque ou le gréement.",
+      },
+      {
+        name: "Sabaody",
+        description:
+          "L’archipel se situe près du passage vers le Nouveau Monde.",
       },
     ],
   },

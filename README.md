@@ -4,6 +4,12 @@ Sandbox RPG maritime en français pour navigateur. Créez un personnage et trace
 
 ## Jouer
 
+[Jouer dans le navigateur, sur téléphone ou ordinateur](https://stephaneflamand973-dot.github.io/one-piece-life-simulator/)
+
+Ouvrez **Escale** pour retrouver la prochaine étape de votre voyage. Le raccourci conduit à la mission ou à la destination. Il reste possible de partir dans une autre direction depuis **Carte**.
+
+## Lancer le jeu en local
+
 Avec Node.js 24 LTS et npm, depuis la racine du dépôt :
 
 ```sh
@@ -12,6 +18,8 @@ npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
 ```
 
 Ouvrez `http://localhost:3000` sur la machine qui exécute la commande. Pour lancer la version de production depuis les sources, exécutez `npm run build` puis `npm run preview -- --port 3000 --strictPort`. Le dossier `dist/` peut être servi par tout serveur de fichiers HTTP statiques. Le jeu et ses polices fonctionnent à partir des fichiers livrés, sans API externe.
+
+## Utiliser le carnet
 
 Le carnet propose cinq vues. **Escale** regroupe les actions du quotidien. **Carte** montre les départs et les routes spéciales. **Port** rassemble les services locaux. **Équipage** suit votre progression et **Journal** conserve les événements.
 
@@ -36,6 +44,8 @@ Dans **Carte → Reverse Mountain**, relevez la route de Loguetown si elle manqu
 Après votre première visite d’**Alubarna**, retournez à **Nanohana** et ouvrez **Carte → Routes de Jaya**. Relevez le cap, prenez la mer, puis observez les courants et croisez les témoignages à Jaya pour compléter le dossier sur le **Knock-Up Stream**. Les deux indices peuvent être recueillis dans l’ordre de votre choix.
 
 Une fois le dossier complet, ouvrez **Carte → Routes célestes** à Jaya. Préparez la traversée et libérez tout fret en cours. Le **Knock-Up Stream** est accessible de **06 h à 11 h** et de **18 h à 23 h** incluses. Vous pouvez attendre le prochain créneau avec une action. À **Skypiea**, relevez la mer de nuages ou redescendez vers Jaya depuis le même panneau.
+
+Après le relevé de Skypiea, redescendez à **Jaya** et ouvrez **Cap vers Water Seven**. Sur place, accédez au **Chantier de Water Seven** par l’escale ou la carte. Pour 18 pièces, renforcez la coque pour préserver jusqu’à 4 points de santé par gros temps au large, ou optimisez le gréement pour réduire de 4 le coût de base en énergie des traversées. Chaque intervention remplace l’aménagement précédent. Le prix, le temps et la fatigue sont affichés avant de choisir.
 
 Ouvrez **Équipage → Duel** pour jouer trois manches d’entraînement. Observez l’intention du partenaire et comparez le point annoncé au coût en énergie de chaque choix. Vous pouvez vous retirer ou reprendre un duel sauvegardé. Un Duelliste gagne un point de pratique en jouant les trois manches.
 

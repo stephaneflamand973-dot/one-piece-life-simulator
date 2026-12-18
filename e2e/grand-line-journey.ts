@@ -41,6 +41,21 @@ export async function recover(page: Page) {
   await page.getByRole("button", { name: "Se reposer", exact: true }).click();
 }
 
+async function followRestShortcut(
+  page: Page,
+  name: string,
+  destination: string,
+) {
+  const shortcut = page
+    .locator(".voyage-turn-result")
+    .getByRole("link", { name, exact: true });
+  await expect(shortcut).toBeInViewport({ ratio: 1 });
+  await shortcut.click();
+  await expect(
+    islandCard(page, destination).getByRole("heading"),
+  ).toBeFocused();
+}
+
 export async function takeFreight(page: Page, destination: string) {
   await openVoyage(page, "Port", "Contrats");
   await offer(page, destination).click();
@@ -105,6 +120,7 @@ export async function reachDrum(page: Page) {
   );
   await settleEncounter(page);
   await recover(page);
+  await followRestShortcut(page, "Cap vers Whisky Peak", "Whisky Peak");
   await sailCoast(page, "Whisky Peak");
   await chart(page)
     .getByRole("button", {
@@ -113,11 +129,26 @@ export async function reachDrum(page: Page) {
     })
     .click();
   await recover(page);
+  await expect(page.locator(".voyage-turn-result")).toContainText(
+    "Log Pose · encore 2 h",
+  );
   await recover(page);
+  await expect(page.locator(".voyage-turn-result")).toContainText(
+    "Cap vers Little Garden",
+  );
   await takeFreight(page, "Little Garden");
   await sailCoast(page, "Little Garden");
   await deliver(page, 1);
-  await openVoyage(page, "Carte");
+  await openVoyage(page, "Escale");
+  await page
+    .getByRole("link", { name: "Obtenir l’Eternal Pose de Drum", exact: true })
+    .click();
+  await expect(
+    chart(page).getByRole("heading", {
+      name: "Routes du Paradis",
+      exact: true,
+    }),
+  ).toBeFocused();
   await chart(page)
     .getByRole("button", { name: "Aider les navigateurs", exact: true })
     .click();
@@ -163,7 +194,7 @@ export async function reachJaya(page: Page, isMobile: boolean) {
     .click();
   await expect(jayaShortcut).toHaveCount(0);
   await recover(page);
-  await openVoyage(page, "Carte");
+  await followRestShortcut(page, "Caravane vers Alubarna", alubarna);
   await caravan(page, alubarna).click();
   await expect(islandCard(page, alubarna)).toContainText("Escale actuelle");
   await expect(alabastaRoutes).toContainText(
@@ -171,7 +202,7 @@ export async function reachJaya(page: Page, isMobile: boolean) {
   );
   await expect(jayaShortcut).toHaveCount(0);
   await recover(page);
-  await openVoyage(page, "Carte");
+  await followRestShortcut(page, "Retour à Nanohana", nanohana);
   await caravan(page, nanohana).click();
   await expect(islandCard(page, nanohana)).toContainText("Escale actuelle");
   await recover(page);

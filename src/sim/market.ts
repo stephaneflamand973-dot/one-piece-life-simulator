@@ -1,4 +1,5 @@
 import { awardCareerPractice } from "./careers";
+import { waterSeven } from "./content";
 import { maxCoins } from "./model";
 import type { GameState, MarketGoodId, MarketQuote } from "./model";
 import { hashSeed } from "./random";
@@ -36,7 +37,10 @@ export function getMarketQuotes(
   const { seed } = state.world;
   const specialtyOffset =
     hashSeed(JSON.stringify([seed, "market-specialty"])) % goodIds.length;
-  const specialty = goodIds[(specialtyOffset + portIndex) % goodIds.length];
+  const specialty =
+    islandId === waterSeven.id
+      ? "canvas"
+      : goodIds[(specialtyOffset + portIndex) % goodIds.length];
 
   return goodIds.map((id) => {
     const variation = hashSeed(JSON.stringify([seed, islandId, id])) % 3;

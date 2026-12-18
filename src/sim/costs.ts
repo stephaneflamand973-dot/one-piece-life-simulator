@@ -3,6 +3,8 @@ import type { ActionCost, ActivityId, GameState } from "./model";
 
 const energyModifier = { story: -4, balanced: 0, survival: 5 } as const;
 const paceMultiplier = { slow: 0.75, normal: 1, fast: 1.5 } as const;
+export const riggingSaving = 4;
+export const hullResistance = 4;
 
 export function hoursFor(state: GameState, base: number): number {
   return Math.max(1, Math.round(base * paceMultiplier[state.world.pace]));
@@ -40,9 +42,11 @@ export function getActivityCost(state: GameState, id: ActivityId): ActionCost {
 export function getTravelCost(state: GameState): ActionCost {
   const weather = state.world.climate === "harsh" ? 5 : 0;
   const experience = state.character.career === "Cartographe" ? 3 : 0;
+  const rigging =
+    state.grandLine?.waterSevenRefit === "rigging" ? riggingSaving : 0;
   return {
     hours: hoursFor(state, 5 + (weather ? 1 : 0)),
-    energy: energyFor(state, 16 + weather - experience),
+    energy: Math.max(0, energyFor(state, 16 + weather - experience) - rigging),
     coins: 10 + weather,
   };
 }

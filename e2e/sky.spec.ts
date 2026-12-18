@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   chart,
   contracts,
@@ -17,6 +17,7 @@ import {
 import { openVoyage } from "./voyage-navigation";
 
 const skypiea = "Skypiea";
+const waterSeven = "Water Seven";
 
 async function readVoyageState(page: Page) {
   const [clock, health, energy, coins, morale, skill, reputation] =
@@ -32,11 +33,11 @@ async function readVoyageState(page: Page) {
   return { clock, health, energy, coins, morale, skill, reputation };
 }
 
-test("attend le courant, rejoint Skypiea et revient après le relevé", async ({
+test("relève la mer de nuages puis équipe son navire à Water Seven", async ({
   page,
   isMobile,
 }) => {
-  test.setTimeout(100_000);
+  test.setTimeout(180_000);
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await reachJaya(page, isMobile);
 
@@ -216,6 +217,7 @@ test("attend le courant, rejoint Skypiea et revient après le relevé", async ({
     exact: true,
   });
   await expect(surveyReport).toBeFocused();
+  await expect(routes).toContainText("ouvrir la route de Water Seven");
   await page.reload();
   await expect(skyCard).toContainText("Escale actuelle");
   await expect(surveyReport).toBeVisible();
@@ -223,6 +225,9 @@ test("attend le courant, rejoint Skypiea et revient après le relevé", async ({
 
   const beforeDescent = await readVoyageState(page);
   await descend.click();
+  await expect(
+    routes.getByRole("link", { name: "Relever le cap vers Water Seven" }),
+  ).toBeVisible();
   expect(await readVoyageState(page)).toEqual({
     ...beforeDescent,
     clock: beforeDescent.clock + 4,
@@ -259,9 +264,8 @@ test("attend le courant, rejoint Skypiea et revient après le relevé", async ({
   const beforeWork = await readVoyageState(page);
   expect(beforeWork.clock % 24).toBe(14);
   expect(beforeWork.coins).toBe(3);
-  await page
-    .getByRole("link", { name: "Routes célestes", exact: true })
-    .click();
+  await openVoyage(page, "Carte");
+  await shortcut.click();
   await expect(wait).toBeEnabled();
   await expect(ascend).toBeDisabled();
   const warning = routes.getByText("Il manque 5 pièces pour partir.", {
@@ -311,4 +315,165 @@ test("attend le courant, rejoint Skypiea et revient après le relevé", async ({
   await ascend.click();
   await expect(skyCard).toContainText("Escale actuelle");
   expect(await readClock(page)).toBe(afterWork.clock + 4);
+
+  await descend.click();
+  await expect(islandCard(page, jaya)).toContainText("Escale actuelle");
+  await recover(page);
+  for (let shift = 0; shift < 2; shift++) {
+    await work.click();
+    await settleEncounter(page);
+  }
+  await recover(page);
+  await visitShipyard(page, isMobile);
 });
+
+async function visitShipyard(page: Page, isMobile: boolean) {
+  const activate = (control: Locator) =>
+    isMobile ? control.tap() : control.press("Enter");
+  const map = chart(page);
+  const dock = page.getByRole("navigation", { name: "Navigation du carnet" });
+  const activities = page.getByRole("region", {
+    name: "Activités",
+    exact: true,
+  });
+  const destination = islandCard(page, waterSeven);
+  const charter = map.getByRole("region", { name: "Route de Water Seven" });
+  const shipyard = map.getByRole("region", { name: "Chantier de Water Seven" });
+
+  async function expectTouchable(control: Locator) {
+    await expect(control).toBeInViewport({ ratio: 1 });
+    if (!isMobile) return;
+    await expect
+      .poll(async () => {
+        const [target, nav] = await Promise.all([
+          control.boundingBox(),
+          dock.boundingBox(),
+        ]);
+        return Boolean(
+          target &&
+          nav &&
+          target.height >= 44 &&
+          target.y + target.height <= nav.y,
+        );
+      })
+      .toBe(true);
+  }
+
+  function sailTo(island: string) {
+    return islandCard(page, island).getByRole("button", {
+      name: `Naviguer vers ${island}`,
+      exact: true,
+    });
+  }
+
+  const waterRoute = activities
+    .locator(".voyage-turn-result")
+    .getByRole("link", {
+      name: "Cap vers Water Seven",
+      exact: true,
+    });
+  await expectTouchable(waterRoute);
+  await activate(waterRoute);
+  await expect(charter.getByRole("heading", { level: 3 })).toBeFocused();
+  await expect(destination).toHaveCount(0);
+
+  const beforeChart = await readVoyageState(page);
+  await activate(
+    charter.getByRole("button", {
+      name: "Relever le cap vers Water Seven",
+      exact: true,
+    }),
+  );
+  expect(await readVoyageState(page)).toEqual({
+    ...beforeChart,
+    clock: beforeChart.clock + 2,
+    energy: beforeChart.energy - 6,
+  });
+
+  const routeLink = charter.getByRole("link", {
+    name: "Voir Water Seven sur la carte",
+    exact: true,
+  });
+  await expect(routeLink).toBeFocused();
+  await expectTouchable(routeLink);
+  await activate(routeLink);
+  await expect(destination.getByRole("heading")).toBeFocused();
+
+  const outbound = sailTo(waterSeven);
+  const coastalEnergy = map
+    .locator("#voyage-coastal-cost")
+    .getByText(/^\d+ énergie$/);
+  const outboundCost = Number.parseInt(await coastalEnergy.innerText(), 10);
+  await expect(destination.locator(".voyage-fare")).toContainText(
+    `${outboundCost} énergie`,
+  );
+  await expect(map.locator("#voyage-wind-gift")).toContainText("8 énergie");
+  const departureEnergy = await readStat(page, "Énergie");
+  await expect(outbound).toHaveAccessibleDescription(
+    new RegExp(`${outboundCost} énergie`),
+  );
+  await activate(outbound);
+  await expect(destination).toContainText("Escale actuelle");
+  expect(await readStat(page, "Énergie")).toBe(departureEnergy - outboundCost);
+  await settleEncounter(page);
+
+  await openVoyage(page, "Escale");
+  const yardLink = activities.getByRole("link", {
+    name: "Chantier de Water Seven",
+    exact: true,
+  });
+  await expectTouchable(yardLink);
+  await activate(yardLink);
+  await expect(shipyard.getByRole("heading", { level: 3 })).toBeFocused();
+  const reinforce = shipyard.getByRole("button", {
+    name: "Renforcer la coque",
+    exact: true,
+  });
+  const refit = shipyard.getByRole("button", {
+    name: "Optimiser le gréement",
+    exact: true,
+  });
+  await expect(reinforce).toBeEnabled();
+  await expect(refit).toBeEnabled();
+  await expectTouchable(reinforce);
+  await expectTouchable(refit);
+  await expect(map.locator("#voyage-wind-gift")).toHaveCount(0);
+  const initialReturnCost = Number.parseInt(
+    await coastalEnergy.innerText(),
+    10,
+  );
+  expect(initialReturnCost).toBe(outboundCost + 8);
+  await expect(refit).toHaveAccessibleDescription(/3 h.*12 énergie.*18 pièces/);
+  const beforeRefit = await readVoyageState(page);
+  await activate(refit);
+  const upgrade = shipyard.getByRole("heading", { name: "Gréement optimisé" });
+  await expect(upgrade).toBeFocused();
+  expect(await readClock(page)).toBe(beforeRefit.clock + 3);
+  expect(await readStat(page, "Énergie")).toBe(beforeRefit.energy - 12);
+  expect(await readStat(page, "Pièces")).toBe(beforeRefit.coins - 18);
+
+  await page.reload();
+  await expect(upgrade).toBeVisible();
+  await expect(refit).toHaveCount(0);
+  await activate(
+    shipyard.getByRole("link", { name: "Voir Jaya sur la carte", exact: true }),
+  );
+  await expect(islandCard(page, jaya).getByRole("heading")).toBeFocused();
+  const inbound = sailTo(jaya);
+  const returnCost = initialReturnCost - 4;
+  await expect(coastalEnergy).toHaveText(`${returnCost} énergie`);
+  await expect(map).toContainText(
+    "Gréement · réduction de 4 points d’énergie incluse",
+  );
+  await expect(islandCard(page, jaya).locator(".voyage-fare")).toContainText(
+    `${returnCost} énergie`,
+  );
+  await expect(inbound).toHaveAccessibleDescription(
+    new RegExp(`${returnCost} énergie`),
+  );
+  const returnEnergy = await readStat(page, "Énergie");
+  await activate(inbound);
+  await expect(islandCard(page, jaya)).toContainText("Escale actuelle");
+  expect(await readStat(page, "Énergie")).toBe(returnEnergy - returnCost);
+  await settleEncounter(page);
+}

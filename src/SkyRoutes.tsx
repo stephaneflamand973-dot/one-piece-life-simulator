@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Clock3, CloudSun, Coins, Map, Waves, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Clock3,
+  CloudSun,
+  Coins,
+  Map,
+  Waves,
+  Zap,
+} from "lucide-react";
 import { getSkyStatus, performSkyAction, type GameState } from "./sim";
 import { statNames } from "./sim/model";
 import { VoyageRecoveryLink } from "./VoyageRecoveryLink";
@@ -161,6 +169,12 @@ export function SkyRoutes({
           <h4 ref={returnRef} tabIndex={-1}>
             <Waves size={17} aria-hidden="true" /> Départ de Jaya
           </h4>
+          {surveyed && !state.grandLine?.waterSevenCharted && (
+            <a className="grand-line-link" href="#voyage-water-seven-title">
+              Relever le cap vers Water Seven{" "}
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          )}
           <p
             className="sky-departure"
             data-current-active={hoursUntilCurrent === 0}
@@ -207,8 +221,9 @@ export function SkyRoutes({
             <Map size={17} aria-hidden="true" /> Relevé de la mer de nuages
           </h4>
           <p>
-            Le carnet conserve votre carte des abords de l’île des Anges et du
-            passage vers Jaya.
+            {state.grandLine?.waterSevenCharted
+              ? "Votre relevé indique le passage vers Jaya."
+              : "De retour à Jaya, utilisez ce relevé pour ouvrir la route de Water Seven."}
           </p>
         </div>
       )}

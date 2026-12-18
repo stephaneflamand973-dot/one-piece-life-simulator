@@ -1,5 +1,17 @@
 # Rapport de tests
 
+## Validation de la 0.15.0
+
+La campagne générale sur Vite a réussi les 96 exécutions prévues à son lancement, sur Chromium ordinateur et mobile. Le cas supplémentaire de financement depuis la destination du contrat a ensuite réussi sur les deux profils dans la version compilée. Les 98 cas du dépôt ont ainsi été exercés. Les contrôles ciblés du build reprennent aussi six parcours de la campagne générale après les derniers ajustements visuels et de navigation.
+
+Le 17 décembre 2026, 127 tests Vitest ont réussi. La simulation couvre l’ouverture de la route, les offres de fret, le marché, la relation avec Néris, le recrutement de Tilio, les six choix des rencontres locales et les aménagements du chantier. Les tests comparent les deux itinéraires et les trois météos, le cumul plafonné avec les alizés et le maintien du coût des voyages terrestres ou célestes. L’import rejette notamment un chantier utilisé avant une visite.
+
+Sur le build Pages local, huit exécutions Playwright ont validé le premier départ, le passage de Reverse Mountain après travail, la reprise d’une destination après le paiement d’une caution et la progression depuis la création jusqu’au retour de Water Seven. Le test compare le coût du même retour, avant et après intervention. L’aller coûte 5 énergie grâce aux alizés, déjà consommés au retour. Le gréement réduit ce retour de 13 à 9 énergie et le débit à la traversée est conforme.
+
+Les parties de reprise jouées avec Playwright par l’interface ont utilisé Chromium à 320 × 568, 390 × 844 et 1280 × 800. L’import 0.14.0 de Skypiea, le remplacement d’un aménagement, le fret, les trois rencontres, l’export du navire et l’import dans un profil vierge sont détaillés dans le [registre des playtests](playtests.md). La houle annonce quatre points de santé protégés et la santé reste à 100. Aucun débordement horizontal ni erreur JavaScript sur ces parcours. Safari sur iPhone physique reste à couvrir.
+
+Les sous-agents chargés de la simulation, de l’interface et du parcours de Water Seven ont préparé le moteur, le chantier et le scénario de bout en bout. Les premières exécutions de ce scénario ont révélé un raccourci hors champ et une comparaison de coûts faussée par les alizés. Deux autres délégations ont couvert la revue de navigation avec le recrutement manquant, puis les rencontres des canaux. L’intégration centrale a corrigé les écarts et rejoué les parcours sur le build final. TypeScript, Vite, ESLint et Prettier ont réussi. Une deuxième compilation a produit les mêmes fichiers.
+
 ## Validation de la 0.14.15
 
 Le 17 décembre 2026, 117 tests Vitest et les huit exécutions Playwright Paradis, Alabasta, Jaya et Skypiea ont réussi sur Chromium ordinateur et mobile. Les cas de Little Garden couvrent les nouvelles descriptions, le tirage reproductible, l’absence de répétition immédiate, les effets prévus et la reprise d’une ancienne rencontre. TypeScript, Vite, ESLint et Prettier ont également réussi.

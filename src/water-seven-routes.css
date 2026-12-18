@@ -1,0 +1,55 @@
+.water-seven-routes {
+  border-color: #8d9996;
+  background: linear-gradient(145deg, #224858, #193744);
+}
+
+.water-seven-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.55rem;
+}
+
+.water-seven-action,
+.water-seven-details,
+.water-seven-installed {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.water-seven-action {
+  grid-template-rows: 1fr auto;
+  padding: 0.55rem;
+  border: 1px solid #587b81;
+  border-radius: 0.45rem;
+  background: #193744;
+}
+
+.water-seven-details {
+  grid-template-rows: 1fr auto;
+}
+
+.water-seven-action .grand-line-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.water-seven-action .grand-line-button svg {
+  flex: none;
+}
+
+.water-seven-routes .voyage-cost {
+  color: #eed9b0;
+}
+
+.water-seven-installed {
+  padding: 0.55rem;
+  border-inline-start: 2px solid #a7e1d3;
+  border-radius: 0.45rem;
+  background: #254c48;
+}
+
+.water-seven-installed > p:first-child {
+  color: #a7e1d3;
+}

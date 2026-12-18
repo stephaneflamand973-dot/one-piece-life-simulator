@@ -2,7 +2,7 @@
 
 L’atlas du carnet situe l’aventure dans East Blue et présente les notions utiles aux futurs voyages. Le manga d’Eiichirō Oda sert de référence pour la géographie et les institutions. Le joueur écrit sa propre histoire à partir de Port-Écume. Les équipages recrutés, les expéditions et les rencontres du jeu suivent des scénarios originaux.
 
-## Périmètre 0.14.0
+## Périmètre 0.15.0
 
 | Sujet                          | Repères du manga                                                                                                                                                                    | Dans le jeu                                                                                                                                                                          |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -13,6 +13,7 @@ L’atlas du carnet situe l’aventure dans East Blue et présente les notions u
 | Royaume d’Alabasta             | Nanohana est un port du royaume désertique d’Alabasta. Alubarna en est la capitale.                                                                                                 | Depuis Drum, la carte ouvre la liaison maritime jusqu’à Nanohana. Les préparatifs de la caravane, les contacts de port et le fret terrestre sont des aventures originales du jeu.    |
 | Jaya et le Knock-Up Stream     | Jaya abrite Mock Town. Le Knock-Up Stream est lié au voyage vers les îles célestes.                                                                                                 | L’enquête originale mêle observation du courant et témoignages. La traversée s’effectue par le Knock-Up Stream après préparation.                                                    |
 | Skypiea                        | L’île des Anges se situe dans les mers du ciel.                                                                                                                                     | La première escale céleste accueille une mission de relevé et des personnages originaux. Les créneaux, coûts et conditions du retour sont des règles du jeu.                         |
+| Water Seven                    | La cité des canaux est connue pour ses chantiers navals, les Yagaras, le train des mers et l’Aqua Laguna.                                                                           | Le relevé à Jaya, le fret, les deux aménagements, les aventures locales, la charpentière Néris et le calfat Tilio sont des créations du jeu.                                         |
 
 ## Étapes d’intégration
 

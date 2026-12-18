@@ -1,4 +1,9 @@
-import { getTravelCost, hoursFor, resourceBlock } from "./costs";
+import {
+  getTravelCost,
+  hoursFor,
+  hullResistance,
+  resourceBlock,
+} from "./costs";
 import { isCaravanLeg } from "./alabasta";
 import { getWindGiftDiscount } from "./gifts";
 import { getRegionPassageBlockReason } from "./grand-line";
@@ -105,20 +110,34 @@ export function getTravelPlan(
   const effects: Partial<Stats> = discovered
     ? { morale: 7, reputation: 2 }
     : { morale: 2 };
-  if (offshore?.health) effects.health = offshore.health;
+  const weatherDamage = Math.max(0, -(offshore?.health ?? 0));
+  const hullProtection =
+    state.grandLine?.waterSevenRefit === "hull"
+      ? Math.min(weatherDamage, hullResistance)
+      : 0;
+  if (weatherDamage > hullProtection)
+    effects.health = hullProtection - weatherDamage;
+  const weatherNote = offshore
+    ? ` Passage au large. Météo : ${offshore.label}.`
+    : "";
+  const refitNote =
+    state.grandLine?.waterSevenRefit === "rigging"
+      ? " Le gréement allège la traversée."
+      : hullProtection > 0
+        ? " La coque renforcée amortit les chocs."
+        : "";
 
   return {
     island,
     discovered,
     cost,
     windDiscount,
+    hullProtection,
     weather,
     weatherLabel: conditions.label,
     effects,
     blockReason: blockReason(state, island, cost),
     encounterModifier: offshore?.encounter ?? 0,
-    journalSuffix: offshore
-      ? ` Passage au large. Météo : ${offshore.label}.`
-      : "",
+    journalSuffix: weatherNote + refitNote,
   };
 }

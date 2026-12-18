@@ -12,6 +12,7 @@ import { PortMarket } from "./PortMarket";
 import { TrainingDuel } from "./TrainingDuel";
 import { ActivityForecast, Cost, ForecastEffects } from "./VoyageForecast";
 import { VoyageMap } from "./VoyageMap";
+import { routeShortcut } from "./voyageShortcut";
 import { VoyageNavigation } from "./VoyageNavigation";
 import { crewViews, portViews, useVoyageView } from "./useVoyageView";
 import {
@@ -39,12 +40,8 @@ import {
   getActivityCost,
   getActivityForecast,
   getActiveContract,
-  getAlabastaStatus,
   getCareerPracticeGain,
   getEventChoiceForecast,
-  getJayaStatus,
-  getParadiseStatus,
-  getSkyStatus,
   isPirateCareer,
   maxJournalEntries,
   performActivity,
@@ -101,6 +98,9 @@ const formatNumber = new Intl.NumberFormat("fr");
 const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 
 function recoveryReturnLabel(returnTo: string) {
+  if (returnTo === "voyage-grand-line-title")
+    return "Retour à Reverse Mountain";
+  if (returnTo === "voyage-water-seven-title") return "Retour à Water Seven";
   if (returnTo === "voyage-log-pose-title") return "Retour au Log Pose";
   if (returnTo === "voyage-sky-title") return "Retour aux routes célestes";
   if (returnTo.startsWith("voyage-offshore-summary-"))
@@ -118,18 +118,6 @@ type TurnFeedback = {
   position: FeedbackPosition;
   entry: GameState["journal"][number];
 };
-
-function routeShortcut(state: GameState) {
-  if (getSkyStatus(state).stage !== "none")
-    return { id: "voyage-sky-title", label: "Routes célestes" };
-  if (getJayaStatus(state).stage !== "none")
-    return { id: "voyage-jaya-title", label: "Routes de Jaya" };
-  if (getAlabastaStatus(state).stage !== "none")
-    return { id: "voyage-alabasta-title", label: "Routes d’Alabasta" };
-  if (getParadiseStatus(state).stage !== "none")
-    return { id: "voyage-paradise-title", label: "Routes du Paradis" };
-  return null;
-}
 
 export function Voyage({
   state,
@@ -243,6 +231,15 @@ export function Voyage({
     <div className="voyage-turn-result" ref={feedbackRef} tabIndex={-1}>
       <strong>{visibleFeedback.entry.title}</strong>
       {resultText && <p>{resultText}</p>}
+      {visibleFeedback.position.kind === "activity" &&
+        visibleFeedback.position.id === "rest" &&
+        target !== "voyage-activity-control-rest" &&
+        !contract &&
+        route && (
+          <a className="voyage-return-link" href={`#${route.id}`}>
+            {route.label} <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        )}
       {visibleFeedback.position.kind === "encounter" &&
         visibleFeedback.position.resumeLogPose && (
           <a className="voyage-return-link" href="#voyage-log-pose-title">
@@ -543,6 +540,7 @@ export function Voyage({
           <div className="voyage-view" hidden={active !== "map"}>
             <VoyageMap
               state={state}
+              target={target}
               onChange={onChange}
               onTravel={(next, id) => applyTurn(next, { kind: "arrival", id })}
               arrivalRef={arrivalRef}

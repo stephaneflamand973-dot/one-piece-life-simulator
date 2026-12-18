@@ -72,6 +72,13 @@ export { attuneGift, getGiftPanel, invokeGift } from "./gifts";
 export { chartJaya, getJayaStatus, studyJaya } from "./jaya";
 export { getSkyStatus, performSkyAction, type SkyActionId } from "./sky";
 export {
+  getWaterSevenStatus,
+  performWaterSevenAction,
+  type WaterSevenActionForecast,
+  type WaterSevenActionId,
+  type WaterSevenStatus,
+} from "./water-seven";
+export {
   chartLoguetown,
   getGrandLineStatus,
   getRegionalPorts,
@@ -115,6 +122,7 @@ export type {
   PendingEvent,
   PortContract,
   Stats,
+  WaterSevenRefit,
   WorldConfig,
 } from "./model";
 
@@ -272,6 +280,7 @@ export function getTravelForecast(
     cost,
     effects,
     windDiscount,
+    hullProtection,
     weather,
     weatherLabel,
     blockReason,
@@ -281,6 +290,7 @@ export function getTravelForecast(
   return {
     cost,
     windDiscount,
+    hullProtection,
     effects: statForecast(
       state.stats,
       statsAfterCost(state.stats, cost, effects),

@@ -40,6 +40,12 @@ test("en Survie, travaille et se repose pour reprendre la mer", async ({
     await openVoyage(page, "Carte");
   }
 
+  await page
+    .getByRole("link", { name: "Choisir une première escale", exact: true })
+    .click();
+  await expect(
+    map.getByRole("heading", { name: "Départs directs", exact: true }),
+  ).toBeFocused();
   await sail();
   await sail();
   await expect(destination).toBeDisabled();

@@ -12,6 +12,7 @@ import {
   skypiea,
   startingIsland,
   twinCape,
+  waterSeven,
   whiskyPeak,
 } from "./content";
 import {
@@ -278,6 +279,9 @@ function regionalMap(
   const skyPrepared = value?.skyPrepared === true;
   const skySurveyed = value?.skySurveyed === true;
   const skyDiscovered = visited.includes(skypiea.id);
+  const waterSevenCharted = value?.waterSevenCharted === true;
+  const waterSevenDiscovered = visited.includes(waterSeven.id);
+  const waterSevenRefitted = value?.waterSevenRefit !== undefined;
   const clues = value?.jayaClues;
   let jayaStudies = 0;
   if (clues !== undefined) {
@@ -297,7 +301,13 @@ function regionalMap(
   if (
     (value?.skyPrepared !== undefined && (!skyPrepared || jayaStudies !== 2)) ||
     (skyDiscovered && !skyPrepared) ||
-    (value?.skySurveyed !== undefined && (!skySurveyed || !skyDiscovered))
+    (value?.skySurveyed !== undefined && (!skySurveyed || !skyDiscovered)) ||
+    (value?.waterSevenCharted !== undefined &&
+      (!waterSevenCharted || !skySurveyed)) ||
+    (waterSevenDiscovered && !waterSevenCharted) ||
+    (waterSevenRefitted &&
+      (!waterSevenDiscovered ||
+        !choice(value?.waterSevenRefit, ["hull", "rigging"])))
   )
     return false;
   const additionalPorts =
@@ -305,7 +315,8 @@ function regionalMap(
     Number(drumCharted) +
     Number(nanohanaCharted) +
     Number(alabastaPrepared) +
-    Number(jayaCharted);
+    Number(jayaCharted) +
+    Number(waterSevenCharted);
   const regionalPorts =
     value === undefined ? 0 : 2 + additionalPorts + Number(skyDiscovered);
   const eastBlue = chart.slice(0, chart.length - regionalPorts);
@@ -332,7 +343,8 @@ function regionalMap(
     additionalPorts +
     jayaStudies +
     Number(skyPrepared) +
-    Number(skySurveyed);
+    Number(skySurveyed) +
+    Number(waterSevenRefitted);
   if (
     !integer(
       value.logReadyAt,

@@ -8,6 +8,7 @@ import {
   nanohana,
   skypiea,
   twinCape,
+  waterSeven,
   whiskyPeak,
 } from "./content";
 import { energyFor, hoursFor, resourceBlock } from "./costs";
@@ -32,6 +33,7 @@ export const grandLinePortIds: readonly string[] = [
   alubarna.id,
   jaya.id,
   skypiea.id,
+  waterSeven.id,
 ];
 const crossingEffects = { health: -6, morale: 6, reputation: 4 };
 
@@ -57,6 +59,8 @@ export function areGrandLineNeighbors(
   destinationId: string,
 ): boolean {
   if (originId === skypiea.id || destinationId === skypiea.id) return false;
+  if (originId === waterSeven.id) return destinationId === jaya.id;
+  if (destinationId === waterSeven.id) return originId === jaya.id;
   if (originId === jaya.id) return destinationId === nanohana.id;
   if (destinationId === jaya.id) return originId === nanohana.id;
   const originIndex = grandLinePortIds.indexOf(originId);
@@ -119,6 +123,8 @@ export function getRegionPassageBlockReason(
     return "Préparez la route du désert à Nanohana.";
   if (destinationId === jaya.id && !route.jayaCharted)
     return "Relevez le cap vers Jaya à Nanohana après avoir visité Alubarna.";
+  if (destinationId === waterSeven.id && !route.waterSevenCharted)
+    return "Relevez le cap vers Water Seven depuis Jaya après le relevé de Skypiea.";
   return null;
 }
 

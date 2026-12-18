@@ -14,6 +14,7 @@ import {
 } from "./sim";
 import { statNames } from "./sim/model";
 import type { ActionCost, ActivityForecastEffect, GameState } from "./sim";
+import { VoyageRecoveryLink } from "./VoyageRecoveryLink";
 import "./grand-line.css";
 
 const formatDelta = new Intl.NumberFormat("fr", { signDisplay: "exceptZero" });
@@ -155,6 +156,14 @@ export function GrandLinePassage({
               <p className="grand-line-reason">{crossing.blockReason}</p>
             )}
           </div>
+          {crossing.blockReason && !state.contractBook?.active && (
+            <VoyageRecoveryLink
+              state={state}
+              cost={crossing.cost}
+              returnTo="voyage-grand-line-title"
+              workLabel="Travailler au quai"
+            />
+          )}
           <button
             type="button"
             className="grand-line-button"

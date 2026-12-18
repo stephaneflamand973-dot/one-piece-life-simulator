@@ -38,6 +38,10 @@ Le stockage est un adaptateur du frontend. L’export contient l’état nécess
 
 Une nouvelle fonctionnalité s’intègre au parcours décrit dans la règle d’or UI/UX. Sa décision, ses coûts, ses blocages et sa reprise doivent être vérifiés au clavier et sur un écran mobile étroit. [Règle d’or UI/UX](../AGENTS.md#règle-dor-uiux)
 
+`voyageShortcut.ts` traduit les étapes calculées par le moteur en une seule suggestion de route pour Escale. Le choix du joueur reste libre. Le raccourci du repos et celui du début de l’escale pointent vers la même ancre. Une récupération demandée depuis la carte conserve la cible de retour dans l’URL, y compris après rechargement.
+
+`src/sim/water-seven.ts` propose le relevé et les interventions du chantier. `WaterSevenRoutes.tsx` affiche leurs coûts et transmet le choix. `costs.ts` et `navigation.ts` appliquent l’aménagement au même plan de voyage que celui utilisé par les prévisions. Le journal conserve les interventions et les effets en mer.
+
 ## Outils et intégration
 
 La distribution est statique et construite avec Vite sous Node.js 24 LTS. React gère les écrans et les entrées. TypeScript valide leurs contrats avec le moteur. ESLint et Prettier couvrent le code et son format. Vitest exerce les transitions et Playwright les parcours sur ordinateur et mobile émulé.

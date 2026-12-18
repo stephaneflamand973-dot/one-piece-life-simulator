@@ -369,6 +369,54 @@ test("reprend le Log Pose après la patrouille de Reverse Mountain", async ({
   await expect(islandCard(page, whiskyPeak)).toContainText("Escale actuelle");
 });
 
+test("finance le passage à Reverse Mountain et le retrouve après rechargement", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  const activate = (item: Locator) =>
+    isMobile ? item.tap() : item.press("Enter");
+  await setSail(page, "Pirate");
+  await activate(
+    page.getByRole("link", { name: "Cap vers Loguetown", exact: true }),
+  );
+  await expect(islandCard(page, gateway).getByRole("heading")).toBeFocused();
+  await activate(coastalDeparture(page, gateway));
+  await acceptEncounter(page);
+  await openVoyage(page, "Escale");
+  for (let purchase = 0; purchase < 2; purchase++) {
+    await page.getByRole("button", { name: "Commercer", exact: true }).click();
+    await acceptEncounter(page);
+  }
+  await page.getByRole("button", { name: "Se reposer", exact: true }).click();
+  await activate(
+    page.locator(".voyage-turn-result").getByRole("link", {
+      name: "Passage de Reverse Mountain",
+    }),
+  );
+  const passage = reverseMountain(page);
+  const crossing = passage.getByRole("button", {
+    name: "Franchir Reverse Mountain",
+  });
+  await expect(crossing).toBeDisabled();
+  await expect(crossing).toHaveAccessibleDescription(/Pièces insuffisantes/);
+  const earn = passage.getByRole("link", { name: "Travailler au quai" });
+  await expect(earn).toBeInViewport({ ratio: 1 });
+  await activate(earn);
+  const work = page.getByRole("button", { name: "Travailler", exact: true });
+  await expect(work).toBeFocused();
+  await activate(work);
+  await acceptEncounter(page);
+  await page.reload();
+  await expect(work).toBeFocused();
+  await activate(page.getByRole("link", { name: "Retour à Reverse Mountain" }));
+  await expect(
+    passage.getByRole("heading", { name: "Reverse Mountain" }),
+  ).toBeFocused();
+  await expect(crossing).toBeEnabled();
+  await expect(earn).toHaveCount(0);
+});
+
 test("le fret actif bloque le passage à Reverse Mountain", async ({ page }) => {
   await setSail(page, "Pirate");
   await sailCoast(page, gateway);
@@ -389,6 +437,9 @@ test("le fret actif bloque le passage à Reverse Mountain", async ({ page }) => 
   await openVoyage(page, "Carte");
   await expect(cross).toBeDisabled();
   await expect(cross).toHaveAccessibleDescription(/fret|contrat/i);
+  await expect(
+    reverseMountain(page).getByRole("link", { name: "Travailler au quai" }),
+  ).toHaveCount(0);
   await openVoyage(page, "Port", "Contrats");
   await contracts
     .getByRole("button", { name: "Abandonner le contrat", exact: true })

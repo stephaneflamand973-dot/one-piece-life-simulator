@@ -145,6 +145,51 @@ test("livre un contrat repris après rechargement et touche la récompense une s
   await expect(completed).toBeVisible();
 });
 
+test("finance une traversée depuis la destination du contrat puis retrouve son départ", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  const activate = (item: Locator) =>
+    isMobile ? item.tap() : item.press("Enter");
+  await startVoyage(page);
+  const trade = page.getByRole("button", { name: "Commercer", exact: true });
+  for (let purchase = 0; purchase < 3; purchase++) await activate(trade);
+  expect(await readWallet(page)).toBe(8);
+  const { destination } = await selectOffer(page);
+  await activate(
+    contractsPanel(page).getByRole("link", {
+      name: "Voir la destination sur la carte",
+    }),
+  );
+  const heading = page.getByRole("heading", { name: destination, exact: true });
+  const card = page.getByRole("listitem").filter({ has: heading });
+  const sail = card.getByRole("button", {
+    name: `Naviguer vers ${destination}`,
+  });
+  const earn = card.getByRole("link", { name: "Travailler", exact: true });
+  await expect(sail).toBeDisabled();
+  await expect(card).toContainText(/10 pièces.*Pièces insuffisantes/);
+  await expect(earn).toBeInViewport({ ratio: 1 });
+  await activate(earn);
+  const work = page.getByRole("button", { name: "Travailler", exact: true });
+  await expect(work).toBeFocused();
+  await activate(work);
+  await resolveEncounter(page);
+  await page.reload();
+  await activate(
+    page.getByRole("link", { name: "Retour à l’escale", exact: true }),
+  );
+  await expect(heading).toBeFocused();
+  await expect(earn).toHaveCount(0);
+  await expect(sail).toBeEnabled();
+  await activate(sail);
+  await resolveEncounter(page);
+  await expect(
+    card.getByRole("link", { name: "Remettre le fret" }),
+  ).toBeVisible();
+});
+
 test("suit le délai du fret depuis Escale jusqu’à l’abandon", async ({
   page,
   isMobile,

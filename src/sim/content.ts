@@ -70,6 +70,13 @@ export const skypiea: Island = {
     "L’île des Anges borde la mer de nuages. À l’arrivée, des balises flottantes guident les équipages vers la plage.",
 };
 
+export const waterSeven: Island = {
+  id: "water-seven",
+  name: "Water Seven",
+  description:
+    "Les canaux relient les quais aux chantiers navals. Depuis les ateliers, on entend les charpentiers ajuster les coques et les mâts.",
+};
+
 export const islands: readonly Island[] = [
   {
     id: "havre-luciole",
@@ -203,6 +210,11 @@ export const localActivityText: Partial<
     explore:
       "Vous suivez une crête au-dessus des fougères géantes et relevez les passages entre les ravins.",
   },
+  [waterSeven.id]: {
+    work: "Vous déchargez des planches sur le quai du chantier. Les charpentiers vous paient quand le bois est à l’abri.",
+    explore:
+      "Vous longez les canaux jusqu’aux écluses et repérez les bassins où les équipages mettent leurs navires à sec.",
+  },
 };
 
 export const localActivityEvents: Partial<Record<string, readonly EventId[]>> =
@@ -211,6 +223,11 @@ export const localActivityEvents: Partial<Record<string, readonly EventId[]>> =
     [alubarna.id]: ["desert-jar", "desert-markers", "desert-banquet"],
     [drumIsland.id]: ["drum-trail", "drum-stove", "drum-mail"],
     [littleGarden.id]: ["garden-ravine", "garden-tracks", "garden-camp"],
+    [waterSeven.id]: [
+      "water-seven-laguna",
+      "water-seven-train",
+      "water-seven-yagara",
+    ],
   };
 
 interface EventChoice {
@@ -571,6 +588,66 @@ export const events: Record<
         result:
           "Vous mangez sous l’auvent avec les équipes du camp. Le repas vous fait du bien et les récits de la journée vous changent les idées.",
         effects: { health: 6, morale: 4 },
+      },
+    ],
+  },
+  "water-seven-laguna": {
+    title: "L’alerte à l’Aqua Laguna",
+    text: "Les sirènes lancent un exercice avant la vague annuelle. Le chantier paie des renforts pour hisser les barques. Des familles cherchent les hauteurs.",
+    choices: [
+      {
+        id: "winch",
+        label: "Actionner le treuil",
+        result:
+          "Les bras en feu, vous hissez la dernière barque dans le hangar. La cheffe du chantier vous paie puis ferme les portes.",
+        effects: { energy: -10, health: -2, coins: 16 },
+      },
+      {
+        id: "guide",
+        label: "Guider les familles",
+        result:
+          "Vous menez les familles par un escalier de service. À l’abri sur les hauteurs, elles partagent leur soupe chaude avec vous.",
+        effects: { reputation: 6, energy: 5 },
+      },
+    ],
+  },
+  "water-seven-train": {
+    title: "Le sifflet du train des mers",
+    text: "Au premier coup de sifflet, deux sacs de courrier restent sur le quai. La postière offre une prime pour les charger. Un sac porte deux étiquettes.",
+    choices: [
+      {
+        id: "load",
+        label: "Charger les deux sacs",
+        result:
+          "Vous courez jusqu’au fourgon postal et faites signe au contrôleur de vérifier le second sac. La postière vous verse la prime.",
+        effects: { energy: -7, coins: 12, reputation: 2 },
+      },
+      {
+        id: "sort",
+        label: "Vérifier la destination",
+        result:
+          "En comparant les tampons, vous repérez un sac destiné au prochain train. La postière vous paie pour le tri et vous montre les codes des gares.",
+        effects: { skill: 4, coins: 5 },
+      },
+    ],
+  },
+  "water-seven-yagara": {
+    title: "Le Yagara du marché",
+    text: "Un marchand paie le double pour une livraison express à dos de Yagara. Un canal étroit coupe droit vers le marché. Le grand canal est plus calme.",
+    choices: [
+      {
+        id: "shortcut",
+        label: "Prendre le passage étroit",
+        result:
+          "Vous vous baissez à chaque pont en calant la cargaison. Le Yagara débouche au marché avant la foule et le marchand paie la course.",
+        effects: { energy: -6, skill: 3, coins: 10 },
+      },
+      {
+        id: "drift",
+        label: "Suivre le grand canal",
+        result:
+          "Le courant vous porte jusqu’aux étals. Vous reprenez votre souffle et le marchand vous donne la moitié du prix pour le trajet lent.",
+        effects: { energy: 6, coins: 5 },
       },
     ],
   },

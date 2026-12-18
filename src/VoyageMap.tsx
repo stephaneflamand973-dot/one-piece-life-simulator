@@ -5,6 +5,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   ChevronDown,
+  Hammer,
   LockKeyhole,
   MapPin,
   Navigation,
@@ -19,6 +20,7 @@ import { ParadiseRoutes } from "./ParadiseRoutes";
 import { SkyRoutes } from "./SkyRoutes";
 import { VoyageRecoveryLink } from "./VoyageRecoveryLink";
 import { Cost, ActivityForecast, ForecastEffects } from "./VoyageForecast";
+import { WaterSevenRoutes } from "./WaterSevenRoutes";
 import {
   caravanTravel,
   getActiveContract,
@@ -33,6 +35,7 @@ import {
   getSkyStatus,
   getTravelCost,
   getTravelForecast,
+  getWaterSevenStatus,
   travel,
 } from "./sim";
 import type { GameState, Island } from "./sim";
@@ -45,6 +48,7 @@ import {
   whiskyPeak,
 } from "./sim/content";
 import { getRouteDeliveryStatus } from "./sim/contracts";
+import { riggingSaving } from "./sim/costs";
 import "./voyage-routes.css";
 import "./voyage-map.css";
 
@@ -154,6 +158,7 @@ function OffshorePassage({
     weatherLabel,
     blockReason,
     windDiscount,
+    hullProtection,
     patrolChance,
   } = getTravelForecast(state, island.id, "offshore");
   const forecastId = `voyage-offshore-forecast-${island.id}`;
@@ -180,6 +185,11 @@ function OffshorePassage({
             {coastalHours - cost.hours} h de moins que par la côte.
           </p>
           <ActivityForecast effects={effects} eventChance={eventChance} />
+          {hullProtection > 0 && (
+            <p className="voyage-offshore-saving">
+              Coque renforcée · {hullProtection} points de santé préservés
+            </p>
+          )}
           <DeliveryEstimate
             status={getRouteDeliveryStatus(state, island.id, cost.hours)}
             route="au large"
@@ -213,6 +223,7 @@ function OffshorePassage({
 
 interface VoyageMapProps {
   state: GameState;
+  target: string;
   onChange: (next: GameState) => void;
   onTravel: (next: GameState, id: string) => void;
   arrivalRef: RefObject<HTMLHeadingElement | null>;
@@ -222,6 +233,7 @@ interface VoyageMapProps {
 
 export function VoyageMap({
   state,
+  target,
   onChange,
   onTravel,
   arrivalRef,
@@ -268,12 +280,23 @@ export function VoyageMap({
   const paradiseStage = getParadiseStatus(state).stage;
   const alabastaStage = getAlabastaStatus(state).stage;
   const jayaStage = getJayaStatus(state).stage;
+  const waterSevenStage = getWaterSevenStatus(state).stage;
   const showReverseMountain =
     !state.grandLine ||
     state.location === twinCape.id ||
     (state.location === whiskyPeak.id &&
       state.grandLine.littleGardenReadyAt === undefined);
   const routes = [
+    {
+      anchor: "voyage-water-seven-title",
+      label:
+        waterSevenStage === "shipyard"
+          ? "Chantier de Water Seven"
+          : "Cap vers Water Seven",
+      visible: waterSevenStage !== "none",
+      priority: true,
+      panel: <WaterSevenRoutes state={state} onChange={onChange} />,
+    },
     {
       anchor: "voyage-sky-title",
       label: "Routes célestes",
@@ -314,8 +337,8 @@ export function VoyageMap({
     },
   ].filter(({ visible }) => visible);
 
-  function renderPort(target: (typeof destinations)[number]) {
-    const { island, routeBlock, caravan, skyLink } = target;
+  function renderPort(destination: (typeof destinations)[number]) {
+    const { island, routeBlock, caravan, skyLink } = destination;
     const visited = state.visited.includes(island.id);
     const routeBlockId = `voyage-route-block-${island.id}`;
     const deliveryEstimateId = `voyage-coastal-delivery-${island.id}`;
@@ -325,6 +348,7 @@ export function VoyageMap({
       : getRouteDeliveryStatus(state, island.id, coastalCost.hours);
     const unavailable = routeBlock && !caravan && !skyLink;
     const seaPassage = !inSky && island.id !== skypiea.id && !caravan;
+    const selected = target === `voyage-island-${island.id}`;
     const specialty = !unavailable && portSpecialty(state, island.id);
     const Icon = unavailable ? LockKeyhole : MapPin;
 
@@ -377,6 +401,23 @@ export function VoyageMap({
                 route="par la côte"
                 id={deliveryEstimateId}
               />
+              {!routeBlock && (
+                <div className="voyage-fare">
+                  <Cost {...coastalCost} showZeroEnergy />
+                  {selected && passageBlock && (
+                    <>
+                      <p className="voyage-island-block-reason">
+                        {passageBlock}
+                      </p>
+                      <VoyageRecoveryLink
+                        state={state}
+                        cost={coastalCost}
+                        returnTo={target}
+                      />
+                    </>
+                  )}
+                </div>
+              )}
               <button
                 type="button"
                 disabled={Boolean(routeBlock || passageBlock)}
@@ -464,8 +505,14 @@ export function VoyageMap({
             <div className="voyage-map-passage">
               <div className="voyage-coastal-cost" id="voyage-coastal-cost">
                 <strong>Route côtière</strong>
-                <Cost {...coastalCost} />
+                <Cost {...coastalCost} showZeroEnergy />
               </div>
+              {state.grandLine?.waterSevenRefit === "rigging" && (
+                <p className="voyage-wind-gift">
+                  <Hammer size={14} aria-hidden="true" /> Gréement · réduction
+                  de {riggingSaving} points d’énergie incluse
+                </p>
+              )}
               {windDiscount > 0 && (
                 <p className="voyage-wind-gift" id="voyage-wind-gift">
                   <Wind size={14} aria-hidden="true" /> Souffle des alizés ·{" "}
@@ -522,6 +569,15 @@ export function VoyageMap({
                   </p>
                 )}
                 <div className="voyage-map-current-actions">
+                  {waterSevenStage === "shipyard" && (
+                    <a
+                      className="voyage-priority-link"
+                      href="#voyage-water-seven-title"
+                    >
+                      <Hammer size={16} aria-hidden="true" /> Chantier de Water
+                      Seven <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
                   <a className="voyage-island-link" href="#voyage-market-title">
                     <ShoppingBag size={14} aria-hidden="true" /> Marché de cette
                     escale

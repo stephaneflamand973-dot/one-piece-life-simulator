@@ -23,6 +23,8 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | LINE-03   | Ouvrir Nanohana et la route terrestre d’Alubarna.               | Carte, caravane, chaleur, contacts, fret, marché et sauvegarde.   | Vérifier les deux préparatifs, les coûts avant et après le départ, les délais de fret et la reprise d’une partie 0.11.0.                           |
 | LINE-04   | Ouvrir Jaya et l’enquête sur le Knock-Up Stream.                | Carte, liaisons, contacts, fret, indices et sauvegarde.           | Vérifier les deux ordres d’enquête, la reprise 0.12.0, les liaisons depuis Nanohana et l’affichage mobile.                                         |
 | LINE-05   | Ouvrir Skypiea et la traversée du Knock-Up Stream.              | Horaires, ascension, carte, relevé, descente et sauvegarde.       | Vérifier les fenêtres, les ressources, le fret bloquant, l’aller-retour et la reprise 0.13.0.                                                      |
+| LINE-06   | Ouvrir Water Seven et son chantier.                             | Liaison, améliorations, fret, marché, équipage et rencontres.     | Vérifier les deux choix, les alizés, les effets de météo, le remplacement et la reprise après Skypiea.                                             |
+| UI-04     | Indiquer la prochaine étape dans Escale.                        | Raccourcis, coût à destination et retour après récupération.      | Jouer du départ au chantier, au clavier et à 320 px. Reprendre Reverse Mountain après le travail et le rechargement.                               |
 
 ## Format pour les nouvelles missions
 

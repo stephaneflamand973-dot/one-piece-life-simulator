@@ -10,10 +10,12 @@ export function Cost({
   hours,
   energy,
   coins,
+  showZeroEnergy = false,
 }: {
   hours: number;
   energy: number;
   coins: number;
+  showZeroEnergy?: boolean;
 }) {
   return (
     <span className="voyage-cost">
@@ -21,7 +23,7 @@ export function Cost({
         <Clock3 size={13} aria-hidden="true" />
         {hours} h
       </span>
-      {energy > 0 && (
+      {(energy > 0 || showZeroEnergy) && (
         <span>
           <Zap size={13} aria-hidden="true" />
           {energy} énergie

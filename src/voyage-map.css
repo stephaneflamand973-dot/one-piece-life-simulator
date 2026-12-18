@@ -157,6 +157,17 @@
   color: #714a28;
 }
 
+.voyage-fare {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.voyage-map .voyage-fare .voyage-cost {
+  color: #204f50;
+  font-weight: 720;
+}
+
 .voyage-map .voyage-islands .voyage-delivery-estimate {
   color: #2b6555;
 }

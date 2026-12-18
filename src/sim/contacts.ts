@@ -1,3 +1,4 @@
+import { waterSeven } from "./content";
 import { energyFor, hoursFor, resourceBlock } from "./costs";
 import type {
   ActionCost,
@@ -212,6 +213,14 @@ const profiles: Partial<Record<string, ContactProfile>> = {
       "Luma entretient les abris des voyageurs et explique comment lire les chemins dans la mer de nuages.",
     help: "Vous aidez Luma à dégager les repères laissés par la dernière averse de nuages.",
     service: "care",
+  },
+  [waterSeven.id]: {
+    name: "Néris",
+    role: "Charpentière des canaux",
+    description:
+      "Néris trace ses gabarits au bord du canal pendant que les coques attendent leur tour au chantier.",
+    help: "Vous triez les planches et rangez les gabarits de calfatage avec Néris.",
+    service: "advice",
   },
 };
 

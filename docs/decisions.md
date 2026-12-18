@@ -67,3 +67,9 @@ La traversée céleste part de Jaya après l’enquête et la préparation. Deux
 ## ADR-017 · Organiser l’interface autour des décisions de jeu
 
 Le carnet sépare cinq intentions de jeu. Escale rassemble les actions courantes. Carte présente les départs directs et les routes en cours d’ouverture. Port regroupe Contacts, Contrats et Marché. Équipage présente Carrière, Pavillon, Dons et Duel. Journal conserve l’historique. Une ancre ouvre directement la vue ou sous-vue correspondante et restaure le choix au rechargement. La rencontre et son raccourci restent accessibles depuis toute vue. Les panneaux masqués gardent leurs sélections pendant la navigation.
+
+## ADR-018 · Une amélioration de navire à Water Seven
+
+La carte ajoute Water Seven après le relevé de Skypiea et le retour à Jaya. Seule la liaison maritime avec Jaya autorise le voyage et le fret. Le chantier accueille toutes les carrières. Il applique un seul aménagement à la fois et permet de le remplacer au prix affiché. La coque absorbe jusqu’à quatre points de perte de santé dus à la météo au large. Le gréement retire quatre points du coût maritime de base, puis les alizés s’appliquent dans la limite de l’énergie restante. La caravane et le passage céleste conservent leurs propres règles.
+
+Les nouveaux champs `waterSevenCharted` et `waterSevenRefit` de `grandLine` sont facultatifs. Le validateur exige le relevé pour la route et une visite pour l’aménagement. Les anciennes parties gardent la même version de sauvegarde.

@@ -50,6 +50,7 @@ function findView(id: string): VoyageView | null {
       "voyage-alabasta-title",
       "voyage-jaya-title",
       "voyage-sky-title",
+      "voyage-water-seven-title",
     ].includes(id)
   )
     return "map";

@@ -57,7 +57,10 @@ export type EventId =
   | "drum-mail"
   | "garden-ravine"
   | "garden-tracks"
-  | "garden-camp";
+  | "garden-camp"
+  | "water-seven-laguna"
+  | "water-seven-train"
+  | "water-seven-yagara";
 
 interface PendingActivity {
   title: string;
@@ -136,6 +139,7 @@ export interface PiracyState {
 
 export type AlabastaRoute = "oases" | "relays";
 export type JayaClue = "currents" | "witnesses";
+export type WaterSevenRefit = "hull" | "rigging";
 
 export interface GrandLineState {
   logReadyAt: number;
@@ -147,6 +151,8 @@ export interface GrandLineState {
   jayaClues?: Partial<Record<JayaClue, true>>;
   skyPrepared?: true;
   skySurveyed?: true;
+  waterSevenCharted?: true;
+  waterSevenRefit?: WaterSevenRefit;
 }
 
 export interface GameState {

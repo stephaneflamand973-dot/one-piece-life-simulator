@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 0.15.0 · 17 décembre 2026
+
+- **Escale** indique la prochaine étape du voyage, du départ jusqu’au chantier de Water Seven. Après un repos libre, le bilan propose de reprendre la route. Chaque départ côtier affiche son coût près du bouton de navigation.
+- À Loguetown, si le passage de Reverse Mountain est trop cher ou trop fatigant, un raccourci mène au travail ou au repos, puis ramène au passage.
+- Le relevé de Skypiea ouvre une nouvelle route à Jaya. Emportez du fret vers **Water Seven**, rencontrez Néris au port et recrutez Tilio sous pavillon pirate.
+- Au chantier, choisissez entre la protection de la coque et les économies d’énergie du gréement. Un seul aménagement reste actif. Les anciennes parties peuvent poursuivre la route.
+- Trois nouvelles rencontres proposent six choix dans les canaux, à la gare du train des mers et pendant un exercice d’alerte à l’Aqua Laguna.
+
 ## 0.14.15 · 17 décembre 2026
 
 - À Little Garden, le travail et l’exploration se déroulent dans la jungle. Trois nouvelles rencontres suivent les porteurs au ravin, une harde en mouvement et la réparation des séchoirs du camp.

@@ -12,6 +12,7 @@ import {
   getSkyStatus,
   performActivity,
   performSkyAction,
+  performWaterSevenAction,
   prepareAlabastaRoute,
   resolveEvent,
   startGame,
@@ -26,6 +27,7 @@ import {
   jaya,
   littleGarden,
   nanohana,
+  waterSeven,
   whiskyPeak,
 } from "./content";
 import type { EventId } from "./model";
@@ -89,12 +91,17 @@ function reachLocalEscales() {
   const departure = getSkyStatus(prepared).hoursUntilCurrent
     ? performSkyAction(prepared, "wait")
     : prepared;
+  const skypiea = performSkyAction(departure, "ascend");
+  const surveyed = performSkyAction(skypiea, "survey");
+  const returned = performSkyAction(surveyed, "descend");
+  const charted = performWaterSevenAction(returned, "chart");
   return {
     alubarna: desert,
     "drum-island": drum,
     jaya: atJaya,
     "little-garden": garden,
-    skypiea: performSkyAction(departure, "ascend"),
+    skypiea,
+    "water-seven": sail(charted, waterSeven.id),
   };
 }
 
@@ -123,8 +130,14 @@ const locations = [
     explore: /fougères géantes/,
     eventIds: ["garden-ravine", "garden-tracks", "garden-camp"],
   },
+  {
+    id: "water-seven",
+    work: /quai du chantier/,
+    explore: /canaux jusqu’aux écluses/,
+    eventIds: ["water-seven-laguna", "water-seven-train", "water-seven-yagara"],
+  },
 ] as const satisfies readonly {
-  id: "alubarna" | "drum-island" | "little-garden" | "skypiea";
+  id: keyof ReturnType<typeof reachLocalEscales>;
   work: RegExp;
   explore: RegExp;
   eventIds: readonly EventId[];
@@ -164,9 +177,27 @@ describe("les scènes des escales avancées", () => {
         previous = event.id;
         seen.add(event.id);
 
+        expect(event.choices).toHaveLength(2);
+        const [firstResult] = event.choices.map((choice) => {
+          const forecasts = getEventChoiceForecast(state, choice.id);
+          if (choice === event.choices[0] || id === waterSeven.id)
+            expect(forecasts.length).toBeGreaterThan(0);
+          const resolved = resolveEvent(state, choice.id);
+          expect(resolved.pendingEvent).toBeNull();
+          expect(resolved.journal[0].title).toBe(event.title);
+          expect(portClock(resolved.day, resolved.hour)).toBe(
+            portClock(state.day, state.hour) + 1,
+          );
+          const expected = { ...state.stats };
+          for (const { stat, min, max } of forecasts) {
+            expect(min).toBe(max);
+            expected[stat] += min;
+          }
+          expect(resolved.stats).toEqual(expected);
+          expect(resolveEvent(resolved, choice.id)).toBe(resolved);
+          return resolved;
+        });
         const choice = event.choices[0];
-        const forecasts = getEventChoiceForecast(state, choice.id);
-        expect(forecasts.length).toBeGreaterThan(0);
         const experienced = {
           ...state,
           stats: { ...state.stats, morale: 100, reputation: 100, coins: 50 },
@@ -176,22 +207,23 @@ describe("les scènes des escales avancées", () => {
             ({ stat }) => stat === "coins",
           )?.min,
         ).toBeGreaterThan(0);
-        const resolved = resolveEvent(state, choice.id);
-        expect(resolved.pendingEvent).toBeNull();
-        expect(resolved.journal[0].title).toBe(event.title);
-        expect(portClock(resolved.day, resolved.hour)).toBe(
-          portClock(state.day, state.hour) + 1,
-        );
-        for (const { stat, min, max } of forecasts) {
-          expect(resolved.stats[stat] - state.stats[stat]).toBe(min);
-          expect(min).toBe(max);
-        }
-        expect(resolveEvent(resolved, choice.id)).toBe(resolved);
-        state = roundTrip(resolved);
+        state = roundTrip(firstResult);
       }
       expect(seen).toEqual(new Set(eventIds));
     },
   );
+
+  it("retrouve le même incident au chantier après la reprise du service", () => {
+    let state = escales["water-seven"];
+    for (let shift = 0; shift < 30; shift += 1) {
+      const before = rested(state);
+      state = performActivity(before, "work");
+      if (!state.pendingEvent) continue;
+      expect(performActivity(roundTrip(before), "work")).toEqual(state);
+      break;
+    }
+    expect(state.pendingEvent?.id).toMatch(/^water-seven-/);
+  });
 
   it("conserve le journal et le groupe de rencontres ordinaires à Jaya", () => {
     const explored = performActivity(rested(escales.jaya), "explore");
