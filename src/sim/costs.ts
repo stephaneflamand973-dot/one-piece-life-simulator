@@ -1,5 +1,6 @@
 import { activities, drumIsland } from "./content";
 import type { ActionCost, ActivityId, GameState } from "./model";
+import { fruitWorkSaving } from "./powerEffects";
 
 const energyModifier = { story: -4, balanced: 0, survival: 5 } as const;
 const paceMultiplier = { slow: 0.75, normal: 1, fast: 1.5 } as const;
@@ -32,9 +33,14 @@ export function getActivityCost(state: GameState, id: ActivityId): ActionCost {
       ? (state.world.climate === "harsh" ? 4 : 0) +
         (state.location === drumIsland.id ? 4 : 0)
       : 0;
+  const fruitSaving =
+    id === "work" && state.powers?.fruit === "brume" ? fruitWorkSaving : 0;
   return {
     hours: hoursFor(state, activity.hours),
-    energy: energyFor(state, activity.energy) + exposure,
+    energy: Math.max(
+      0,
+      energyFor(state, activity.energy) + exposure - fruitSaving,
+    ),
     coins: activity.coins,
   };
 }

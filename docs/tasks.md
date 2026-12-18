@@ -26,6 +26,12 @@ Les missions initiales et leurs extensions figurent ci-dessous. L’état vérif
 | LINE-06   | Ouvrir Water Seven et son chantier.                             | Liaison, améliorations, fret, marché, équipage et rencontres.     | Vérifier les deux choix, les alizés, les effets de météo, le remplacement et la reprise après Skypiea.                                             |
 | UI-04     | Indiquer la prochaine étape dans Escale.                        | Raccourcis, coût à destination et retour après récupération.      | Jouer du départ au chantier, au clavier et à 320 px. Reprendre Reverse Mountain après le travail et le rechargement.                               |
 
+## Pouvoirs · 0.16.0
+
+- **POUV-01** couvre les conditions d’obtention, les variantes de rencontre, les prévisions et la validation des sauvegardes dans `src/sim/`. Vérifier une partie sans pouvoir, chaque famille, le passage de minuit et le seuil du duel.
+- **UI-05** ouvre les pouvoirs depuis l’escale et l’équipage. Vérifier la confirmation, l’annulation, les coûts, les délais de fret et le retour à l’entraînement sur écran étroit.
+- **QA-02** rejoint Water Seven par l’interface, puis rejoue depuis une ancienne sauvegarde. Comparer les coûts en duel et restaurer l’export dans un profil vierge. Voir le [rapport de tests](tests.md) et les [sessions](playtests.md).
+
 ## Format pour les nouvelles missions
 
 Décrire l’objectif, le périmètre, les fichiers attribués, les contraintes, les dépendances, les livrables et les critères de validation. Consigner le résultat observé et le mode de vérification. La conversation principale intègre les contributions et tranche les modifications qui touchent des contrats communs.

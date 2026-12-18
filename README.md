@@ -8,6 +8,18 @@ Sandbox RPG maritime en français pour navigateur. Créez un personnage et trace
 
 Ouvrez **Escale** pour retrouver la prochaine étape de votre voyage. Le raccourci conduit à la mission ou à la destination. Il reste possible de partir dans une autre direction depuis **Carte**.
 
+## Découvrir les pouvoirs
+
+Ouvrez **Équipage → Pouvoirs** dès le **Cap des Jumeaux**. Apprenez le Haki de l’observation pour économiser de l’énergie sur la feinte. Un autre jour de jeu, apprenez l’armement pour améliorer la garde. Le lien **Pratiquer en duel** permet d’essayer les deux techniques. Vous pouvez apprendre le Haki sans manger de fruit.
+
+À **Water Seven**, ouvrez **Escale → Découvrir les Fruits du Démon**. Comparez les trois offres et confirmez seulement si le pouvoir vous convient. Ce choix est définitif pour le personnage. Vous perdez la faculté de nager. Pour secourir une chaloupe, il faudra désormais lancer une ligne depuis le navire, pour un surcoût de huit points d’énergie.
+
+| Fruit             | Effet quotidien                                    | Action à Water Seven                                          |
+| ----------------- | -------------------------------------------------- | ------------------------------------------------------------- |
+| Nœuds · Paramecia | +4 en compétence en explorant                      | Nouer les amarres à distance pendant l’alerte à l’Aqua Laguna |
+| Marmotte · Zoan   | Jusqu’à 4 points de santé supplémentaires au repos | Passer sous les ponts à dos de Yagara                         |
+| Brume · Logia     | 4 points d’énergie économisés au travail           | Inspecter le fourgon du train des mers pour corriger le tri   |
+
 ## Lancer le jeu en local
 
 Avec Node.js 24 LTS et npm, depuis la racine du dépôt :
@@ -68,6 +80,8 @@ npm run test:e2e
 Les tests Playwright essaient Chromium à `/usr/bin/chromium` sur le Cloud. Pour un autre exécutable, définissez `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Si aucun exécutable système n’est retenu, installez le navigateur du projet avec `npx playwright install chromium`. Les profils de test couvrent un écran ordinateur et un Pixel 7 émulé.
 
 Pour rejouer les parcours de playtest par l’interface, exécutez `npm run playtest`. Le registre décrit les observations exploratoires et le prochain parcours à jouer.
+
+Le scénario `npm run test:e2e -- e2e/powers.spec.ts` rejoint Water Seven depuis la création. Pour un contrôle de reprise, la variable facultative `ONE_PIECE_POWER_PLAYTEST_SAVE` accepte le chemin d’un export du jeu à Water Seven, en mode Équilibré et à rythme normal, sans fruit, sans Haki et sans rencontre en cours.
 
 ## Continuité du studio
 

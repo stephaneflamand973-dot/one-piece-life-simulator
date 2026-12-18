@@ -30,6 +30,13 @@ import {
   type TravelRoute,
 } from "./navigation";
 import { getPiratePatrolChance, isPirateCareer } from "./piracy";
+import {
+  fruitEncounters,
+  fruitExploreBonus,
+  fruitRestBonus,
+  fruitSeaPenalty,
+  getActivityFruitNote,
+} from "./powerEffects";
 import { hashSeed, randomStep } from "./random";
 import { advanceTurn, changeStats, statForecast, statsAfterCost } from "./turn";
 
@@ -385,6 +392,10 @@ function activityEffects(
   if (id === "trade" && career === "Marchand") effects.reputation = 8;
   if (id === "rest" && career === "Cuisinier") effects.morale = 14;
   if (id === "rest" && career === "Médecin") effects.health = 24;
+  if (id === "explore" && state.powers?.fruit === "lien")
+    effects.skill = (effects.skill ?? 0) + fruitExploreBonus;
+  if (id === "rest" && state.powers?.fruit === "pelage")
+    effects.health = (effects.health ?? 0) + fruitRestBonus;
   return effects;
 }
 
@@ -427,12 +438,14 @@ export function performActivity(state: GameState, id: ActivityId): GameState {
     id,
     roll ? Math.floor(roll.value * workPayVariance) : 0,
   );
+  const fruitNote = getActivityFruitNote(state, id);
+  const text = localActivityText[state.location]?.[id] ?? activity.text;
   const next = advanceTurn(
     awardCareerPractice({ ...state, random: roll?.next ?? state.random }, id),
     cost,
     effects,
     activity.title,
-    localActivityText[state.location]?.[id] ?? activity.text,
+    fruitNote ? `${text} ${fruitNote}` : text,
   );
   const eventChance = activityEventChance(state, id);
   return eventChance === 0
@@ -477,6 +490,37 @@ export function travel(
   );
 }
 
+function narrativeChoice(state: GameState, eventId: EventId, choiceId: string) {
+  const choice = events[eventId].choices.find(({ id }) => id === choiceId);
+  const fruit = state.powers?.fruit;
+  if (!choice || !fruit) return choice;
+  const { event, action, label, result, effects } = fruitEncounters[fruit];
+  if (eventId === event && choiceId === action)
+    return { id: choiceId, label, result, effects };
+  if (eventId !== "wreck" || choiceId !== "rescue") return choice;
+
+  return {
+    ...choice,
+    label: "Lancer une ligne depuis le navire",
+    result:
+      "Votre fruit vous empêche de nager. Vous hissez les naufragés à la force des bras avec la ligne de secours.",
+    effects: {
+      ...choice.effects,
+      energy: (choice.effects.energy ?? 0) - fruitSeaPenalty,
+    },
+  };
+}
+
+export function getEventChoiceLabel(
+  state: GameState,
+  choice: { id: string; label: string },
+) {
+  const pending = state.pendingEvent;
+  return pending && !isDuelEvent(pending)
+    ? (narrativeChoice(state, pending.id, choice.id)?.label ?? choice.label)
+    : choice.label;
+}
+
 export function getEventChoiceForecast(state: GameState, choiceId: string) {
   const pending = state.pendingEvent;
   if (!pending) return [];
@@ -486,7 +530,7 @@ export function getEventChoiceForecast(state: GameState, choiceId: string) {
     );
     return action?.effects ?? [];
   }
-  const choice = events[pending.id].choices.find(({ id }) => id === choiceId);
+  const choice = narrativeChoice(state, pending.id, choiceId);
   return choice
     ? statForecast(state.stats, changeStats(state.stats, choice.effects))
     : [];
@@ -496,7 +540,7 @@ export function resolveEvent(state: GameState, choiceId: string): GameState {
   if (!state.pendingEvent) return state;
   if (isDuelEvent(state.pendingEvent)) return playDuelRound(state, choiceId);
   const event = events[state.pendingEvent.id];
-  const choice = event.choices.find(({ id }) => id === choiceId);
+  const choice = narrativeChoice(state, state.pendingEvent.id, choiceId);
   if (!choice) return state;
 
   return advanceTurn(

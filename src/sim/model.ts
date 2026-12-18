@@ -128,6 +128,14 @@ export interface GiftState {
   usedOnDay?: number;
 }
 
+export type FruitId = "lien" | "pelage" | "brume";
+export type HakiLevel = 1 | 2;
+
+export interface PowerState {
+  fruit?: FruitId;
+  haki?: { level: HakiLevel; lastTrainingDay: number };
+}
+
 export interface PiracyState {
   crewName: string;
   shipName: string;
@@ -174,6 +182,7 @@ export interface GameState {
   portRelations?: Partial<Record<string, PortRelation>>;
   lastDuelDay?: number;
   gift?: GiftState;
+  powers?: PowerState;
   piracy?: PiracyState;
   grandLine?: GrandLineState;
 }

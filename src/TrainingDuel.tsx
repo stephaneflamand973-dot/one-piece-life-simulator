@@ -28,14 +28,19 @@ const duelResultTitles = new Set([
 ]);
 const formatDelta = new Intl.NumberFormat("fr", { signDisplay: "exceptZero" });
 
-function DuelCost({ hours, energy, coins }: ActionCost) {
+function DuelCost({
+  hours,
+  energy,
+  coins,
+  showZeroEnergy = false,
+}: ActionCost & { showZeroEnergy?: boolean }) {
   return (
     <span className="training-duel-cost">
       <span>
         <Clock3 size={14} aria-hidden="true" />
         {hours} h
       </span>
-      {energy > 0 && (
+      {(energy > 0 || showZeroEnergy) && (
         <span>
           <Zap size={14} aria-hidden="true" />
           {energy} énergie
@@ -58,7 +63,7 @@ function ExchangeAction({
   action: DuelAction;
   onSelect: () => void;
 }) {
-  const { id, label, cost, result, blockReason, effects } = action;
+  const { id, label, cost, result, blockReason, effects, hakiSaving } = action;
   const actionId = `duel-action-${id}`;
   const outcomes = effects.filter(
     ({ stat }) => stat !== "energy" && stat !== "coins",
@@ -84,7 +89,12 @@ function ExchangeAction({
             {exchangeDescriptions[result]}
           </span>
         )}
-        <DuelCost {...cost} />
+        <DuelCost {...cost} showZeroEnergy={hakiSaving > 0} />
+        {hakiSaving > 0 && (
+          <span className="training-duel-haki">
+            Haki · {hakiSaving} points d’énergie économisés
+          </span>
+        )}
         {!blockReason && outcomes.length > 0 && (
           <span className="training-duel-effects">
             {outcomes.map(({ stat, min, max }) => (
@@ -211,6 +221,11 @@ export function TrainingDuel({
                 Partenaire <strong>{partner}</strong>
               </p>
               <p>Un duel par jour. Trois manches sans perte de santé.</p>
+              {state.grandLine && state.powers?.haki?.level !== 2 && (
+                <a className="voyage-return-link" href="#powers-haki-title">
+                  Entraîner son Haki <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              )}
             </div>
             <button
               type="button"

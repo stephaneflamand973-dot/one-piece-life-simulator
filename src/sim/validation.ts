@@ -45,6 +45,7 @@ import {
   normalizePirateName,
   pirateNoticeBounty,
 } from "./piracy";
+import { isFruitId } from "./powers";
 import { portClock } from "./turn";
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -452,6 +453,31 @@ function gift(
   );
 }
 
+function powerTurns(
+  value: unknown,
+  visited: readonly string[],
+  day: number,
+): number | undefined {
+  if (value === undefined) return 0;
+  if (!record(value)) return undefined;
+  const { fruit, haki } = value;
+  if (
+    fruit !== undefined &&
+    (!isFruitId(fruit) || !visited.includes(waterSeven.id))
+  )
+    return undefined;
+  const fruitTurns = Number(fruit !== undefined);
+  if (haki === undefined) return fruitTurns;
+  if (
+    !record(haki) ||
+    (haki.level !== 1 && haki.level !== 2) ||
+    !integer(haki.lastTrainingDay, haki.level, day) ||
+    !visited.includes(twinCape.id)
+  )
+    return undefined;
+  return fruitTurns + haki.level;
+}
+
 function piracy(
   value: unknown,
   career: string,
@@ -535,23 +561,26 @@ export function isGameState(value: unknown): value is GameState {
   )
     return false;
 
-  const hour = portClock(value.day, value.hour);
-  return (
+  if (!(
     typeof value.location === "string" &&
     Array.isArray(value.visited) &&
     value.visited[0] === startingIsland.id &&
     value.visited.includes(value.location) &&
     new Set(value.visited).size === value.visited.length &&
-    value.visited.every(
-      (id: unknown) => typeof id === "string" && ids.has(id),
-    ) &&
+    value.visited.every((id: unknown) => typeof id === "string" && ids.has(id))
+  ))
+    return false;
+  const hour = portClock(value.day, value.hour);
+  const learnedTurns = powerTurns(value.powers, value.visited, value.day);
+  return (
+    learnedTurns !== undefined &&
     regionalMap(
       value.grandLine,
       value.islands,
       value.visited,
       value.location,
       hour,
-      value.turn,
+      value.turn - learnedTurns,
     ) &&
     gift(value.gift, value.visited.length, value.day, value.turn) &&
     portRelations(value.portRelations, value.visited, value.day, value.turn) &&

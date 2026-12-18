@@ -1,0 +1,232 @@
+.powers {
+  display: grid;
+  min-width: 0;
+  gap: 0.65rem;
+  padding: clamp(0.7rem, 2.5vw, 1rem);
+  border: 1px solid var(--voyage-line);
+  border-radius: 0.9rem;
+  background: #f5f5ec;
+  color: var(--voyage-ink);
+}
+
+.powers h2,
+.powers h3,
+.powers h4,
+.powers p {
+  margin: 0;
+}
+
+.powers-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  min-height: 3.5rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(120deg, #17363f, #245251);
+  color: #fff8e9;
+}
+
+.powers-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+  min-height: 44px;
+  color: #fee1ad;
+  font-weight: 750;
+  font-size: 0.9rem;
+  text-underline-offset: 0.23rem;
+}
+
+.powers-family {
+  justify-self: start;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #663b7a;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+
+.powers-family[data-family="Zoan"] {
+  color: #825416;
+}
+
+.powers-family[data-family="Logia"] {
+  color: #236078;
+}
+
+.powers-heading h2 {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.powers-section {
+  display: grid;
+  min-width: 0;
+  gap: 0.6rem;
+  padding: clamp(0.65rem, 2.5vw, 0.9rem);
+  border: 1px solid #c9d6cb;
+  border-radius: 0.65rem;
+  background: #fffdf6;
+  overflow-wrap: anywhere;
+}
+
+.powers-section h3,
+.powers-learned h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.powers h3 {
+  font-size: 1.03rem;
+  line-height: 1.25;
+}
+
+.powers h4 {
+  font-size: 0.89rem;
+  line-height: 1.3;
+}
+
+.powers p {
+  color: var(--voyage-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.powers svg {
+  flex: none;
+}
+
+.powers-section h3 svg,
+.powers-learned h4 svg {
+  color: #397467;
+}
+
+.powers-fruit h3 svg {
+  color: #795121;
+}
+
+.powers-learned {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem;
+  border-inline-start: 2px solid #619985;
+  border-radius: 0.4rem;
+  background: #eaf3ed;
+}
+
+.powers .powers-warning {
+  color: #773a2a;
+}
+
+.powers-action-details {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.powers-fruit-options {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.powers-fruit-options > li {
+  min-width: 0;
+  padding: 0.55rem;
+  border: 1px solid #ded5c0;
+  border-radius: 0.5rem;
+  background: #fbf7ed;
+}
+
+.powers-practice {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.powers-fruit-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.65rem;
+}
+
+.powers-fruit-option > .powers-action-details {
+  flex: 1 1 7rem;
+}
+
+.powers-button {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #8a9e90;
+  border-radius: 0.5rem;
+  background: #fffdf7;
+  color: #254c43;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.powers-primary {
+  border-color: #21483f;
+  background: #21483f;
+  color: #fff9ef;
+}
+
+.powers-button:disabled {
+  border-color: #d1d8ce;
+  background: #f0f3ed;
+  color: #52675d;
+  opacity: 1;
+}
+
+.powers-button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.powers-button:focus-visible,
+.powers-heading h2:focus-visible {
+  outline: 2px solid #b79042;
+  outline-offset: 2px;
+}
+
+.powers-confirmation {
+  display: grid;
+  gap: 0.45rem;
+  margin-block-start: 0.55rem;
+  padding: 0.65rem;
+  border: 1px solid #b38955;
+  border-radius: 0.45rem;
+  background: #faedce;
+  scroll-margin-block-start: var(--voyage-scroll-margin, 1rem);
+}
+
+.powers-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (min-width: 46rem) {
+  .powers-fruit-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .powers-fruit-option {
+    display: grid;
+    justify-content: stretch;
+  }
+}

@@ -66,10 +66,16 @@ La traversée céleste part de Jaya après l’enquête et la préparation. Deux
 
 ## ADR-017 · Organiser l’interface autour des décisions de jeu
 
-Le carnet sépare cinq intentions de jeu. Escale rassemble les actions courantes. Carte présente les départs directs et les routes en cours d’ouverture. Port regroupe Contacts, Contrats et Marché. Équipage présente Carrière, Pavillon, Dons et Duel. Journal conserve l’historique. Une ancre ouvre directement la vue ou sous-vue correspondante et restaure le choix au rechargement. La rencontre et son raccourci restent accessibles depuis toute vue. Les panneaux masqués gardent leurs sélections pendant la navigation.
+Le carnet sépare cinq intentions de jeu. Escale rassemble les actions courantes. Carte présente les départs directs et les routes en cours d’ouverture. Port regroupe Contacts, Contrats et Marché. Équipage présente Carrière, Pavillon, Dons, Pouvoirs et Duel. Journal conserve l’historique. Une ancre ouvre directement la vue ou sous-vue correspondante et restaure le choix au rechargement. La rencontre et son raccourci restent accessibles depuis toute vue. Les panneaux masqués gardent leurs sélections pendant la navigation.
 
 ## ADR-018 · Une amélioration de navire à Water Seven
 
 La carte ajoute Water Seven après le relevé de Skypiea et le retour à Jaya. Seule la liaison maritime avec Jaya autorise le voyage et le fret. Le chantier accueille toutes les carrières. Il applique un seul aménagement à la fois et permet de le remplacer au prix affiché. La coque absorbe jusqu’à quatre points de perte de santé dus à la météo au large. Le gréement retire quatre points du coût maritime de base, puis les alizés s’appliquent dans la limite de l’énergie restante. La caravane et le passage céleste conservent leurs propres règles.
 
 Les nouveaux champs `waterSevenCharted` et `waterSevenRefit` de `grandLine` sont facultatifs. Le validateur exige le relevé pour la route et une visite pour l’aménagement. Les anciennes parties gardent la même version de sauvegarde.
+
+## ADR-019 · Un fruit permanent et deux techniques cumulables
+
+Toute carrière peut suivre les deux voies. L’observation et l’armement s’apprennent dans cet ordre sur deux jours de départ différents. La séance peut franchir minuit. Les actions respectent le rythme et la difficulté du monde. Les Dons de l’Aube conservent leur limite quotidienne indépendante.
+
+L’état facultatif `powers` mémorise le fruit et le niveau du Haki avec le jour de la dernière séance. Le validateur contrôle les visites requises, le nombre minimal d’actions et la chronologie. Les anciennes sauvegardes restent au format 1. Les libellés de rencontre enregistrés restent stables. Le moteur déduit du fruit le geste proposé, ses conséquences et son texte au moment de la décision. Le même calcul alimente la prévision et la résolution.

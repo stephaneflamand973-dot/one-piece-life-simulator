@@ -120,12 +120,12 @@ const chapters = [
       {
         name: "Fruits du Démon",
         description:
-          "Un fruit confère un pouvoir à qui le mange et lui fait perdre la faculté de nager. Les fruits sont regroupés en trois familles, Paramecia, Zoan et Logia.",
+          "Paramecia, Zoan et Logia sont les trois familles. Les marchands de Water Seven proposent trois fruits. Chaque pouvoir est permanent et son porteur perd la faculté de nager.",
       },
       {
         name: "Haki",
         description:
-          "Aussi appelé fluide, il se manifeste sous les formes de l’Observation, de l’Armement et, plus rarement, des Rois.",
+          "Sur Grand Line, l’observation puis l’armement s’apprennent dans Équipage, sous Pouvoirs. Ces deux formes réduisent la fatigue en duel. Le Haki des rois est une forme rare.",
       },
       {
         name: "Log Pose",

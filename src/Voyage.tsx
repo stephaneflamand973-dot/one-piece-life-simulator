@@ -6,6 +6,7 @@ import {
 } from "./contractDisplay";
 import { DawnGifts } from "./DawnGifts";
 import { PirateCareer } from "./PirateCareer";
+import { Powers } from "./Powers";
 import { PortContacts } from "./PortContacts";
 import { PortContracts } from "./PortContracts";
 import { PortMarket } from "./PortMarket";
@@ -42,6 +43,7 @@ import {
   getActiveContract,
   getCareerPracticeGain,
   getEventChoiceForecast,
+  getEventChoiceLabel,
   isPirateCareer,
   maxJournalEntries,
   performActivity,
@@ -50,6 +52,7 @@ import {
 import { activities as simulationActivities } from "./sim/content";
 import { reverseMountainJournalTitle } from "./sim/grand-line";
 import { travelJournalTitle } from "./sim/navigation";
+import { getActivityFruitNote } from "./sim/powerEffects";
 import type { ActivityId, GameState } from "./sim";
 import "./voyage.css";
 
@@ -98,6 +101,7 @@ const formatNumber = new Intl.NumberFormat("fr");
 const formatHour = (hour: number) => `${String(hour).padStart(2, "0")} h`;
 
 function recoveryReturnLabel(returnTo: string) {
+  if (returnTo === "powers-haki-title") return "Retour aux pouvoirs";
   if (returnTo === "voyage-grand-line-title")
     return "Retour à Reverse Mountain";
   if (returnTo === "voyage-water-seven-title") return "Retour à Water Seven";
@@ -168,6 +172,9 @@ export function Voyage({
     ? remainingContractHours(state, contract.dueAt)
     : 0;
   const route = routeShortcut(state);
+  const findFruit = state.location === "water-seven" && !state.powers?.fruit;
+  const discoverHaki = state.location === "twin-cape" && !state.powers?.haki;
+  const showPowerLink = (findFruit || discoverHaki) && !state.pendingEvent;
 
   useEffect(() => {
     if (!statsRef.current || !window.IntersectionObserver) return;
@@ -292,7 +299,7 @@ export function Voyage({
                 }
               >
                 <span className="voyage-choice-copy">
-                  <span id={labelId}>{choice.label}</span>
+                  <span id={labelId}>{getEventChoiceLabel(state, choice)}</span>
                   <span className="voyage-forecast" id={effectsId}>
                     {effects.length > 0 ? (
                       <ForecastEffects effects={effects} />
@@ -422,7 +429,7 @@ export function Voyage({
                 active === "stop" &&
                 !resultActivity &&
                 turnResult}
-              {(route || contract) && (
+              {(route || contract || showPowerLink) && (
                 <div className="voyage-stop-links">
                   {route && (
                     <a className="voyage-priority-link" href={`#${route.id}`}>
@@ -450,6 +457,18 @@ export function Voyage({
                               : `${freightHours} h restante${freightHours > 1 ? "s" : ""}`}
                         </small>
                       </span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                  {showPowerLink && (
+                    <a
+                      className="voyage-priority-link"
+                      href="#voyage-powers-title"
+                    >
+                      <Sparkles size={18} aria-hidden="true" />{" "}
+                      {findFruit
+                        ? "Découvrir les Fruits du Démon"
+                        : "Découvrir le Haki"}
                       <ArrowRight size={16} aria-hidden="true" />
                     </a>
                   )}
@@ -490,6 +509,11 @@ export function Voyage({
                             <ActivityForecast
                               {...getActivityForecast(state, id)}
                             />
+                            {getActivityFruitNote(state, id) && (
+                              <span className="voyage-practice">
+                                Fruit du Démon actif
+                              </span>
+                            )}
                             {!reason &&
                               getCareerPracticeGain(state, id) > 0 && (
                                 <span className="voyage-practice">
@@ -601,7 +625,7 @@ export function Voyage({
               </h2>
             </div>
             <nav
-              className="voyage-subnavigation"
+              className="voyage-subnavigation voyage-crew-navigation"
               aria-label="Options d’équipage"
             >
               {crewViews
@@ -636,6 +660,15 @@ export function Voyage({
             >
               <DawnGifts state={state} onChange={onChange} />
             </div>
+            {active === "crew" && crew === "voyage-powers-title" && (
+              <div className="voyage-subview">
+                <Powers
+                  state={state}
+                  onChange={onChange}
+                  freightHours={freightHours}
+                />
+              </div>
+            )}
             <div
               className="voyage-subview"
               hidden={crew !== "voyage-duel-title"}

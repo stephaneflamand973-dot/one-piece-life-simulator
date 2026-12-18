@@ -8,6 +8,7 @@ type Detail =
   | "Carrière"
   | "Pavillon"
   | "Dons"
+  | "Pouvoirs"
   | "Duel";
 
 export async function openVoyage(

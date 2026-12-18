@@ -32,7 +32,7 @@ Le stockage est un adaptateur du frontend. L’export contient l’état nécess
 
 ## Navigation dans le carnet
 
-`Voyage.tsx` assemble les vues Escale, Carte, Port, Équipage et Journal. `useVoyageView.ts` sélectionne la vue et sa sous-rubrique à partir de l’ancre de l’URL, ouvre le titre ciblé et y place le focus. Les panneaux restent montés pour conserver les choix d’interface lors des changements de vue. La navigation, le retour navigateur et le rechargement utilisent la même logique. La sauvegarde JSON conserve la progression du jeu.
+`Voyage.tsx` assemble les vues Escale, Carte, Port, Équipage et Journal. `useVoyageView.ts` sélectionne la vue et sa sous-rubrique à partir de l’ancre de l’URL, ouvre le titre ciblé et y place le focus. La plupart des panneaux restent montés pour conserver les choix d’interface lors des changements de vue. La navigation, le retour navigateur et le rechargement utilisent la même logique. La sauvegarde JSON conserve la progression du jeu.
 
 `VoyageMap.tsx` présente le lieu actuel, les départs directs et les autres escales à partir des règles de déplacement du moteur. Les routes spéciales ouvrent leur panneau depuis la carte. Le carnet garde les rencontres accessibles depuis les autres vues et affiche les ressources essentielles près de la barre de navigation quand le récapitulatif quitte l’écran.
 
@@ -41,6 +41,8 @@ Une nouvelle fonctionnalité s’intègre au parcours décrit dans la règle d�
 `voyageShortcut.ts` traduit les étapes calculées par le moteur en une seule suggestion de route pour Escale. Le choix du joueur reste libre. Le raccourci du repos et celui du début de l’escale pointent vers la même ancre. Une récupération demandée depuis la carte conserve la cible de retour dans l’URL, y compris après rechargement.
 
 `src/sim/water-seven.ts` propose le relevé et les interventions du chantier. `WaterSevenRoutes.tsx` affiche leurs coûts et transmet le choix. `costs.ts` et `navigation.ts` appliquent l’aménagement au même plan de voyage que celui utilisé par les prévisions. Le journal conserve les interventions et les effets en mer.
+
+`src/sim/powers.ts` expose les conditions et les transitions des pouvoirs. `powerEffects.ts` définit les variantes locales et les gains utilisés par les activités et les duels. `Powers.tsx` s’ouvre depuis l’escale, l’équipage et le duel. Ce panneau se ferme entièrement quand on le quitte pour éviter de conserver une confirmation de fruit en attente. L’ancre `#powers-haki-title` ramène à la séance après un repos, même si le jeu a été rechargé.
 
 ## Outils et intégration
 

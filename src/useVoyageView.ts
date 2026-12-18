@@ -17,6 +17,7 @@ export const crewViews = [
   { id: "voyage-career-title", label: "Carrière" },
   { id: "voyage-pirate-title", label: "Pavillon" },
   { id: "voyage-gifts-title", label: "Dons" },
+  { id: "voyage-powers-title", label: "Pouvoirs" },
   { id: "voyage-duel-title", label: "Duel" },
 ] as const;
 
@@ -33,6 +34,7 @@ function findView(id: string): VoyageView | null {
     return "port";
   if (
     id === "voyage-crew-title" ||
+    id === "powers-haki-title" ||
     id === expeditionsTarget ||
     crewViews.some((panel) => panel.id === id)
   )
@@ -88,17 +90,21 @@ export function useVoyageView(isDueling: boolean, pirate: boolean) {
   const [target, query] = fragment.split("?", 2);
   const requestedReturn = new URLSearchParams(query).get("retour");
   const returnTo =
-    requestedReturn && findView(requestedReturn) === "map"
+    requestedReturn &&
+    (findView(requestedReturn) === "map" ||
+      requestedReturn === "powers-haki-title")
       ? requestedReturn
       : "voyage-departures-title";
   const requestedFocus = useRef(Boolean(findView(target)));
   const active = findView(target) ?? (isDueling ? "crew" : "stop");
   const port = portViews.find(({ id }) => id === target)?.id ?? portViews[0].id;
   const crewTarget =
-    target === expeditionsTarget
-      ? "voyage-pirate-title"
-      : (crewViews.find(({ id }) => id === target)?.id ??
-        (isDueling ? "voyage-duel-title" : crewViews[0].id));
+    target === "powers-haki-title"
+      ? "voyage-powers-title"
+      : target === expeditionsTarget
+        ? "voyage-pirate-title"
+        : (crewViews.find(({ id }) => id === target)?.id ??
+          (isDueling ? "voyage-duel-title" : crewViews[0].id));
   const crew =
     !pirate && crewTarget === "voyage-pirate-title"
       ? crewViews[0].id

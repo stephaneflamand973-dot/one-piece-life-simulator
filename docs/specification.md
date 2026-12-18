@@ -19,6 +19,10 @@ La première version utilise des îles, des personnages et des événements orig
 | Sauvegarde             | Reprendre une partie dans le navigateur, exporter une sauvegarde JSON et la réimporter.                                                                 | Le rechargement préserve la progression. Un fichier invalide est refusé avec un retour exploitable.                                                                     |
 | Interface              | Offrir une création guidée et un tableau de bord soigné.                                                                                                | Les commandes essentielles sont utilisables au clavier et sur écran étroit. La lecture des statistiques et les choix d’événements restent accessibles aux deux tailles. |
 
+## Progression des pouvoirs
+
+Le joueur peut terminer une traversée sans avoir choisi de fruit. La découverte d’un fruit affiche son effet, une situation où l’utiliser, son coût et les conséquences définitives du choix. Annuler préserve le calendrier et les statistiques. L’apprentissage du Haki est indépendant du fruit et modifie les gestes du duel. Les prévisions, les bilans et la partie restaurée doivent refléter les mêmes règles.
+
 ## Contraintes
 
 - Application frontend autonome. La boucle de jeu et la sauvegarde fonctionnent sans API obligatoire, base de données distante ou abonnement.

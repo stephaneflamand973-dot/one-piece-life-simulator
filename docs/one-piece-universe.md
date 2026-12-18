@@ -2,7 +2,7 @@
 
 L’atlas du carnet situe l’aventure dans East Blue et présente les notions utiles aux futurs voyages. Le manga d’Eiichirō Oda sert de référence pour la géographie et les institutions. Le joueur écrit sa propre histoire à partir de Port-Écume. Les équipages recrutés, les expéditions et les rencontres du jeu suivent des scénarios originaux.
 
-## Périmètre 0.15.0
+## Périmètre 0.16.0
 
 | Sujet                          | Repères du manga                                                                                                                                                                    | Dans le jeu                                                                                                                                                                          |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -15,12 +15,16 @@ L’atlas du carnet situe l’aventure dans East Blue et présente les notions u
 | Skypiea                        | L’île des Anges se situe dans les mers du ciel.                                                                                                                                     | La première escale céleste accueille une mission de relevé et des personnages originaux. Les créneaux, coûts et conditions du retour sont des règles du jeu.                         |
 | Water Seven                    | La cité des canaux est connue pour ses chantiers navals, les Yagaras, le train des mers et l’Aqua Laguna.                                                                           | Le relevé à Jaya, le fret, les deux aménagements, les aventures locales, la charpentière Néris et le calfat Tilio sont des créations du jeu.                                         |
 
+### Les pouvoirs jouables
+
+Les familles Paramecia, Zoan et Logia et la perte de la faculté de nager viennent de l’univers du manga. Les trois fruits proposés au quai de Water Seven, leurs effets chiffrés et les choix qu’ils ouvrent dans les canaux, à la gare et au chantier sont des créations du jeu. L’observation et l’armement s’apprennent sur Grand Line. Le Haki des rois figure dans l’atlas.
+
 ## Étapes d’intégration
 
 1. Prolonger l’exploration de Skypiea à partir de l’île des Anges. Donner un rôle aux ressources de la mer de nuages et au relief céleste.
 2. Étendre la carte aux autres Blues. Développer les réactions de la Marine et les activités régionales.
 3. Ajouter des escales du Paradis et du Nouveau Monde. Suivre les factions par période pour préserver la cohérence de leurs rôles.
-4. Introduire les Fruits du Démon, le Haki et la recherche liée aux Ponéglyphes dans des événements et des systèmes jouables. Définir les conditions d’obtention et leurs conséquences avant d’étendre le catalogue.
+4. Explorer les usages du Haki hors des duels et introduire la recherche liée aux Ponéglyphes par des événements jouables.
 
 Les prochaines régions permettront de traiter le rôle des factions au fil de la chronologie.
 

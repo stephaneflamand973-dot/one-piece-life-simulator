@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 0.16.0 · 18 décembre 2026
+
+- **Équipage → Pouvoirs** réunit le Haki et trois Fruits du Démon originaux. Les raccourcis d’Escale les signalent au Cap des Jumeaux et à Water Seven.
+- Le Haki de l’observation réduit le coût des feintes. L’armement allège la garde. Le duel indique l’énergie économisée et s’ouvre dès qu’un geste est possible.
+- Les Nœuds, la Marmotte et la Brume changent chacun une activité et une rencontre de Water Seven. Avant de confirmer le choix définitif, vous voyez l’avantage du fruit et les conséquences de la perte de la nage.
+- Les pouvoirs et les rencontres en cours suivent la sauvegarde locale et l’export JSON. Les parties existantes peuvent continuer.
+
 ## 0.15.0 · 17 décembre 2026
 
 - **Escale** indique la prochaine étape du voyage, du départ jusqu’au chantier de Water Seven. Après un repos libre, le bilan propose de reprendre la route. Chaque départ côtier affiche son coût près du bouton de navigation.

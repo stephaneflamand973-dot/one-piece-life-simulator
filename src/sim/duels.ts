@@ -9,6 +9,7 @@ import type {
   Stats,
 } from "./model";
 import { hashSeed, randomStep } from "./random";
+import { hakiDuelSaving } from "./powerEffects";
 import { advanceTurn, statForecast, statsAfterCost } from "./turn";
 
 export const duelRounds = 3;
@@ -80,6 +81,7 @@ interface DuelActionPreview {
   blockReason: string | null;
   result: RoundResult;
   effects: ActivityForecastEffect[];
+  hakiSaving: number;
 }
 
 function partnerName(state: GameState): string {
@@ -91,9 +93,14 @@ export function isDuelEvent(event: PendingEvent | null): event is PendingDuel {
 }
 
 function moveCost(state: GameState, action: DuelAction): ActionCost {
+  const baseEnergy =
+    action === "withdraw" ? 0 : energyFor(state, moves[action].energy);
+  const level = state.powers?.haki?.level ?? 0;
+  const usesHaki =
+    (action === "feint" && level >= 1) || (action === "guard" && level >= 2);
   return {
     hours: hoursFor(state, 1),
-    energy: action === "withdraw" ? 0 : energyFor(state, moves[action].energy),
+    energy: usesHaki ? Math.max(0, baseEnergy - hakiDuelSaving) : baseEnergy,
     coins: 0,
   };
 }
@@ -105,7 +112,7 @@ function startBlockReason(state: GameState): string | null {
     return "Vous avez déjà pris part à un duel aujourd’hui.";
   if (state.stats.health < 12)
     return "Votre santé est trop basse pour participer.";
-  if (state.stats.energy < moveCost(state, "guard").energy)
+  if (moveIds.every((id) => state.stats.energy < moveCost(state, id).energy))
     return "Énergie insuffisante. Reposez-vous avant de vous inscrire.";
   return null;
 }
@@ -166,6 +173,8 @@ function roundPlan(
     cost,
     result,
     effects: statForecast(state.stats, projected),
+    hakiSaving:
+      id === "withdraw" ? 0 : energyFor(state, moves[id].energy) - cost.energy,
     blockReason:
       state.stats.energy < cost.energy
         ? "Énergie insuffisante pour ce choix."
@@ -238,6 +247,10 @@ export function playDuelRound(state: GameState, action: string): GameState {
     preview.result === "withdraw"
       ? "Vous saluez votre partenaire et quittez le duel."
       : `${pointDescriptions[preview.result]} Score ${playerScore} à ${rivalScore}.`;
+  const hakiNote =
+    preview.hakiSaving > 0
+      ? ` Votre Haki économise ${preview.hakiSaving} points d’énergie.`
+      : "";
   return advanceTurn(
     ending && preview.result !== "withdraw"
       ? awardCareerPractice(updated, "duel-completed")
@@ -245,6 +258,6 @@ export function playDuelRound(state: GameState, action: string): GameState {
     preview.cost,
     effects,
     ending?.title ?? `Duel d’entraînement · Manche ${duel.round}`,
-    result,
+    result + hakiNote,
   );
 }

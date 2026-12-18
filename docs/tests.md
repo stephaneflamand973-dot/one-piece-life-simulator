@@ -1,5 +1,17 @@
 # Rapport de tests
 
+## Validation de la 0.16.0
+
+La campagne générale sur Vite a réussi ses 100 exécutions Playwright sur Chromium ordinateur et mobile. Les trois variantes de rencontre et la disposition de l’équipage à 390 px ont ensuite été contrôlées dans la compilation de production. La nouvelle compilation depuis les sources intégrées donne des fichiers identiques à ceux des contrôles ciblés. TypeScript, Vite, ESLint et Prettier ont réussi.
+
+Le 18 décembre 2026, 149 tests Vitest ont réussi. Ils couvrent les conditions de découverte, l’unicité du fruit, les effets prévus et réels sur les activités, les trois variantes de Water Seven, le sauvetage et la reprise des sauvegardes. Une séance commencée avant minuit compte pour le jour de départ. Le seuil du duel est testé en Histoire, Équilibré et Survie.
+
+Sur la compilation Pages servie localement, les 16 exécutions ciblées des scénarios Pouvoirs, Dons, Duel et carrière Pirate ont réussi sur Chromium ordinateur et mobile. Le scénario Pouvoirs part de la création d’un Cartographe, rejoint Water Seven, compare la dépense au travail, reprend après repos et restaure un export après le duel. Deux exécutions supplémentaires ont suivi le même parcours de pouvoirs depuis l’export 0.15.0 d’un Pirate déjà à Water Seven.
+
+Les [sessions 68 à 72](playtests.md) détaillent le jeu au toucher à 320 × 568 et 390 × 844 et au clavier à 1280 × 800. Les commandes de confirmation mesurent au moins 44 px de haut et restent accessibles entre les deux barres à 320 px. Aucun débordement horizontal ni erreur JavaScript sur ces parcours. Le réseau Cloud a refusé le téléchargement de WebKit avec un code HTTP 403. Safari sur iPhone physique reste à couvrir.
+
+Trois sous-agents ont fourni le moteur d’acquisition, le panneau des pouvoirs et le scénario Playwright. Leur session s’est interrompue avant la fin des vérifications. Une quatrième délégation a revu le moteur, contrôlé dix anciennes sauvegardes et identifié le seuil incorrect pour la feinte. L’intégration centrale a reproduit ce blocage, corrigé la règle, ajouté les variantes locales et rejoué les parcours.
+
 ## Validation de la 0.15.0
 
 La campagne générale sur Vite a réussi les 96 exécutions prévues à son lancement, sur Chromium ordinateur et mobile. Le cas supplémentaire de financement depuis la destination du contrat a ensuite réussi sur les deux profils dans la version compilée. Les 98 cas du dépôt ont ainsi été exercés. Les contrôles ciblés du build reprennent aussi six parcours de la campagne générale après les derniers ajustements visuels et de navigation.
